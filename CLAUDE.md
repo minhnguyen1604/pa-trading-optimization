@@ -1,0 +1,69 @@
+# CLAUDE.md
+
+Hướng dẫn cho Claude Code khi làm việc với repo này. Đọc README.md để biết cách dùng. File này ghi những điều **không thấy được khi chỉ đọc code**.
+
+## Người dùng và cách làm việc
+
+- Người dùng nói tiếng Việt, xưng **anh**, gọi Claude là **em**. Trả lời bằng tiếng Việt.
+- Người dùng là trader, không phải lập trình viên chuyên nghiệp. Hướng dẫn F12/DevTools phải chỉ rõ từng bước: bấm vào đâu, copy cái gì.
+- Người dùng từng tự làm công cụ tương tự cho The5er: lấy token từ F12, dán vào là dữ liệu tự cập nhật. Họ **chủ động chọn cách lấy token qua F12**, không chọn MT5 investor password. Đừng thuyết phục đổi cách.
+
+## Quy tắc bắt buộc
+
+1. **Chỉ đọc tài khoản FTMO.** Người dùng đã nói rõ là cấm làm bất cứ việc gì khác trên tài khoản. Script chỉ được gửi GET. Ngoại lệ duy nhất là POST tới `/trading-journal/`, vì body chỉ là bộ lọc tìm kiếm. `fetch_json()` tự chặn mọi POST khác. **Không gỡ cơ chế chặn này.** Không gọi endpoint có thể thay đổi dữ liệu (settings, payout, orders, profile...).
+2. **Token là dữ liệu nhạy cảm.** JWT của FTMO chứa họ tên và email của người dùng. Không in token, không lặp lại token trong câu trả lời, không ghi token vào file nào khác ngoài `token_curl.txt` (đã có trong `.gitignore`).
+   - Hãy hướng dẫn người dùng tự dán token vào file.
+   - Nếu họ dán token vào chat và **nhờ chạy giúp**, có thể ghi vào `token_curl.txt` rồi chạy ngay, vì token chỉ sống khoảng 5 phút. Nhắc họ lần sau đừng dán vào chat.
+3. **Phạm vi:** chỉ **phân tích ý tưởng giao dịch** trên các tài khoản trong `accounts.json`. Người dùng nói **theo dõi lãi/lỗ là dự án khác**, làm sau. Không thêm cột tiền (profit, commission, swap, volume, grossProfit) vào kết quả phân tích.
+   - Hồ sơ còn tài khoản `510345825`, nhưng nằm ngoài phạm vi. Chỉ đụng tới khi người dùng yêu cầu.
+4. Không commit `token_curl.txt`, `data/`, `output/`.
+5. **Commit chỉ dùng tên `minhnguyen1604`, KHÔNG gắn email.** Nếu email để trống, git sẽ tự điền email của máy (thường là email công ty), nên phải ép cả author lẫn committer về email rỗng. Chạy trong Git Bash:
+   `GIT_COMMITTER_NAME=minhnguyen1604 GIT_COMMITTER_EMAIL= git commit --author="minhnguyen1604 <>" -m "..."`
+   PowerShell xóa biến môi trường khi gán chuỗi rỗng, nên lệnh trên không chạy đúng trong PowerShell. Kiểm tra lại bằng `git log --format="%an <%ae> | %cn <%ce>"`.
+6. Repo GitHub `minhnguyen1604/pa-trading-optimization` là **Public**. Người dùng đã biết `accounts.json` và CLAUDE.md có login/server thật mà vẫn chọn để public. Vì repo công khai, tuyệt đối không commit token, email, họ tên hay dữ liệu lệnh (`data/`, `output/`).
+
+## Các tài khoản (tính đến 03/12/2026)
+
+| name | login | server | ghi chú |
+|---|---|---|---|
+| 10k_passed | 541144114 | mt5_live4 | challenge 10k đã pass. 85 lệnh, 16/02 → 23/09/2026 |
+| 100k | 541341662 | mt5_live4 | đã hoàn thành. 30 lệnh, 29/06 → 11/11/2026 |
+| 10k_live | 521120983 | mt5_live2 | tài khoản funded, vẫn đang giao dịch. Bắt đầu 28/09/2026 |
+
+Cả 3 tài khoản chạy cùng một ý tưởng, nên lệnh trùng nhau, chỉ khác khối lượng (100K ≈ 10 lần khối lượng của 10k).
+
+## FTMO internal API (không có tài liệu, tự dò qua DevTools)
+
+Base: `https://gw2.ftmo.com`. Header `Authorization: Bearer <JWT>`. JWT do Keycloak `sso.ftmo.com` (realm `FTMO-Global`) cấp, **sống khoảng 300 giây**.
+Token gắn với hồ sơ người dùng, nên một token đọc được mọi tài khoản trong hồ sơ.
+
+| Mục đích | Method + URL | Ghi chú |
+|---|---|---|
+| Lịch sử lệnh đã đóng | `POST /api/v1/trading-journal/{login}?page=1&size=100` | Body `{"filters":[],"sort":[{"key":"closeAt","direction":"desc"}]}`. Response `{"items":[...], "pageInfo":{"page","size","total"}}`. Nhận `size=100`. |
+| Chi tiết 1 lệnh | `GET /trading/v2/accounts/{server}/{login}/positions/{ticket}/` | Gồm `deals` (open/close) và `sltpChanges` (`changedAt`, `stopLoss`, `takeProfit`). `ticket` trong trading-journal **chính là** positionId. |
+| ticket → positionId | `GET /trading/v2/accounts/{server}/{login}/positions/by-ticket-id/{ticket}/` | Chỉ trả `{"positionId": ...}`. Hiện không cần dùng. |
+| Đường balance | `GET /api/v1/account/{login}/balance-curve?limit=100` | Không dùng trong phân tích |
+
+- Sai `server` → 404 `Position ... not found`. Muốn dò server của tài khoản mới, thử `mt5_live1..5` với GET chi tiết một ticket đã biết.
+- Đoán bừa các path con như `/deals/`, `/orders/`, `/candles/` → 405 `NOT_ALLOWED_TRADING_ACCOUNT_IDENTITY_MS`. Cần endpoint mới thì nhờ người dùng tìm trong DevTools (Ctrl+F trong tab Network với một giá trị đang hiện trên trang) và gửi URL, Method, Payload, mẫu Response. **Không cần token.**
+- Trang biểu đồ của một lệnh: `trader.ftmo.com/metrix/{login}/trade-chart/{ticket}`.
+
+## Những điểm dễ sai trong dữ liệu
+
+- **Múi giờ:** trong trading-journal, `openedAt`/`closedAt` là **giờ server, không ghi offset** (UTC+2 mùa đông, UTC+3 mùa hè). Trong dữ liệu chi tiết và MAE/MFE, thời gian là UTC hoặc có offset. Ví dụ: journal ghi `16:02:03`, chi tiết ghi `13:02:03.700Z`.
+- **`stopLoss`/`profitTarget` trong journal là giá trị CUỐI CÙNG**, thường đã dời về hòa vốn. Rủi ro ban đầu phải lấy từ `sltpChanges` đầu tiên có `stopLoss`.
+- **`pipProfit` của FTMO sai với nhiều lệnh FX cũ.** Ví dụ USDJPY lỗ 39.6 pip nhưng FTMO ghi -0.4; khoảng 51/103 lệnh bị lệch. Hãy dùng `pips_result`, cột tự tính với `pip_size` cố định theo symbol: JPY 0.01, FX 0.0001, XAU/BTC/chỉ số 1.0. Quy ước này khớp với FTMO ở các lệnh mới.
+- Mọi lệnh hiện có đúng 2 deal (open + close), không có lệnh chốt từng phần. Nếu sau này có, `add_trade_management()` cần xử lý thêm.
+- Khoảng 4 lệnh không có `sltpChanges` (SL/TP đặt ngay lúc mở lệnh, hoặc không có). Khi đó dùng SL/TP trong journal.
+
+## Quy tắc gộp lệnh (người dùng đã chọn)
+
+- Gộp theo **điểm vào**: khác tài khoản, cùng symbol, cùng chiều, giờ vào lệch ≤ 10 phút, chọn ứng viên gần nhất. **Không** gộp các lệnh trong cùng một tài khoản: người dùng hay vào 2 lệnh cách nhau vài phút.
+- Thoát lệnh khác giờ vẫn gộp, gắn `exit_differs = TRUE`, và lấy dữ liệu của tài khoản đứng trước trong `accounts.json`.
+- `--match-exit` để quay lại cách cũ (bắt khớp cả giờ đóng). Kết quả hiện tại: 133 lệnh → **103 unique** (bắt khớp cả giờ đóng thì ra 106).
+
+## Kiểm tra sau khi sửa code
+
+`merge` không cần token. Sau khi sửa logic, chạy `python ftmo.py merge` trên dữ liệu có sẵn và đối chiếu: 133 lệnh, 103 unique, 479 lần dời SL/TP.
+**Cẩn thận:** `merge --match-exit` ghi đè file output. Chạy thử xong thì chạy lại `merge` mặc định.
+Nếu chưa có `data/` (máy mới), phải chạy `python ftmo.py` với token mới trước.

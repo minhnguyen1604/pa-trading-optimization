@@ -1,0 +1,15 @@
+# Token FTMO (JWT, chua ho ten + email) - KHONG BAO GIO commit
+token_curl.txt
+
+# Du lieu tai ve va ket qua - tao lai bang `python ftmo.py`
+data/
+output/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Claude Code local settings
+.claude/settings.local.json

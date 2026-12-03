@@ -1,0 +1,20 @@
+[
+  {
+    "name": "10k_passed",
+    "login": 541144114,
+    "server": "mt5_live4",
+    "enabled": true
+  },
+  {
+    "name": "100k",
+    "login": 541341662,
+    "server": "mt5_live4",
+    "enabled": true
+  },
+  {
+    "name": "10k_live",
+    "login": 521120983,
+    "server": "mt5_live2",
+    "enabled": true
+  }
+]

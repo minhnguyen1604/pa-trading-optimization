@@ -1,0 +1,224 @@
+# pa-trading-optimization: FTMO trade crawler
+
+Công cụ tải toàn bộ lịch sử lệnh và dữ liệu quản lý lệnh (lịch sử dời SL/TP) từ các tài khoản FTMO.
+Sau đó gộp các lệnh trùng nhau giữa nhiều tài khoản thành **một danh sách lệnh unique**, dùng để **phân tích ý tưởng giao dịch**.
+Kết quả **không chứa cột tiền**: không có profit, commission, swap hay volume.
+
+> Phạm vi hiện tại: chỉ phân tích ý tưởng, trên 3 tài khoản trong `accounts.json`.
+> Theo dõi lãi/lỗ là một dự án riêng, chưa làm.
+
+---
+
+## 1. Cách hoạt động
+
+FTMO không có API công khai. Trang `trader.ftmo.com` lấy dữ liệu từ API nội bộ `gw2.ftmo.com`, dùng một token đăng nhập (JWT, dạng `Bearer eyJ...`).
+Script mượn chính token đó: anh copy token từ F12 của trình duyệt và dán vào file `token_curl.txt`.
+Cách này giống công cụ The5er làm trước đây.
+
+- Token gắn với **hồ sơ đăng nhập FTMO**, không gắn với từng tài khoản giao dịch. Một token đọc được mọi tài khoản trong hồ sơ.
+- Token **chỉ sống khoảng 5 phút**, nên lấy token xong phải chạy ngay.
+- Script **chỉ đọc**. Chỉ có 1 request POST là truy vấn tìm kiếm lịch sử lệnh, và script tự chặn mọi POST tới địa chỉ khác.
+
+```
+token_curl.txt ──► crawl   ──► data/raw/<tài khoản>.json        (lịch sử lệnh)
+               └─► details ──► data/details/<tài khoản>/<ticket>.json  (deals + dời SL/TP)
+                   merge   ──► output/ftmo_unique_trades.xlsx / .csv
+```
+
+---
+
+## 2. Cài đặt trên máy mới
+
+Cần **Python ≥ 3.10** và **git**.
+
+```powershell
+git clone <URL-repo> pa-trading-optimization
+cd pa-trading-optimization
+python -m pip install -r requirements.txt
+```
+
+Các thư viện cần có: `requests`, `pandas` (≥ 2.2), `openpyxl`.
+
+Repo **không chứa** token và dữ liệu đã tải (`token_curl.txt`, `data/`, `output/` nằm trong `.gitignore`).
+Vì vậy trên máy mới, anh chạy lại toàn bộ theo mục 4 là có đủ dữ liệu.
+
+---
+
+## 3. Cấu hình tài khoản: `accounts.json`
+
+```json
+[
+  { "name": "10k_passed", "login": 541144114, "server": "mt5_live4", "enabled": true },
+  { "name": "100k",       "login": 541341662, "server": "mt5_live4", "enabled": true },
+  { "name": "10k_live",   "login": 521120983, "server": "mt5_live2", "enabled": true }
+]
+```
+
+| Trường | Ý nghĩa |
+|---|---|
+| `name` | Tên tự đặt. Dùng làm tên file dữ liệu và hiện trong kết quả. |
+| `login` | Số tài khoản MetaTrader, hiện trên trader.ftmo.com ở mục "Account MetriX <login>". |
+| `server` | Server MT5 của tài khoản, ví dụ `mt5_live4`. Cách tìm xem bên dưới. |
+| `enabled` | Đặt `false` để bỏ tài khoản khỏi lần chạy và khỏi phân tích. |
+
+**Thứ tự trong file có ý nghĩa.** Khi một lệnh có ở nhiều tài khoản, dữ liệu của tài khoản **đứng trước** được chọn làm bản chính, gồm giá vào/ra, SL/TP và cách thoát lệnh.
+
+**Thêm tài khoản mới:**
+1. Trên trader.ftmo.com, mở MetriX của tài khoản, vào "Giao dịch đã đóng", rồi bấm vào một lệnh để mở biểu đồ lệnh.
+2. F12 → Network, tìm request `.../trading/v2/accounts/<server>/<login>/positions/...`. Đoạn `<server>` trong URL chính là `server` cần điền.
+3. Thêm một dòng mới vào `accounts.json`.
+
+---
+
+## 4. Chạy
+
+### Bước 1: lấy token (làm mỗi lần chạy)
+
+1. Đăng nhập trader.ftmo.com, mở **Account MetriX** của một tài khoản bất kỳ.
+2. Nhấn F12, vào tab **Network**, chọn lọc **Fetch/XHR**, rồi nhấn **F5**.
+3. Bấm vào một request bất kỳ tới `gw2.ftmo.com`, ví dụ `521120983?page=1&size=10` hoặc `balance-curve?limit=100`.
+4. Lấy token theo **một trong hai cách**:
+   - Tab **Headers** → *Request Headers*: copy giá trị **Authorization** (`Bearer eyJ...`).
+   - Hoặc chuột phải vào request → **Copy → Copy as cURL (bash)**. Không chọn bản *cmd*.
+5. Dán vào file `token_curl.txt` ở thư mục gốc dự án rồi lưu lại:
+   ```powershell
+   notepad token_curl.txt
+   ```
+
+> ⚠️ `token_curl.txt` chứa token, họ tên và email trong hồ sơ FTMO. **Không commit, không gửi cho ai, không dán vào chat.**
+
+### Bước 2: chạy ngay, trong vòng 5 phút
+
+```powershell
+python ftmo.py
+```
+
+Nếu chạy đúng, kết quả in ra sẽ giống thế này:
+
+```
+[*] Token con han 248 giay
+[*] 10k_passed
+    trang 1: +85 lenh (85/85)
+...
+[*] 10k_passed: chi tiet 85/85 lenh (moi tai 85)
+...
+[*] Quan ly lenh: 479 lan doi SL/TP
+[*] 133 lenh tu 3 tai khoan -> 103 lenh unique (2026-02-16 -> 2026-11-30)
+```
+
+### Các lệnh con
+
+| Lệnh | Cần token? | Việc làm |
+|---|---|---|
+| `python ftmo.py` | có | Chạy cả 3 bước `crawl` → `details` → `merge` |
+| `python ftmo.py crawl` | có | Tải lịch sử lệnh của từng tài khoản vào `data/raw/`. Lần nào cũng tải lại toàn bộ. |
+| `python ftmo.py details` | có | Tải chi tiết từng lệnh vào `data/details/`. **Lệnh nào đã có thì bỏ qua**, nên nếu token hết hạn giữa chừng thì dán token mới và chạy lại để làm tiếp. |
+| `python ftmo.py merge` | không | Gộp và xuất Excel/CSV từ dữ liệu đã tải |
+
+Các tham số:
+
+| Tham số | Mặc định | Ý nghĩa |
+|---|---|---|
+| `--tolerance-min N` | 10 | Giờ vào lệnh lệch nhau tối đa N phút thì coi là cùng 1 lệnh |
+| `--match-exit` | tắt | Chỉ ghép khi **cả giờ đóng lệnh** cũng lệch không quá N phút |
+| `--page-size N` | 100 | Số lệnh mỗi trang khi crawl. Nếu bị từ chối, script tự hạ xuống 10. |
+| `--delay S` | 0.7 | Thời gian nghỉ giữa các request, tính bằng giây |
+
+### Lỗi thường gặp
+
+| Thông báo | Cách xử lý |
+|---|---|
+| `Chua co token_curl.txt` | File chưa có hoặc rỗng. Dán token vào và **nhớ lưu file**. |
+| `Token da het han ...` | Token quá 5 phút. F5 trang FTMO, copy token mới rồi chạy lại ngay. |
+| `HTTP 401/403` | Token sai hoặc hết hạn, xử lý như trên. |
+| `Khong doc duoc cURL` | Đã chọn "Copy as cURL (**cmd**)". Phải chọn bản **bash**, hoặc chỉ dán mỗi `Bearer eyJ...`. |
+| `chua co 'server'` | Thiếu `server` trong `accounts.json`. Xem mục 3. |
+| 404 ở bước details | Sai `server` của tài khoản đó. |
+
+---
+
+## 5. Kết quả: `output/ftmo_unique_trades.xlsx`
+
+### Sheet `unique_trades`: mỗi lệnh unique 1 dòng
+
+**Thông tin lệnh** (lấy từ tài khoản ưu tiên, xem mục 3):
+
+| Cột | Ý nghĩa |
+|---|---|
+| `trade_id` | Mã lệnh sau khi gộp |
+| `source_account`, `source_ticket` | Tài khoản và ticket được chọn làm bản chính |
+| `openedAt`, `closedAt` | Giờ mở/đóng theo **giờ server FTMO** (UTC+2 mùa đông, UTC+3 mùa hè) |
+| `opened_utc`, `closed_utc` | Giờ mở/đóng theo **UTC**, chính xác đến mili giây |
+| `orderType`, `symbol` | Chiều lệnh (buy/sell) và mã giao dịch |
+| `openPrice`, `closePrice` | Giá vào, giá ra |
+| `stopLoss`, `profitTarget` | SL/TP **cuối cùng**, tức lúc đóng lệnh. Không phải SL ban đầu. |
+| `duration` | Thời gian giữ lệnh, tính bằng giây |
+| `pipProfit`, `stopLossPip`, `takeProfitPip` | Số pip do FTMO tính. ⚠️ `pipProfit` **sai với nhiều lệnh FX cũ**, nên dùng `pips_result`. |
+| `mae_*`, `mfe_*` | Lệnh từng âm sâu nhất (MAE) và dương cao nhất (MFE): số pip, giá, thời điểm |
+| `notes`, `tags` | Ghi chú và nhãn trên FTMO |
+
+**Quản lý lệnh** (tính từ lịch sử dời SL/TP):
+
+| Cột | Ý nghĩa |
+|---|---|
+| `pip_size` | Kích thước 1 pip: JPY 0.01, FX 0.0001, vàng/chỉ số/crypto 1.0. Theo đúng quy ước FTMO. |
+| `initial_sl`, `initial_tp` | Giá SL/TP lúc **mới đặt** |
+| `initial_sl_pips`, `initial_tp_pips` | Khoảng cách SL/TP ban đầu so với giá vào, tính bằng pip. Đây là rủi ro ban đầu (1R). |
+| `sl_set_after_min` | Số phút sau khi vào lệnh thì đặt SL |
+| `n_sltp_changes`, `n_sl_changes`, `n_tp_changes` | Số lần sửa SL/TP, số lần dời SL, số lần dời TP |
+| `moved_to_be_after_min` | Số phút đến khi SL về hòa vốn hoặc tốt hơn. Trống nghĩa là không dời. |
+| `final_sl_pips` | Rủi ro còn lại lúc đóng lệnh. **≤ 0 nghĩa là SL đã khóa lãi.** |
+| `exit_type` | `sl`, `tp` hoặc `manual`. Ước lượng bằng cách so giá đóng với SL/TP cuối, sai lệch tối đa 2 pip. |
+| `pips_result` | Kết quả tính bằng pip, theo `pip_size` |
+| `r_multiple` | Kết quả tính theo bội số rủi ro ban đầu: `pips_result / initial_sl_pips` |
+
+**Thông tin về việc gộp lệnh:**
+
+| Cột | Ý nghĩa |
+|---|---|
+| `accounts`, `n_accounts`, `tickets` | Lệnh có ở những tài khoản nào, và ticket tương ứng ở từng tài khoản |
+| `max_open_diff_sec` | Giờ vào lệnh giữa các tài khoản lệch nhau bao nhiêu giây |
+| `max_close_diff_min` | Giờ đóng lệnh giữa các tài khoản lệch nhau bao nhiêu phút |
+| `exit_differs` | TRUE nếu các tài khoản đóng lệnh lệch nhau hơn `--tolerance-min` phút |
+
+### Sheet `all_trades`
+
+Toàn bộ lệnh của mọi tài khoản, mỗi lệnh gốc 1 dòng, kèm `trade_id`. Dùng để kiểm tra cách gộp, hoặc xem tài khoản khác thoát lệnh thế nào.
+
+### Sheet `sltp_changes`
+
+Mỗi lần sửa SL/TP là 1 dòng: `trade_id`, `account`, `ticket`, `change_no`, `changed_at_utc`, `min_after_open`, `stopLoss`, `takeProfit`, `sl_risk_pips` (> 0 là còn rủi ro, ≤ 0 là đã khóa lãi), `tp_pips`.
+
+### `output/ftmo_unique_trades.csv`
+
+Bản CSV của sheet `unique_trades`, mã hóa UTF-8 có BOM để mở bằng Excel không lỗi font.
+
+---
+
+## 6. Quy tắc gộp lệnh
+
+Các tài khoản chạy cùng một ý tưởng nên cùng một lệnh xuất hiện ở nhiều tài khoản. Mỗi tài khoản lại cho lệnh đó một ticket khác, và giờ khớp lệch nhau vài giây đến vài phút.
+
+Hai lệnh được coi là **cùng một lệnh** khi:
+- ở **hai tài khoản khác nhau** (các lệnh trong cùng một tài khoản không bao giờ bị gộp, kể cả khi vào lệnh cách nhau vài phút),
+- cùng `symbol` và cùng chiều buy/sell,
+- giờ vào lệnh lệch nhau không quá `--tolerance-min` phút (mặc định 10),
+- nếu có nhiều ứng viên, chọn lệnh có giờ vào gần nhất.
+
+Mặc định chỉ cần **điểm vào** khớp. Nếu các tài khoản thoát lệnh khác giờ, lệnh vẫn được gộp và gắn `exit_differs = TRUE`.
+
+---
+
+## 7. Cấu trúc thư mục
+
+```
+ftmo.py            script chính (crawl, details, merge)
+accounts.json      danh sách tài khoản (login, server)
+requirements.txt   thư viện Python cần cài
+README.md          tài liệu này
+CLAUDE.md          hướng dẫn cho Claude Code khi làm việc với repo
+token_curl.txt     (không commit) token FTMO
+data/raw/          (không commit) lịch sử lệnh thô
+data/details/      (không commit) chi tiết từng lệnh
+output/            (không commit) Excel/CSV kết quả
+```
