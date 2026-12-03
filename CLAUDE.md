@@ -16,11 +16,11 @@ Hướng dẫn cho Claude Code khi làm việc với repo này. Đọc README.md
    - Nếu họ dán token vào chat và **nhờ chạy giúp**, có thể ghi vào `token_curl.txt` rồi chạy ngay, vì token chỉ sống khoảng 5 phút. Nhắc họ lần sau đừng dán vào chat.
 3. **Phạm vi:** chỉ **phân tích ý tưởng giao dịch** trên các tài khoản trong `accounts.json`. Người dùng nói **theo dõi lãi/lỗ là dự án khác**, làm sau. Không thêm cột tiền (profit, commission, swap, volume, grossProfit) vào kết quả phân tích.
    - Hồ sơ còn tài khoản `510345825`, nhưng nằm ngoài phạm vi. Chỉ đụng tới khi người dùng yêu cầu.
-4. Không commit `token_curl.txt`, `data/`, `output/`.
+4. Không bao giờ commit `token_curl.txt`. Người dùng **muốn** commit `data/` và `output/`, nên sau mỗi lần crawl hoặc merge có thể commit cả hai. Trước khi commit, quét các file đó xem có token, email hay họ tên không.
 5. **Commit chỉ dùng tên `minhnguyen1604`, KHÔNG gắn email.** Nếu email để trống, git sẽ tự điền email của máy (thường là email công ty), nên phải ép cả author lẫn committer về email rỗng. Chạy trong Git Bash:
    `GIT_COMMITTER_NAME=minhnguyen1604 GIT_COMMITTER_EMAIL= git commit --author="minhnguyen1604 <>" -m "..."`
    PowerShell xóa biến môi trường khi gán chuỗi rỗng, nên lệnh trên không chạy đúng trong PowerShell. Kiểm tra lại bằng `git log --format="%an <%ae> | %cn <%ce>"`.
-6. Repo GitHub `minhnguyen1604/pa-trading-optimization` là **Public**. Người dùng đã biết `accounts.json` và CLAUDE.md có login/server thật mà vẫn chọn để public. Vì repo công khai, tuyệt đối không commit token, email, họ tên hay dữ liệu lệnh (`data/`, `output/`).
+6. Repo GitHub `minhnguyen1604/pa-trading-optimization` là **Public**. Người dùng đã biết `accounts.json` và CLAUDE.md có login/server thật mà vẫn chọn để public. Người dùng cũng chủ động chọn đưa `data/` và `output/` lên, dù dữ liệu thô có cột tiền. Vì repo công khai, tuyệt đối không commit token, email hay họ tên.
 
 ## Các tài khoản (tính đến 03/12/2026)
 

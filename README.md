@@ -39,8 +39,9 @@ python -m pip install -r requirements.txt
 
 Các thư viện cần có: `requests`, `pandas` (≥ 2.2), `openpyxl`.
 
-Repo **không chứa** token và dữ liệu đã tải (`token_curl.txt`, `data/`, `output/` nằm trong `.gitignore`).
-Vì vậy trên máy mới, anh chạy lại toàn bộ theo mục 4 là có đủ dữ liệu.
+Repo **có sẵn** dữ liệu đã tải (`data/`) và kết quả (`output/`) tính đến 03/12/2026. Sau khi clone, anh mở ngay được `output/ftmo_unique_trades.xlsx`, hoặc chạy `python ftmo.py merge` mà **không cần token**.
+Chỉ cần token khi muốn tải dữ liệu mới từ FTMO (mục 4).
+Repo **không chứa** token: `token_curl.txt` nằm trong `.gitignore`.
 
 ---
 
@@ -218,7 +219,7 @@ requirements.txt   thư viện Python cần cài
 README.md          tài liệu này
 CLAUDE.md          hướng dẫn cho Claude Code khi làm việc với repo
 token_curl.txt     (không commit) token FTMO
-data/raw/          (không commit) lịch sử lệnh thô
-data/details/      (không commit) chi tiết từng lệnh
-output/            (không commit) Excel/CSV kết quả
+data/raw/          lịch sử lệnh thô từ FTMO (bản gốc, có cả cột tiền)
+data/details/      chi tiết từng lệnh: deals + lịch sử dời SL/TP
+output/            Excel/CSV kết quả (không có cột tiền)
 ```

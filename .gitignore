@@ -1,9 +1,9 @@
 # Token FTMO (JWT, chua ho ten + email) - KHONG BAO GIO commit
 token_curl.txt
 
-# Du lieu tai ve va ket qua - tao lai bang `python ftmo.py`
-data/
-output/
+# data/ va output/ DUOC commit (nguoi dung muon co san du lieu tren GitHub)
+# File tam khi Excel dang mo
+~$*
 
 # Python
 __pycache__/

@@ -1,0 +1,4170 @@
+{
+  "account": "10k_passed",
+  "items": [
+    {
+      "ticket": "169793921",
+      "openedAt": "2026-09-23T16:02:03",
+      "orderType": "sell",
+      "volume": 0.02,
+      "symbol": "XAUUSD",
+      "openPrice": {
+        "value": 4308.02,
+        "formattedNumber": "4,308.02"
+      },
+      "closePrice": {
+        "value": 4263.58,
+        "formattedNumber": "4,263.58"
+      },
+      "stopLoss": {
+        "value": 4306.72,
+        "formattedNumber": "4,306.72"
+      },
+      "profitTarget": {
+        "value": 4256.59,
+        "formattedNumber": "4,256.59"
+      },
+      "closedAt": "2026-09-24T11:25:51",
+      "realizedCommission": -0.12,
+      "realizedSwap": -0.5,
+      "realizedProfit": 88.88,
+      "netProfit": 88.26,
+      "duration": 69828,
+      "pipProfit": 44.4,
+      "stopLossPip": 1.3,
+      "takeProfitPip": 51.4,
+      "hasFiles": false,
+      "notes": [],
+      "tags": [],
+      "maxAdverseExcursionDetail": {
+        "pips": -5.8,
+        "grossProfit": -11.54,
+        "price": 4313.79,
+        "at": "2026-09-23T16:30:09+03:00",
+        "reason": "Tick"
+      },
+      "maxFavorableExcursionDetail": {
+        "pips": 44.7,
+        "grossProfit": 89.34,
+        "price": 4263.35,
+        "at": "2026-09-24T11:25:50+03:00",
+        "reason": "Tick"
+      }
+    },
+    {
+      "ticket": "165368606",
+      "openedAt": "2026-09-08T05:37:48",
+      "orderType": "buy",
+      "volume": 0.18,
+      "symbol": "US100.cash",
+      "openPrice": {
+        "value": 29681.13,
+        "formattedNumber": "29,681.13"
+      },
+      "closePrice": {
+        "value": 29454.33,
+        "formattedNumber": "29,454.33"
+      },
+      "stopLoss": {
+        "value": 29200.39,
+        "formattedNumber": "29,200.39"
+      },
+      "profitTarget": {
+        "value": 30226.02,
+        "formattedNumber": "30,226.02"
+      },
+      "closedAt": "2026-09-08T16:44:39",
+      "realizedCommission": 0,
+      "realizedSwap": 0,
+      "realizedProfit": -40.82,
+      "netProfit": -40.82,
+      "duration": 40011,
+      "pipProfit": -226.8,
+      "stopLossPip": -480.7,
+      "takeProfitPip": 544.9,
+      "hasFiles": false,
+      "notes": [],
+      "tags": [],
+      "maxAdverseExcursionDetail": {
+        "pips": -229.5,
+        "grossProfit": -41.31,
+        "price": 29451.63,
+        "at": "2026-09-08T11:12:15+03:00",
+        "reason": "Tick"
+      },
+      "maxFavorableExcursionDetail": {
+        "pips": 56.1,
+        "grossProfit": 10.09,
+        "price": 29737.18,
+        "at": "2026-09-08T07:46:24+03:00",
+        "reason": "Tick"
+      }
+    },
+    {
+      "ticket": "159890529",
+      "openedAt": "2026-08-18T19:12:29",
+      "orderType": "buy",
+      "volume": 0.05,
+      "symbol": "BTCUSD",
+      "openPrice": {
+        "value": 64728.36,
+        "formattedNumber": "64,728.36"
+      },
+      "closePrice": {
+        "value": 68940.88,
+        "formattedNumber": "68,940.88"
+      },
+      "stopLoss": {
+        "value": 64794.36,
+        "formattedNumber": "64,794.36"
+      },
+      "profitTarget": {
+        "value": 68899.72,
+        "formattedNumber": "68,899.72"
+      },
+      "closedAt": "2026-08-19T18:27:43",
+      "realizedCommission": -2.17,
+      "realizedSwap": -2.69,
+      "realizedProfit": 210.63,
+      "netProfit": 205.77,
+      "duration": 83714,
+      "pipProfit": 4212.5,
+      "stopLossPip": 66,
+      "takeProfitPip": 4171.4,
+      "hasFiles": false,
+      "notes": [],
+      "tags": [],
+      "maxAdverseExcursionDetail": {
+        "pips": -597.7,
+        "grossProfit": -29.88,
+        "price": 64130.71,
+        "at": "2026-08-19T09:12:25+03:00",
+        "reason": "Tick"
+      },
+      "maxFavorableExcursionDetail": {
+        "pips": 4212.5,
+        "grossProfit": 210.63,
+        "price": 68940.88,
+        "at": "2026-08-19T18:27:43+03:00",
+        "reason": "Tick"
+      }
+    },
+    {
+      "ticket": "158401873",
+      "openedAt": "2026-08-12T19:55:27",
+      "orderType": "sell",
+      "volume": 0.05,
+      "symbol": "BTCUSD",
+      "openPrice": {
+        "value": 63481.44,
+        "formattedNumber": "63,481.44"
+      },
+      "closePrice": {
+        "value": 63388.18,
+        "formattedNumber": "63,388.18"
+      },
+      "stopLoss": {
+        "value": 65357.83,
+        "formattedNumber": "65,357.83"
+      },
+      "profitTarget": {
+        "value": 59171.26,
+        "formattedNumber": "59,171.26"
+      },
+      "closedAt": "2026-08-13T22:06:52",
+      "realizedCommission": -2.06,
+      "realizedSwap": -2.65,
+      "realizedProfit": 4.66,
+      "netProfit": -0.05,
+      "duration": 94285,
+      "pipProfit": 93.3,
+      "stopLossPip": -1876.4,
+      "takeProfitPip": 4310.2,
+      "hasFiles": false,
+      "notes": [],
+      "tags": [],
+      "maxAdverseExcursionDetail": {
+        "pips": -509.9,
+        "grossProfit": -25.49,
+        "price": 63991.3,
+        "at": "2026-08-13T08:16:03+03:00",
+        "reason": "Tick"
+      },
+      "maxFavorableExcursionDetail": {
+        "pips": 672.4,
+        "grossProfit": 33.62,
+        "price": 62809.08,
+        "at": "2026-08-13T19:42:13+03:00",
+        "reason": "Tick"
+      }
+    },
+    {
+      "ticket": "157324129",
+      "openedAt": "2026-08-10T04:22:17",
+      "orderType": "buy",
+      "volume": 0.08,
+      "symbol": "BTCUSD",
+      "openPrice": {
+        "value": 64997.22,
+        "formattedNumber": "64,997.22"
+      },
+      "closePrice": {
+        "value": 65088.96,
+        "formattedNumber": "65,088.96"
+      },
+      "stopLoss": {
+        "value": 63777.84,
+        "formattedNumber": "63,777.84"
+      },
+      "profitTarget": {
+        "value": 67574.64,
+        "formattedNumber": "67,574.64"
+      },
+      "closedAt": "2026-08-10T12:32:32",
+      "realizedCommission": -3.38,
+      "realizedSwap": 0,
+      "realizedProfit": 7.34,
+      "netProfit": 3.96,
+      "duration": 29415,
+      "pipProfit": 91.7,
+      "stopLossPip": -1219.4,
+      "takeProfitPip": 2577.4,
+      "hasFiles": false,
+      "notes": [],
+      "tags": [],
+      "maxAdverseExcursionDetail": {
+        "pips": -134.1,
+        "grossProfit": -10.72,
+        "price": 64863.17,
+        "at": "2026-08-10T04:38:10+03:00",
+        "reason": "Tick"
+      },
+      "maxFavorableExcursionDetail": {
+        "pips": 375.7,
+        "grossProfit": 30.05,
+        "price": 65372.87,
+        "at": "2026-08-10T04:50:25+03:00",
+        "reason": "Tick"
+      }
+    },
+    {
+      "ticket": "156154079",
+      "openedAt": "2026-08-05T05:05:05",
+      "orderType": "buy",
+      "volume": 0.01,
+      "symbol": "XAUUSD",
+      "openPrice": {
+        "value": 4098.28,
+        "formattedNumber": "4,098.28"
+      },
+      "closePrice": {
+        "value": 4257.01,
+        "formattedNumber": "4,257.01"
+      },
+      "stopLoss": {
+        "value": 4100.3,
+        "formattedNumber": "4,100.30"
+      },
+      "profitTarget": {
+        "value": 4299.51,
+        "formattedNumber": "4,299.51"
+      },
+      "closedAt": "2026-08-05T21:19:42",
+      "realizedCommission": -0.06,
+      "realizedSwap": 0,
+      "realizedProfit": 158.73,
+      "netProfit": 158.67,
+      "duration": 58477,
+      "pipProfit": 158.7,
+      "stopLossPip": 2,
+      "takeProfitPip": 201.2,
+      "hasFiles": false,
+      "notes": [],
+      "tags": [],
+      "maxAdverseExcursionDetail": {
+        "pips": -3,
+        "grossProfit": -3,
+        "price": 4095.28,
+        "at": "2026-08-05T05:18:35+03:00",
+        "reason": "Tick"
+      },
+      "maxFavorableExcursionDetail": {
+        "pips": 166.8,
+        "grossProfit": 166.76,
+        "price": 4265.04,
+        "at": "2026-08-05T18:26:58+03:00",
+        "reason": "Tick"
+      }
+    },
+    {
+      "ticket": "155368830",
+      "openedAt": "2026-08-03T02:06:17",
+      "orderType": "sell",
+      "volume": 0.05,
+      "symbol": "BTCUSD",
+      "openPrice": {
+        "value": 63351.89,
+        "formattedNumber": "63,351.89"
+      },
+      "closePrice": {
+        "value": 63143.16,
+        "formattedNumber": "63,143.16"
+      },
+      "stopLoss": {
+        "value": 63319.83,
+        "formattedNumber": "63,319.83"
+      },
+      "profitTarget": {
+        "value": 59308.01,
+        "formattedNumber": "59,308.01"
+      },
+      "closedAt": "2026-08-03T16:52:24",
+      "realizedCommission": -2.06,
+      "realizedSwap": 0,
+      "realizedProfit": 10.44,
+      "netProfit": 8.38,
+      "duration": 53167,
+      "pipProfit": 208.7,
+      "stopLossPip": 32.1,
+      "takeProfitPip": 4043.9,
+      "hasFiles": false,
+      "notes": [],
+      "tags": [],
+      "maxAdverseExcursionDetail": {
+        "pips": -225.8,
+        "grossProfit": -11.29,
+        "price": 63577.64,
+        "at": "2026-08-03T02:34:12+03:00",
+        "reason": "Tick"
+      },
+      "maxFavorableExcursionDetail": {
+        "pips": 1083.2,
+        "grossProfit": 54.16,
+        "price": 62268.71,
+        "at": "2026-08-03T11:34:36+03:00",
+        "reason": "Tick"
+      }
+    },
+    {
+      "ticket": "151874883",
+      "openedAt": "2026-07-20T19:26:20",
+      "orderType": "buy",
+      "volume": 0.26,
+      "symbol": "USDJPY",
+      "openPrice": {
+        "value": 162.549,
+        "formattedNumber": "162.549"
+      },
+      "closePrice": {
+        "value": 163.421,
+        "formattedNumber": "163.421"
+      },
+      "stopLoss": {
+        "value": 162.563,
+        "formattedNumber": "162.563"
+      },
+      "profitTarget": {
+        "value": 163.553,
+        "formattedNumber": "163.553"
+      },
+      "closedAt": "2026-07-23T11:32:14",
+      "realizedCommission": -1.3,
+      "realizedSwap": 1.1,
+      "realizedProfit": 138.73,
+      "netProfit": 138.53,
+      "duration": 230754,
+      "pipProfit": 87.2,
+      "stopLossPip": 1.4,
+      "takeProfitPip": 100.4,
+      "hasFiles": false,
+      "notes": [],
+      "tags": [],
+      "maxAdverseExcursionDetail": {
+        "pips": -13.3,
+        "grossProfit": -21.29,
+        "price": 162.416,
+        "at": "2026-07-20T21:17:37+03:00",
+        "reason": "Tick"
+      },
+      "maxFavorableExcursionDetail": {
+        "pips": 87.5,
+        "grossProfit": 139.21,
+        "price": 163.424,
+        "at": "2026-07-23T10:55:10+03:00",
+        "reason": "Tick"
+      }
+    },
+    {
+      "ticket": "151873970",
+      "openedAt": "2026-07-20T19:21:49",
+      "orderType": "buy",
+      "volume": 0.11,
+      "symbol": "USDJPY",
+      "openPrice": {
+        "value": 162.547,
+        "formattedNumber": "162.547"
+      },
+      "closePrice": {
+        "value": 163.421,
+        "formattedNumber": "163.421"
+      },
+      "stopLoss": {
+        "value": 162.565,
+        "formattedNumber": "162.565"
+      },
+      "profitTarget": {
+        "value": 163.562,
+        "formattedNumber": "163.562"
+      },
+      "closedAt": "2026-07-23T11:32:14",
+      "realizedCommission": -0.56,
+      "realizedSwap": 0.46,
+      "realizedProfit": 58.83,
+      "netProfit": 58.73,
+      "duration": 231025,
+      "pipProfit": 87.4,
+      "stopLossPip": 1.8,
+      "takeProfitPip": 101.5,
+      "hasFiles": false,
+      "notes": [],
+      "tags": [],
+      "maxAdverseExcursionDetail": {
+        "pips": -13.1,
+        "grossProfit": -8.87,
+        "price": 162.416,
+        "at": "2026-07-20T21:17:37+03:00",
+        "reason": "Tick"
+      },
+      "maxFavorableExcursionDetail": {
+        "pips": 87.7,
+        "grossProfit": 59.03,
+        "price": 163.424,
+        "at": "2026-07-23T10:55:10+03:00",
+        "reason": "Tick"
+      }
+    },
+    {
+      "ticket": "151099924",
+      "openedAt": "2026-07-16T18:51:37",
+      "orderType": "buy",
+      "volume": 0.3,
+      "symbol": "USDJPY",
+      "openPrice": {
+        "value": 162.427,
+        "formattedNumber": "162.427"
+      },
+      "closePrice": {
+        "value": 162.401,
+        "formattedNumber": "162.401"
+      },
+      "stopLoss": {
+        "value": 161.898,
+        "formattedNumber": "161.898"
+      },
+      "profitTarget": {
+        "value": 163.539,
+        "formattedNumber": "163.539"
+      },
+      "closedAt": "2026-07-17T17:58:17",
+      "realizedCommission": -1.5,
+      "realizedSwap": 0.32,
+      "realizedProfit": -4.8,
+      "netProfit": -5.98,
+      "duration": 83200,
+      "pipProfit": -2.6,
+      "stopLossPip": -52.9,
+      "takeProfitPip": 111.2,
+      "hasFiles": false,
+      "notes": [],
+      "tags": [],
+      "maxAdverseExcursionDetail": {
+        "pips": -29.9,
+        "grossProfit": -55.32,
+        "price": 162.128,
+        "at": "2026-07-17T09:57:11+03:00",
+        "reason": "Tick"
+      },
+      "maxFavorableExcursionDetail": {
+        "pips": 11.5,
+        "grossProfit": 21.23,
+        "price": 162.542,
+        "at": "2026-07-16T19:27:44+03:00",
+        "reason": "Tick"
+      }
+    },
+    {
+      "ticket": "149659823",
+      "openedAt": "2026-07-13T07:08:35",
+      "orderType": "sell",
+      "volume": 0.01,
+      "symbol": "XAUUSD",
+      "openPrice": {
+        "value": 4056.37,
+        "formattedNumber": "4,056.37"
+      },
+      "closePrice": {
+        "value": 4029.1,
+        "formattedNumber": "4,029.10"
+      },
+      "stopLoss": {
+        "value": 4054.05,
+        "formattedNumber": "4,054.05"
+      },
+      "profitTarget": {
+        "value": 3886.38,
+        "formattedNumber": "3,886.38"
+      },
+      "closedAt": "2026-07-14T14:49:31",
+      "realizedCommission": -0.06,
+      "realizedSwap": -0.24,
+      "realizedProfit": 27.27,
+      "netProfit": 26.97,
+      "duration": 114056,
+      "pipProfit": 27.3,
+      "stopLossPip": 2.3,
+      "takeProfitPip": 170,
+      "hasFiles": false,
+      "notes": [],
+      "tags": [],
+      "maxAdverseExcursionDetail": {
+        "pips": -24.6,
+        "grossProfit": -24.6,
+        "price": 4080.97,
+        "at": "2026-07-13T11:23:38+03:00",
+        "reason": "Tick"
+      },
+      "maxFavorableExcursionDetail": {
+        "pips": 72.2,
+        "grossProfit": 72.2,
+        "price": 3984.17,
+        "at": "2026-07-14T03:07:33+03:00",
+        "reason": "Tick"
+      }
+    },
+    {
+      "ticket": "146852216",
+      "openedAt": "2026-07-02T10:17:31",
+      "orderType": "buy",
+      "volume": 0.01,
+      "symbol": "BTCUSD",
+      "openPrice": {
+        "value": 60178.9,
+        "formattedNumber": "60,178.90"
+      },
+      "closePrice": {
+        "value": 61981.07,
+        "formattedNumber": "61,981.07"
+      },
+      "stopLoss": {
+        "value": 58612.66,
+        "formattedNumber": "58,612.66"
+      },
+      "profitTarget": {
+        "value": 65008.62,
+        "formattedNumber": "65,008.62"
+      },
+      "closedAt": "2026-07-03T17:09:40",
+      "realizedCommission": -0.4,
+      "realizedSwap": -0.51,
+      "realizedProfit": 18.02,
+      "netProfit": 17.11,
+      "duration": 111129,
+      "pipProfit": 1802.2,
+      "stopLossPip": -1566.2,
+      "takeProfitPip": 4829.7,
+      "hasFiles": false,
+      "notes": [],
+      "tags": [],
+      "maxAdverseExcursionDetail": {
+        "pips": -98.5,
+        "grossProfit": -0.98,
+        "price": 60080.45,
+        "at": "2026-07-02T10:47:00+03:00",
+        "reason": "Tick"
+      },
+      "maxFavorableExcursionDetail": {
+        "pips": 2077.9,
+        "grossProfit": 20.78,
+        "price": 62256.76,
+        "at": "2026-07-03T16:53:19+03:00",
+        "reason": "Tick"
+      }
+    },
+    {
+      "ticket": "146813697",
+      "openedAt": "2026-07-02T08:02:33",
+      "orderType": "buy",
+      "volume": 0.04,
+      "symbol": "BTCUSD",
+      "openPrice": {
+        "value": 60674.95,
+        "formattedNumber": "60,674.95"
+      },
+      "closePrice": {
+        "value": 61981.07,
+        "formattedNumber": "61,981.07"
+      },
+      "stopLoss": {
+        "value": 58591.82,
+        "formattedNumber": "58,591.82"
+      },
+      "profitTarget": {
+        "value": 65031.33,
+        "formattedNumber": "65,031.33"
+      },
+      "closedAt": "2026-07-03T17:09:40",
+      "realizedCommission": -1.6,
+      "realizedSwap": -2.05,
+      "realizedProfit": 52.24,
+      "netProfit": 48.59,
+      "duration": 119227,
+      "pipProfit": 1306.1,
+      "stopLossPip": -2083.1,
+      "takeProfitPip": 4356.4,
+      "hasFiles": false,
+      "notes": [],
+      "tags": [],
+      "maxAdverseExcursionDetail": {
+        "pips": -594.5,
+        "grossProfit": -23.78,
+        "price": 60080.45,
+        "at": "2026-07-02T10:47:00+03:00",
+        "reason": "Tick"
+      },
+      "maxFavorableExcursionDetail": {
+        "pips": 1581.8,
+        "grossProfit": 63.27,
+        "price": 62256.76,
+        "at": "2026-07-03T16:53:19+03:00",
+        "reason": "Tick"
+      }
+    },
+    {
+      "ticket": "146160046",
+      "openedAt": "2026-06-30T17:07:14",
+      "orderType": "sell",
+      "volume": 0.06,
+      "symbol": "BTCUSD",
+      "openPrice": {
+        "value": 58999.99,
+        "formattedNumber": "58,999.99"
+      },
+      "closePrice": {
+        "value": 58882.78,
+        "formattedNumber": "58,882.78"
+      },
+      "stopLoss": {
+        "value": 58908.17,
+        "formattedNumber": "58,908.17"
+      },
+      "profitTarget": {
+        "value": 55666.06,
+        "formattedNumber": "55,666.06"
+      },
+      "closedAt": "2026-07-01T04:39:30",
+      "realizedCommission": -2.3,
+      "realizedSwap": -2.94,
+      "realizedProfit": 7.03,
+      "netProfit": 1.79,
+      "duration": 41536,
+      "pipProfit": 117.2,
+      "stopLossPip": 91.8,
+      "takeProfitPip": 3333.9,
+      "hasFiles": false,
+      "notes": [],
+      "tags": [],
+      "maxAdverseExcursionDetail": {
+        "pips": -126.6,
+        "grossProfit": -7.59,
+        "price": 59126.57,
+        "at": "2026-06-30T17:23:44+03:00",
+        "reason": "Tick"
+      },
+      "maxFavorableExcursionDetail": {
+        "pips": 1226,
+        "grossProfit": 73.56,
+        "price": 57774,
+        "at": "2026-07-01T04:13:26+03:00",
+        "reason": "Tick"
+      }
+    },
+    {
+      "ticket": "145615795",
+      "openedAt": "2026-06-29T13:00:00",
+      "orderType": "buy",
+      "volume": 0.44,
+      "symbol": "USDJPY",
+      "openPrice": {
+        "value": 161.889,
+        "formattedNumber": "161.889"
+      },
+      "closePrice": {
+        "value": 162.62,
+        "formattedNumber": "162.620"
+      },
+      "stopLoss": {
+        "value": 161.911,
+        "formattedNumber": "161.911"
+      },
+      "profitTarget": {
+        "value": 162.645,
+        "formattedNumber": "162.645"
+      },
+      "closedAt": "2026-06-30T18:40:35",
+      "realizedCommission": -2.2,
+      "realizedSwap": 1.02,
+      "realizedProfit": 197.79,
+      "netProfit": 196.61,
+      "duration": 106835,
+      "pipProfit": 73.1,
+      "stopLossPip": 2.2,
+      "takeProfitPip": 75.6,
+      "hasFiles": false,
+      "notes": [],
+      "tags": [],
+      "maxAdverseExcursionDetail": {
+        "pips": -8,
+        "grossProfit": -21.75,
+        "price": 161.809,
+        "at": "2026-06-29T14:31:40+03:00",
+        "reason": "Tick"
+      },
+      "maxFavorableExcursionDetail": {
+        "pips": 73.3,
+        "grossProfit": 198.32,
+        "price": 162.622,
+        "at": "2026-06-30T18:40:11+03:00",
+        "reason": "Tick"
+      }
+    },
+    {
+      "ticket": "143893593",
+      "openedAt": "2026-06-23T15:02:05",
+      "orderType": "sell",
+      "volume": 0.18,
+      "symbol": "GBPUSD",
+      "openPrice": {
+        "value": 1.32147,
+        "formattedNumber": "1.32147"
+      },
+      "closePrice": {
+        "value": 1.31874,
+        "formattedNumber": "1.31874"
+      },
+      "stopLoss": {
+        "value": 1.31965,
+        "formattedNumber": "1.31965"
+      },
+      "profitTarget": {
+        "value": 1.30477,
+        "formattedNumber": "1.30477"
+      },
+      "closedAt": "2026-06-25T16:21:24",
+      "realizedCommission": -0.9,
+      "realizedSwap": -4.06,
+      "realizedProfit": 49.14,
+      "netProfit": 44.18,
+      "duration": 177559,
+      "pipProfit": 27.3,
+      "stopLossPip": 18.2,
+      "takeProfitPip": 167,
+      "hasFiles": false,
+      "notes": [],
+      "tags": [],
+      "maxAdverseExcursionDetail": {
+        "pips": -7.7,
+        "grossProfit": -13.86,
+        "price": 1.32224,
+        "at": "2026-06-23T16:48:53+03:00",
+        "reason": "Tick"
+      },
+      "maxFavorableExcursionDetail": {
+        "pips": 74.4,
+        "grossProfit": 133.92,
+        "price": 1.31403,
+        "at": "2026-06-24T17:57:30+03:00",
+        "reason": "Tick"
+      }
+    },
+    {
+      "ticket": "143893506",
+      "openedAt": "2026-06-23T15:01:51",
+      "orderType": "sell",
+      "volume": 0.18,
+      "symbol": "BTCUSD",
+      "openPrice": {
+        "value": 62494.71,
+        "formattedNumber": "62,494.71"
+      },
+      "closePrice": {
+        "value": 62499.43,
+        "formattedNumber": "62,499.43"
+      },
+      "stopLoss": {
+        "value": 0,
+        "formattedNumber": "-"
+      },
+      "profitTarget": {
+        "value": 0,
+        "formattedNumber": "-"
+      },
+      "closedAt": "2026-06-23T15:01:55",
+      "realizedCommission": -7.32,
+      "realizedSwap": 0,
+      "realizedProfit": -0.85,
+      "netProfit": -8.17,
+      "duration": 4,
+      "pipProfit": -4.7,
+      "stopLossPip": 0,
+      "takeProfitPip": 0,
+      "hasFiles": false,
+      "notes": [],
+      "tags": [],
+      "maxAdverseExcursionDetail": {
+        "pips": -4.8,
+        "grossProfit": -0.86,
+        "price": 62499.49,
+        "at": "2026-06-23T15:01:54+03:00",
+        "reason": "Tick"
+      },
+      "maxFavorableExcursionDetail": {
+        "pips": -1,
+        "grossProfit": -0.18,
+        "price": 62495.71,
+        "at": "2026-06-23T15:01:51+03:00",
+        "reason": "PositionOpen"
+      }
+    },
+    {
+      "ticket": "141152513",
+      "openedAt": "2026-06-12T13:38:00",
+      "orderType": "buy",
+      "volume": 0.06,
+      "symbol": "BTCUSD",
+      "openPrice": {
+        "value": 63704.62,
+        "formattedNumber": "63,704.62"
+      },
+      "closePrice": {
+        "value": 63750.19,
+        "formattedNumber": "63,750.19"
+      },
+      "stopLoss": {
+        "value": 62188.79,
+        "formattedNumber": "62,188.79"
+      },
+      "profitTarget": {
+        "value": 67271.63,
+        "formattedNumber": "67,271.63"
+      },
+      "closedAt": "2026-06-12T21:17:30",
+      "realizedCommission": -2.48,
+      "realizedSwap": 0,
+      "realizedProfit": 2.73,
+      "netProfit": 0.25,
+      "duration": 27570,
+      "pipProfit": 45.6,
+      "stopLossPip": -1515.8,
+      "takeProfitPip": 3567,
+      "hasFiles": false,
+      "notes": [],
+      "tags": [],
+      "maxAdverseExcursionDetail": {
+        "pips": -683.4,
+        "grossProfit": -41,
+        "price": 63021.25,
+        "at": "2026-06-12T16:43:04+03:00",
+        "reason": "Tick"
+      },
+      "maxFavorableExcursionDetail": {
+        "pips": 657.6,
+        "grossProfit": 39.46,
+        "price": 64362.23,
+        "at": "2026-06-12T18:15:01+03:00",
+        "reason": "Tick"
+      }
+    },
+    {
+      "ticket": "141152493",
+      "openedAt": "2026-06-12T13:37:53",
+      "orderType": "sell",
+      "volume": 0.06,
+      "symbol": "BTCUSD",
+      "openPrice": {
+        "value": 63690.2,
+        "formattedNumber": "63,690.20"
+      },
+      "closePrice": {
+        "value": 63695.3,
+        "formattedNumber": "63,695.30"
+      },
+      "stopLoss": {
+        "value": 0,
+        "formattedNumber": "-"
+      },
+      "profitTarget": {
+        "value": 0,
+        "formattedNumber": "-"
+      },
+      "closedAt": "2026-06-12T13:37:57",
+      "realizedCommission": -2.48,
+      "realizedSwap": 0,
+      "realizedProfit": -0.31,
+      "netProfit": -2.79,
+      "duration": 4,
+      "pipProfit": -5.1,
+      "stopLossPip": 0,
+      "takeProfitPip": 0,
+      "hasFiles": false,
+      "notes": [],
+      "tags": [],
+      "maxAdverseExcursionDetail": {
+        "pips": -5.4,
+        "grossProfit": -0.32,
+        "price": 63695.61,
+        "at": "2026-06-12T13:37:55+03:00",
+        "reason": "Tick"
+      },
+      "maxFavorableExcursionDetail": {
+        "pips": -1,
+        "grossProfit": -0.06,
+        "price": 63691.2,
+        "at": "2026-06-12T13:37:53+03:00",
+        "reason": "PositionOpen"
+      }
+    },
+    {
+      "ticket": "137218824",
+      "openedAt": "2026-06-01T05:03:21",
+      "orderType": "sell",
+      "volume": 0.11,
+      "symbol": "BTCUSD",
+      "openPrice": {
+        "value": 73313.52,
+        "formattedNumber": "73,313.52"
+      },
+      "closePrice": {
+        "value": 71433.2,
+        "formattedNumber": "71,433.20"
+      },
+      "stopLoss": {
+        "value": 73282.85,
+        "formattedNumber": "73,282.85"
+      },
+      "profitTarget": {
+        "value": 71436.33,
+        "formattedNumber": "71,436.33"
+      },
+      "closedAt": "2026-06-01T16:55:19",
+      "realizedCommission": -5.17,
+      "realizedSwap": 0,
+      "realizedProfit": 206.84,
+      "netProfit": 201.67,
+      "duration": 42718,
+      "pipProfit": 1880.3,
+      "stopLossPip": 30.7,
+      "takeProfitPip": 1877.2,
+      "hasFiles": false,
+      "notes": [],
+      "tags": [],
+      "maxAdverseExcursionDetail": {
+        "pips": -685.7,
+        "grossProfit": -75.42,
+        "price": 73999.2,
+        "at": "2026-06-01T06:04:13+03:00",
+        "reason": "Tick"
+      },
+      "maxFavorableExcursionDetail": {
+        "pips": 1880.3,
+        "grossProfit": 206.84,
+        "price": 71433.19,
+        "at": "2026-06-01T16:55:19+03:00",
+        "reason": "Tick"
+      }
+    },
+    {
+      "ticket": "135856933",
+      "openedAt": "2026-05-26T15:12:25",
+      "orderType": "sell",
+      "volume": 0.02,
+      "symbol": "XAUUSD",
+      "openPrice": {
+        "value": 4510.65,
+        "formattedNumber": "4,510.65"
+      },
+      "closePrice": {
+        "value": 4404.3,
+        "formattedNumber": "4,404.30"
+      },
+      "stopLoss": {
+        "value": 4508.54,
+        "formattedNumber": "4,508.54"
+      },
+      "profitTarget": {
+        "value": 4405.12,
+        "formattedNumber": "4,405.12"
+      },
+      "closedAt": "2026-05-27T16:28:00",
+      "realizedCommission": -0.12,
+      "realizedSwap": 0.17,
+      "realizedProfit": 212.7,
+      "netProfit": 212.75,
+      "duration": 90935,
+      "pipProfit": 106.4,
+      "stopLossPip": 2.1,
+      "takeProfitPip": 105.5,
+      "hasFiles": false,
+      "notes": [],
+      "tags": [],
+      "maxAdverseExcursionDetail": {
+        "pips": -20.9,
+        "grossProfit": -41.88,
+        "price": 4531.59,
+        "at": "2026-05-26T16:44:06+03:00",
+        "reason": "Tick"
+      },
+      "maxFavorableExcursionDetail": {
+        "pips": 106.5,
+        "grossProfit": 213.08,
+        "price": 4404.11,
+        "at": "2026-05-27T16:28:00+03:00",
+        "reason": "Tick"
+      }
+    },
+    {
+      "ticket": "135205689",
+      "openedAt": "2026-05-22T14:30:45",
+      "orderType": "sell",
+      "volume": 0.02,
+      "symbol": "XAUUSD",
+      "openPrice": {
+        "value": 4512.49,
+        "formattedNumber": "4,512.49"
+      },
+      "closePrice": {
+        "value": 4520.29,
+        "formattedNumber": "4,520.29"
+      },
+      "stopLoss": {
+        "value": 4561.77,
+        "formattedNumber": "4,561.77"
+      },
+      "profitTarget": {
+        "value": 4377.57,
+        "formattedNumber": "4,377.57"
+      },
+      "closedAt": "2026-05-22T19:02:52",
+      "realizedCommission": -0.12,
+      "realizedSwap": 0,
+      "realizedProfit": -15.6,
+      "netProfit": -15.72,
+      "duration": 16327,
+      "pipProfit": -7.8,
+      "stopLossPip": -49.3,
+      "takeProfitPip": 134.9,
+      "hasFiles": false,
+      "notes": [],
+      "tags": [],
+      "maxAdverseExcursionDetail": {
+        "pips": -23.7,
+        "grossProfit": -47.36,
+        "price": 4536.17,
+        "at": "2026-05-22T15:19:26+03:00",
+        "reason": "Tick"
+      },
+      "maxFavorableExcursionDetail": {
+        "pips": 21.6,
+        "grossProfit": 43.16,
+        "price": 4490.91,
+        "at": "2026-05-22T17:14:55+03:00",
+        "reason": "Tick"
+      }
+    },
+    {
+      "ticket": "132639693",
+      "openedAt": "2026-05-14T06:59:02",
+      "orderType": "sell",
+      "volume": 0.02,
+      "symbol": "XAUUSD",
+      "openPrice": {
+        "value": 4674.88,
+        "formattedNumber": "4,674.88"
+      },
+      "closePrice": {
+        "value": 4573.31,
+        "formattedNumber": "4,573.31"
+      },
+      "stopLoss": {
+        "value": 4672.82,
+        "formattedNumber": "4,672.82"
+      },
+      "profitTarget": {
+        "value": 4573.56,
+        "formattedNumber": "4,573.56"
+      },
+      "closedAt": "2026-05-15T08:32:15",
+      "realizedCommission": -0.13,
+      "realizedSwap": -0.11,
+      "realizedProfit": 203.14,
+      "netProfit": 202.9,
+      "duration": 91993,
+      "pipProfit": 101.6,
+      "stopLossPip": 2.1,
+      "takeProfitPip": 101.3,
+      "hasFiles": false,
+      "notes": [],
+      "tags": [],
+      "maxAdverseExcursionDetail": {
+        "pips": -44.2,
+        "grossProfit": -88.4,
+        "price": 4719.08,
+        "at": "2026-05-14T10:36:55+03:00",
+        "reason": "Tick"
+      },
+      "maxFavorableExcursionDetail": {
+        "pips": 101.7,
+        "grossProfit": 203.38,
+        "price": 4573.19,
+        "at": "2026-05-15T08:32:15+03:00",
+        "reason": "Tick"
+      }
+    },
+    {
+      "ticket": "130737445",
+      "openedAt": "2026-05-07T13:48:51",
+      "orderType": "buy",
+      "volume": 0.5,
+      "symbol": "GBPUSD",
+      "openPrice": {
+        "value": 1.36231,
+        "formattedNumber": "1.36231"
+      },
+      "closePrice": {
+        "value": 1.36133,
+        "formattedNumber": "1.36133"
+      },
+      "stopLoss": {
+        "value": 1.36133,
+        "formattedNumber": "1.36133"
+      },
+      "profitTarget": {
+        "value": 1.36437,
+        "formattedNumber": "1.36437"
+      },
+      "closedAt": "2026-05-07T14:14:11",
+      "realizedCommission": -2.5,
+      "realizedSwap": 0,
+      "realizedProfit": -49,
+      "netProfit": -51.5,
+      "duration": 1520,
+      "pipProfit": 0,
+      "stopLossPip": 0,
+      "takeProfitPip": 0,
+      "hasFiles": false,
+      "notes": [],
+      "tags": [],
+      "maxAdverseExcursionDetail": {
+        "pips": -9.9,
+        "grossProfit": -49.5,
+        "price": 1.36132,
+        "at": "2026-05-07T14:14:11+03:00",
+        "reason": "Tick"
+      },
+      "maxFavorableExcursionDetail": {
+        "pips": 2,
+        "grossProfit": 10,
+        "price": 1.36251,
+        "at": "2026-05-07T13:54:38+03:00",
+        "reason": "Tick"
+      }
+    },
+    {
+      "ticket": "130636471",
+      "openedAt": "2026-05-07T09:03:12",
+      "orderType": "sell",
+      "volume": 0.5,
+      "symbol": "GBPUSD",
+      "openPrice": {
+        "value": 1.35954,
+        "formattedNumber": "1.35954"
+      },
+      "closePrice": {
+        "value": 1.36064,
+        "formattedNumber": "1.36064"
+      },
+      "stopLoss": {
+        "value": 1.36051,
+        "formattedNumber": "1.36051"
+      },
+      "profitTarget": {
+        "value": 1.35747,
+        "formattedNumber": "1.35747"
+      },
+      "closedAt": "2026-05-07T09:43:23",
+      "realizedCommission": -2.5,
+      "realizedSwap": 0,
+      "realizedProfit": -55,
+      "netProfit": -57.5,
+      "duration": 2411,
+      "pipProfit": 0,
+      "stopLossPip": 0,
+      "takeProfitPip": 0,
+      "hasFiles": false,
+      "notes": [],
+      "tags": [],
+      "maxAdverseExcursionDetail": {
+        "pips": -11,
+        "grossProfit": -55,
+        "price": 1.36064,
+        "at": "2026-05-07T09:43:23+03:00",
+        "reason": "Tick"
+      },
+      "maxFavorableExcursionDetail": {
+        "pips": 4,
+        "grossProfit": 20,
+        "price": 1.35914,
+        "at": "2026-05-07T09:30:27+03:00",
+        "reason": "Tick"
+      }
+    },
+    {
+      "ticket": "130595787",
+      "openedAt": "2026-05-07T04:18:15",
+      "orderType": "buy",
+      "volume": 0.5,
+      "symbol": "GBPUSD",
+      "openPrice": {
+        "value": 1.36006,
+        "formattedNumber": "1.36006"
+      },
+      "closePrice": {
+        "value": 1.35908,
+        "formattedNumber": "1.35908"
+      },
+      "stopLoss": {
+        "value": 1.35908,
+        "formattedNumber": "1.35908"
+      },
+      "profitTarget": {
+        "value": 1.36213,
+        "formattedNumber": "1.36213"
+      },
+      "closedAt": "2026-05-07T07:00:26",
+      "realizedCommission": -2.5,
+      "realizedSwap": 0,
+      "realizedProfit": -49,
+      "netProfit": -51.5,
+      "duration": 9731,
+      "pipProfit": 0,
+      "stopLossPip": 0,
+      "takeProfitPip": 0,
+      "hasFiles": false,
+      "notes": [],
+      "tags": [],
+      "maxAdverseExcursionDetail": {
+        "pips": -9.8,
+        "grossProfit": -49,
+        "price": 1.35908,
+        "at": "2026-05-07T07:00:26+03:00",
+        "reason": "Tick"
+      },
+      "maxFavorableExcursionDetail": {
+        "pips": 7.5,
+        "grossProfit": 37.5,
+        "price": 1.36081,
+        "at": "2026-05-07T04:47:45+03:00",
+        "reason": "Tick"
+      }
+    },
+    {
+      "ticket": "129988602",
+      "openedAt": "2026-05-05T16:07:30",
+      "orderType": "buy",
+      "volume": 0.38,
+      "symbol": "GBPUSD",
+      "openPrice": {
+        "value": 1.35502,
+        "formattedNumber": "1.35502"
+      },
+      "closePrice": {
+        "value": 1.35771,
+        "formattedNumber": "1.35771"
+      },
+      "stopLoss": {
+        "value": 1.35373,
+        "formattedNumber": "1.35373"
+      },
+      "profitTarget": {
+        "value": 1.35805,
+        "formattedNumber": "1.35805"
+      },
+      "closedAt": "2026-05-05T18:47:51",
+      "realizedCommission": -1.9,
+      "realizedSwap": 0,
+      "realizedProfit": 102.22,
+      "netProfit": 100.32,
+      "duration": 9621,
+      "pipProfit": 0,
+      "stopLossPip": 0,
+      "takeProfitPip": 0,
+      "hasFiles": false,
+      "notes": [],
+      "tags": [],
+      "maxAdverseExcursionDetail": {
+        "pips": -2.1,
+        "grossProfit": -7.98,
+        "price": 1.35481,
+        "at": "2026-05-05T16:46:16+03:00",
+        "reason": "Tick"
+      },
+      "maxFavorableExcursionDetail": {
+        "pips": 27.9,
+        "grossProfit": 106.02,
+        "price": 1.35781,
+        "at": "2026-05-05T18:46:57+03:00",
+        "reason": "Tick"
+      }
+    },
+    {
+      "ticket": "129959265",
+      "openedAt": "2026-05-05T15:06:21",
+      "orderType": "sell",
+      "volume": 0.49,
+      "symbol": "GBPUSD",
+      "openPrice": {
+        "value": 1.35339,
+        "formattedNumber": "1.35339"
+      },
+      "closePrice": {
+        "value": 1.35472,
+        "formattedNumber": "1.35472"
+      },
+      "stopLoss": {
+        "value": 1.35469,
+        "formattedNumber": "1.35469"
+      },
+      "profitTarget": {
+        "value": 0,
+        "formattedNumber": "-"
+      },
+      "closedAt": "2026-05-05T15:21:20",
+      "realizedCommission": -2.46,
+      "realizedSwap": 0,
+      "realizedProfit": -65.17,
+      "netProfit": -67.63,
+      "duration": 899,
+      "pipProfit": 0,
+      "stopLossPip": 0,
+      "takeProfitPip": 0,
+      "hasFiles": false,
+      "notes": [],
+      "tags": [],
+      "maxAdverseExcursionDetail": {
+        "pips": -13.3,
+        "grossProfit": -65.17,
+        "price": 1.35472,
+        "at": "2026-05-05T15:21:20+03:00",
+        "reason": "Tick"
+      },
+      "maxFavorableExcursionDetail": {
+        "pips": 0.3,
+        "grossProfit": 1.47,
+        "price": 1.35336,
+        "at": "2026-05-05T15:06:28+03:00",
+        "reason": "Tick"
+      }
+    },
+    {
+      "ticket": "129816986",
+      "openedAt": "2026-05-05T07:00:45",
+      "orderType": "sell",
+      "volume": 0.5,
+      "symbol": "GBPUSD",
+      "openPrice": {
+        "value": 1.3522,
+        "formattedNumber": "1.35220"
+      },
+      "closePrice": {
+        "value": 1.35324,
+        "formattedNumber": "1.35324"
+      },
+      "stopLoss": {
+        "value": 1.35318,
+        "formattedNumber": "1.35318"
+      },
+      "profitTarget": {
+        "value": 1.35012,
+        "formattedNumber": "1.35012"
+      },
+      "closedAt": "2026-05-05T09:32:33",
+      "realizedCommission": -2.5,
+      "realizedSwap": 0,
+      "realizedProfit": -52,
+      "netProfit": -54.5,
+      "duration": 9108,
+      "pipProfit": 0,
+      "stopLossPip": 0,
+      "takeProfitPip": 0,
+      "hasFiles": false,
+      "notes": [],
+      "tags": [],
+      "maxAdverseExcursionDetail": {
+        "pips": -10.4,
+        "grossProfit": -52,
+        "price": 1.35324,
+        "at": "2026-05-05T09:32:33+03:00",
+        "reason": "Tick"
+      },
+      "maxFavorableExcursionDetail": {
+        "pips": 8,
+        "grossProfit": 40,
+        "price": 1.3514,
+        "at": "2026-05-05T08:01:02+03:00",
+        "reason": "Tick"
+      }
+    },
+    {
+      "ticket": "129124140",
+      "openedAt": "2026-05-01T14:05:14",
+      "orderType": "buy",
+      "volume": 0.49,
+      "symbol": "GBPUSD",
+      "openPrice": {
+        "value": 1.36108,
+        "formattedNumber": "1.36108"
+      },
+      "closePrice": {
+        "value": 1.36115,
+        "formattedNumber": "1.36115"
+      },
+      "stopLoss": {
+        "value": 1.36115,
+        "formattedNumber": "1.36115"
+      },
+      "profitTarget": {
+        "value": 1.36319,
+        "formattedNumber": "1.36319"
+      },
+      "closedAt": "2026-05-01T14:49:07",
+      "realizedCommission": -2.46,
+      "realizedSwap": 0,
+      "realizedProfit": 3.43,
+      "netProfit": 0.97,
+      "duration": 2633,
+      "pipProfit": 0,
+      "stopLossPip": 0,
+      "takeProfitPip": 0,
+      "hasFiles": false,
+      "notes": [],
+      "tags": [],
+      "maxAdverseExcursionDetail": {
+        "pips": -2.1,
+        "grossProfit": -10.29,
+        "price": 1.36087,
+        "at": "2026-05-01T14:05:33+03:00",
+        "reason": "Tick"
+      },
+      "maxFavorableExcursionDetail": {
+        "pips": 11.7,
+        "grossProfit": 57.33,
+        "price": 1.36225,
+        "at": "2026-05-01T14:26:48+03:00",
+        "reason": "Tick"
+      }
+    },
+    {
+      "ticket": "129001725",
+      "openedAt": "2026-05-01T05:01:46",
+      "orderType": "buy",
+      "volume": 0.8,
+      "symbol": "GBPUSD",
+      "openPrice": {
+        "value": 1.36061,
+        "formattedNumber": "1.36061"
+      },
+      "closePrice": {
+        "value": 1.36062,
+        "formattedNumber": "1.36062"
+      },
+      "stopLoss": {
+        "value": 1.36064,
+        "formattedNumber": "1.36064"
+      },
+      "profitTarget": {
+        "value": 1.362,
+        "formattedNumber": "1.36200"
+      },
+      "closedAt": "2026-05-01T06:40:02",
+      "realizedCommission": -4,
+      "realizedSwap": 0,
+      "realizedProfit": 0.8,
+      "netProfit": -3.2,
+      "duration": 5896,
+      "pipProfit": 0,
+      "stopLossPip": 0,
+      "takeProfitPip": 0,
+      "hasFiles": false,
+      "notes": [],
+      "tags": [],
+      "maxAdverseExcursionDetail": {
+        "pips": -5.8,
+        "grossProfit": -46.4,
+        "price": 1.36003,
+        "at": "2026-05-01T05:50:25+03:00",
+        "reason": "Tick"
+      },
+      "maxFavorableExcursionDetail": {
+        "pips": 5.8,
+        "grossProfit": 46.4,
+        "price": 1.36119,
+        "at": "2026-05-01T06:24:23+03:00",
+        "reason": "Tick"
+      }
+    },
+    {
+      "ticket": "128217365",
+      "openedAt": "2026-04-29T06:01:08",
+      "orderType": "sell",
+      "volume": 0.56,
+      "symbol": "GBPUSD",
+      "openPrice": {
+        "value": 1.35141,
+        "formattedNumber": "1.35141"
+      },
+      "closePrice": {
+        "value": 1.34954,
+        "formattedNumber": "1.34954"
+      },
+      "stopLoss": {
+        "value": 1.35238,
+        "formattedNumber": "1.35238"
+      },
+      "profitTarget": {
+        "value": 1.34955,
+        "formattedNumber": "1.34955"
+      },
+      "closedAt": "2026-04-29T09:35:10",
+      "realizedCommission": -2.8,
+      "realizedSwap": 0,
+      "realizedProfit": 104.72,
+      "netProfit": 101.92,
+      "duration": 12842,
+      "pipProfit": 0,
+      "stopLossPip": 0,
+      "takeProfitPip": 0,
+      "hasFiles": false,
+      "notes": [],
+      "tags": [],
+      "maxAdverseExcursionDetail": {
+        "pips": -3.3,
+        "grossProfit": -18.48,
+        "price": 1.35174,
+        "at": "2026-04-29T06:25:54+03:00",
+        "reason": "Tick"
+      },
+      "maxFavorableExcursionDetail": {
+        "pips": 18.7,
+        "grossProfit": 104.72,
+        "price": 1.34954,
+        "at": "2026-04-29T09:35:10+03:00",
+        "reason": "Tick"
+      }
+    },
+    {
+      "ticket": "127289434",
+      "openedAt": "2026-04-24T17:46:14",
+      "orderType": "buy",
+      "volume": 0.43,
+      "symbol": "GBPUSD",
+      "openPrice": {
+        "value": 1.35009,
+        "formattedNumber": "1.35009"
+      },
+      "closePrice": {
+        "value": 1.35247,
+        "formattedNumber": "1.35247"
+      },
+      "stopLoss": {
+        "value": 1.35013,
+        "formattedNumber": "1.35013"
+      },
+      "profitTarget": {
+        "value": 1.35246,
+        "formattedNumber": "1.35246"
+      },
+      "closedAt": "2026-04-24T20:54:45",
+      "realizedCommission": -2.16,
+      "realizedSwap": 0,
+      "realizedProfit": 102.34,
+      "netProfit": 100.18,
+      "duration": 11311,
+      "pipProfit": 0,
+      "stopLossPip": 0,
+      "takeProfitPip": 0,
+      "hasFiles": false,
+      "notes": [],
+      "tags": [],
+      "maxAdverseExcursionDetail": {
+        "pips": -8.8,
+        "grossProfit": -37.84,
+        "price": 1.34921,
+        "at": "2026-04-24T18:38:54+03:00",
+        "reason": "Tick"
+      },
+      "maxFavorableExcursionDetail": {
+        "pips": 23.8,
+        "grossProfit": 102.34,
+        "price": 1.35247,
+        "at": "2026-04-24T20:54:44+03:00",
+        "reason": "Tick"
+      }
+    },
+    {
+      "ticket": "126996129",
+      "openedAt": "2026-04-23T21:01:39",
+      "orderType": "sell",
+      "volume": 0.32,
+      "symbol": "GBPUSD",
+      "openPrice": {
+        "value": 1.34768,
+        "formattedNumber": "1.34768"
+      },
+      "closePrice": {
+        "value": 1.34996,
+        "formattedNumber": "1.34996"
+      },
+      "stopLoss": {
+        "value": 1.35075,
+        "formattedNumber": "1.35075"
+      },
+      "profitTarget": {
+        "value": 1.34111,
+        "formattedNumber": "1.34111"
+      },
+      "closedAt": "2026-04-24T16:00:27",
+      "realizedCommission": -1.6,
+      "realizedSwap": -2.12,
+      "realizedProfit": -72.96,
+      "netProfit": -76.68,
+      "duration": 68328,
+      "pipProfit": 0,
+      "stopLossPip": 0,
+      "takeProfitPip": 0,
+      "hasFiles": false,
+      "notes": [],
+      "tags": [],
+      "maxAdverseExcursionDetail": {
+        "pips": -28.4,
+        "grossProfit": -90.88,
+        "price": 1.35052,
+        "at": "2026-04-24T14:30:05+03:00",
+        "reason": "Tick"
+      },
+      "maxFavorableExcursionDetail": {
+        "pips": 23,
+        "grossProfit": 73.6,
+        "price": 1.34538,
+        "at": "2026-04-24T06:31:43+03:00",
+        "reason": "Tick"
+      }
+    },
+    {
+      "ticket": "126778210",
+      "openedAt": "2026-04-23T13:57:28",
+      "orderType": "sell",
+      "volume": 0.31,
+      "symbol": "GBPUSD",
+      "openPrice": {
+        "value": 1.34859,
+        "formattedNumber": "1.34859"
+      },
+      "closePrice": {
+        "value": 1.35158,
+        "formattedNumber": "1.35158"
+      },
+      "stopLoss": {
+        "value": 1.35158,
+        "formattedNumber": "1.35158"
+      },
+      "profitTarget": {
+        "value": 1.3416,
+        "formattedNumber": "1.34160"
+      },
+      "closedAt": "2026-04-23T17:46:02",
+      "realizedCommission": -1.56,
+      "realizedSwap": 0,
+      "realizedProfit": -92.69,
+      "netProfit": -94.25,
+      "duration": 13714,
+      "pipProfit": 0,
+      "stopLossPip": 0,
+      "takeProfitPip": 0,
+      "hasFiles": false,
+      "notes": [],
+      "tags": [],
+      "maxAdverseExcursionDetail": {
+        "pips": -29.9,
+        "grossProfit": -92.69,
+        "price": 1.35158,
+        "at": "2026-04-23T17:46:02+03:00",
+        "reason": "Tick"
+      },
+      "maxFavorableExcursionDetail": {
+        "pips": 6.9,
+        "grossProfit": 21.39,
+        "price": 1.3479,
+        "at": "2026-04-23T16:14:57+03:00",
+        "reason": "Tick"
+      }
+    },
+    {
+      "ticket": "126458662",
+      "openedAt": "2026-04-22T16:46:16",
+      "orderType": "sell",
+      "volume": 0.7,
+      "symbol": "USDJPY",
+      "openPrice": {
+        "value": 159.146,
+        "formattedNumber": "159.146"
+      },
+      "closePrice": {
+        "value": 159.273,
+        "formattedNumber": "159.273"
+      },
+      "stopLoss": {
+        "value": 159.366,
+        "formattedNumber": "159.366"
+      },
+      "profitTarget": {
+        "value": 158.603,
+        "formattedNumber": "158.603"
+      },
+      "closedAt": "2026-04-22T17:45:26",
+      "realizedCommission": -3.5,
+      "realizedSwap": 0,
+      "realizedProfit": -55.82,
+      "netProfit": -59.32,
+      "duration": 3550,
+      "pipProfit": -0.1,
+      "stopLossPip": -0.2,
+      "takeProfitPip": 0.5,
+      "hasFiles": false,
+      "notes": [],
+      "tags": [],
+      "maxAdverseExcursionDetail": {
+        "pips": -14.5,
+        "grossProfit": -63.72,
+        "price": 159.291,
+        "at": "2026-04-22T17:32:35+03:00",
+        "reason": "Tick"
+      },
+      "maxFavorableExcursionDetail": {
+        "pips": 1.8,
+        "grossProfit": 7.92,
+        "price": 159.128,
+        "at": "2026-04-22T16:47:00+03:00",
+        "reason": "Tick"
+      }
+    },
+    {
+      "ticket": "126426526",
+      "openedAt": "2026-04-22T15:58:31",
+      "orderType": "buy",
+      "volume": 0.7,
+      "symbol": "USDJPY",
+      "openPrice": {
+        "value": 159.347,
+        "formattedNumber": "159.347"
+      },
+      "closePrice": {
+        "value": 159.112,
+        "formattedNumber": "159.112"
+      },
+      "stopLoss": {
+        "value": 159.125,
+        "formattedNumber": "159.125"
+      },
+      "profitTarget": {
+        "value": 159.81,
+        "formattedNumber": "159.810"
+      },
+      "closedAt": "2026-04-22T16:37:45",
+      "realizedCommission": -3.5,
+      "realizedSwap": 0,
+      "realizedProfit": -103.39,
+      "netProfit": -106.89,
+      "duration": 2354,
+      "pipProfit": -0.2,
+      "stopLossPip": -0.2,
+      "takeProfitPip": 0.5,
+      "hasFiles": false,
+      "notes": [],
+      "tags": [],
+      "maxAdverseExcursionDetail": {
+        "pips": -23.6,
+        "grossProfit": -103.82,
+        "price": 159.111,
+        "at": "2026-04-22T16:37:45+03:00",
+        "reason": "Tick"
+      },
+      "maxFavorableExcursionDetail": {
+        "pips": 2,
+        "grossProfit": 8.78,
+        "price": 159.367,
+        "at": "2026-04-22T16:01:00+03:00",
+        "reason": "Tick"
+      }
+    },
+    {
+      "ticket": "126305624",
+      "openedAt": "2026-04-22T09:05:18",
+      "orderType": "buy",
+      "volume": 0.27,
+      "symbol": "GBPUSD",
+      "openPrice": {
+        "value": 1.35178,
+        "formattedNumber": "1.35178"
+      },
+      "closePrice": {
+        "value": 1.34928,
+        "formattedNumber": "1.34928"
+      },
+      "stopLoss": {
+        "value": 1.34825,
+        "formattedNumber": "1.34825"
+      },
+      "profitTarget": {
+        "value": 1.35962,
+        "formattedNumber": "1.35962"
+      },
+      "closedAt": "2026-04-22T15:49:27",
+      "realizedCommission": -1.36,
+      "realizedSwap": 0,
+      "realizedProfit": -67.5,
+      "netProfit": -68.86,
+      "duration": 24249,
+      "pipProfit": 0,
+      "stopLossPip": 0,
+      "takeProfitPip": 0,
+      "hasFiles": false,
+      "notes": [],
+      "tags": [],
+      "maxAdverseExcursionDetail": {
+        "pips": -25.5,
+        "grossProfit": -68.85,
+        "price": 1.34923,
+        "at": "2026-04-22T15:36:19+03:00",
+        "reason": "Tick"
+      },
+      "maxFavorableExcursionDetail": {
+        "pips": 17.6,
+        "grossProfit": 47.52,
+        "price": 1.35354,
+        "at": "2026-04-22T12:13:06+03:00",
+        "reason": "Tick"
+      }
+    },
+    {
+      "ticket": "125784334",
+      "openedAt": "2026-04-21T03:00:40",
+      "orderType": "buy",
+      "volume": 0.49,
+      "symbol": "USDJPY",
+      "openPrice": {
+        "value": 158.859,
+        "formattedNumber": "158.859"
+      },
+      "closePrice": {
+        "value": 159.469,
+        "formattedNumber": "159.469"
+      },
+      "stopLoss": {
+        "value": 159.006,
+        "formattedNumber": "159.006"
+      },
+      "profitTarget": {
+        "value": 159.517,
+        "formattedNumber": "159.517"
+      },
+      "closedAt": "2026-04-21T19:45:26",
+      "realizedCommission": -2.46,
+      "realizedSwap": 0,
+      "realizedProfit": 187.43,
+      "netProfit": 184.97,
+      "duration": 60286,
+      "pipProfit": 0.6,
+      "stopLossPip": 0.1,
+      "takeProfitPip": 0.7,
+      "hasFiles": false,
+      "notes": [],
+      "tags": [],
+      "maxAdverseExcursionDetail": {
+        "pips": -6.7,
+        "grossProfit": -20.67,
+        "price": 158.792,
+        "at": "2026-04-21T09:58:13+03:00",
+        "reason": "Tick"
+      },
+      "maxFavorableExcursionDetail": {
+        "pips": 63.5,
+        "grossProfit": 195.09,
+        "price": 159.494,
+        "at": "2026-04-21T19:44:43+03:00",
+        "reason": "Tick"
+      }
+    },
+    {
+      "ticket": "124949948",
+      "openedAt": "2026-04-17T04:57:05",
+      "orderType": "sell",
+      "volume": 0.01,
+      "symbol": "XAUUSD",
+      "openPrice": {
+        "value": 4789.19,
+        "formattedNumber": "4,789.19"
+      },
+      "closePrice": {
+        "value": 4816.75,
+        "formattedNumber": "4,816.75"
+      },
+      "stopLoss": {
+        "value": 4816.02,
+        "formattedNumber": "4,816.02"
+      },
+      "profitTarget": {
+        "value": 4701.04,
+        "formattedNumber": "4,701.04"
+      },
+      "closedAt": "2026-04-17T15:25:26",
+      "realizedCommission": -0.06,
+      "realizedSwap": 0,
+      "realizedProfit": -27.56,
+      "netProfit": -27.62,
+      "duration": 37701,
+      "pipProfit": -27.6,
+      "stopLossPip": -26.8,
+      "takeProfitPip": 88.2,
+      "hasFiles": false,
+      "notes": [],
+      "tags": [],
+      "maxAdverseExcursionDetail": {
+        "pips": -27.6,
+        "grossProfit": -27.56,
+        "price": 4816.75,
+        "at": "2026-04-17T15:25:26+03:00",
+        "reason": "Tick"
+      },
+      "maxFavorableExcursionDetail": {
+        "pips": 10,
+        "grossProfit": 9.99,
+        "price": 4779.2,
+        "at": "2026-04-17T10:50:23+03:00",
+        "reason": "Tick"
+      }
+    },
+    {
+      "ticket": "124947876",
+      "openedAt": "2026-04-17T04:51:34",
+      "orderType": "sell",
+      "volume": 0.02,
+      "symbol": "XAUUSD",
+      "openPrice": {
+        "value": 4781.83,
+        "formattedNumber": "4,781.83"
+      },
+      "closePrice": {
+        "value": 4815.31,
+        "formattedNumber": "4,815.31"
+      },
+      "stopLoss": {
+        "value": 4815.28,
+        "formattedNumber": "4,815.28"
+      },
+      "profitTarget": {
+        "value": 4700.55,
+        "formattedNumber": "4,700.55"
+      },
+      "closedAt": "2026-04-17T15:25:22",
+      "realizedCommission": -0.14,
+      "realizedSwap": 0,
+      "realizedProfit": -66.96,
+      "netProfit": -67.1,
+      "duration": 38028,
+      "pipProfit": -33.5,
+      "stopLossPip": -33.5,
+      "takeProfitPip": 81.3,
+      "hasFiles": false,
+      "notes": [],
+      "tags": [],
+      "maxAdverseExcursionDetail": {
+        "pips": -33.5,
+        "grossProfit": -66.96,
+        "price": 4815.31,
+        "at": "2026-04-17T15:25:22+03:00",
+        "reason": "Tick"
+      },
+      "maxFavorableExcursionDetail": {
+        "pips": 2.6,
+        "grossProfit": 5.26,
+        "price": 4779.2,
+        "at": "2026-04-17T10:50:23+03:00",
+        "reason": "Tick"
+      }
+    },
+    {
+      "ticket": "124290517",
+      "openedAt": "2026-04-15T15:57:10",
+      "orderType": "buy",
+      "volume": 0.52,
+      "symbol": "EURUSD",
+      "openPrice": {
+        "value": 1.17904,
+        "formattedNumber": "1.17904"
+      },
+      "closePrice": {
+        "value": 1.17942,
+        "formattedNumber": "1.17942"
+      },
+      "stopLoss": {
+        "value": 1.1791,
+        "formattedNumber": "1.17910"
+      },
+      "profitTarget": {
+        "value": 1.18335,
+        "formattedNumber": "1.18335"
+      },
+      "closedAt": "2026-04-16T09:31:23",
+      "realizedCommission": -2.6,
+      "realizedSwap": -16.58,
+      "realizedProfit": 19.76,
+      "netProfit": 0.58,
+      "duration": 63253,
+      "pipProfit": 0,
+      "stopLossPip": 0,
+      "takeProfitPip": 0,
+      "hasFiles": false,
+      "notes": [],
+      "tags": [],
+      "maxAdverseExcursionDetail": {
+        "pips": -6.4,
+        "grossProfit": -33.28,
+        "price": 1.1784,
+        "at": "2026-04-15T16:47:35+03:00",
+        "reason": "Tick"
+      },
+      "maxFavorableExcursionDetail": {
+        "pips": 33.3,
+        "grossProfit": 173.16,
+        "price": 1.18237,
+        "at": "2026-04-16T06:07:29+03:00",
+        "reason": "Tick"
+      }
+    },
+    {
+      "ticket": "124507345",
+      "openedAt": "2026-04-16T03:37:48",
+      "orderType": "sell",
+      "volume": 0.55,
+      "symbol": "USDJPY",
+      "openPrice": {
+        "value": 158.79,
+        "formattedNumber": "158.790"
+      },
+      "closePrice": {
+        "value": 158.954,
+        "formattedNumber": "158.954"
+      },
+      "stopLoss": {
+        "value": 159.066,
+        "formattedNumber": "159.066"
+      },
+      "profitTarget": {
+        "value": 158.204,
+        "formattedNumber": "158.204"
+      },
+      "closedAt": "2026-04-16T09:31:23",
+      "realizedCommission": -2.76,
+      "realizedSwap": 0,
+      "realizedProfit": -56.75,
+      "netProfit": -59.51,
+      "duration": 21215,
+      "pipProfit": -0.2,
+      "stopLossPip": -0.3,
+      "takeProfitPip": 0.6,
+      "hasFiles": false,
+      "notes": [],
+      "tags": [],
+      "maxAdverseExcursionDetail": {
+        "pips": -16.4,
+        "grossProfit": -56.75,
+        "price": 158.954,
+        "at": "2026-04-16T09:31:21+03:00",
+        "reason": "Tick"
+      },
+      "maxFavorableExcursionDetail": {
+        "pips": 51.9,
+        "grossProfit": 180.37,
+        "price": 158.271,
+        "at": "2026-04-16T06:08:53+03:00",
+        "reason": "Tick"
+      }
+    },
+    {
+      "ticket": "122511780",
+      "openedAt": "2026-04-09T15:41:40",
+      "orderType": "buy",
+      "volume": 0.3,
+      "symbol": "GBPUSD",
+      "openPrice": {
+        "value": 1.34201,
+        "formattedNumber": "1.34201"
+      },
+      "closePrice": {
+        "value": 1.34233,
+        "formattedNumber": "1.34233"
+      },
+      "stopLoss": {
+        "value": 1.33874,
+        "formattedNumber": "1.33874"
+      },
+      "profitTarget": {
+        "value": 1.34828,
+        "formattedNumber": "1.34828"
+      },
+      "closedAt": "2026-04-10T05:21:20",
+      "realizedCommission": -1.5,
+      "realizedSwap": -1.68,
+      "realizedProfit": 9.6,
+      "netProfit": 6.42,
+      "duration": 49180,
+      "pipProfit": 0,
+      "stopLossPip": 0,
+      "takeProfitPip": 0,
+      "hasFiles": false,
+      "notes": [],
+      "tags": [],
+      "maxAdverseExcursionDetail": {
+        "pips": -16.3,
+        "grossProfit": -48.9,
+        "price": 1.34038,
+        "at": "2026-04-09T17:53:24+03:00",
+        "reason": "Tick"
+      },
+      "maxFavorableExcursionDetail": {
+        "pips": 38.2,
+        "grossProfit": 114.6,
+        "price": 1.34583,
+        "at": "2026-04-09T20:40:54+03:00",
+        "reason": "Tick"
+      }
+    },
+    {
+      "ticket": "122516521",
+      "openedAt": "2026-04-09T15:50:01",
+      "orderType": "buy",
+      "volume": 0.02,
+      "symbol": "XAUUSD",
+      "openPrice": {
+        "value": 4743.05,
+        "formattedNumber": "4,743.05"
+      },
+      "closePrice": {
+        "value": 4743.81,
+        "formattedNumber": "4,743.81"
+      },
+      "stopLoss": {
+        "value": 4701.85,
+        "formattedNumber": "4,701.85"
+      },
+      "profitTarget": {
+        "value": 4854.69,
+        "formattedNumber": "4,854.69"
+      },
+      "closedAt": "2026-04-10T05:21:13",
+      "realizedCommission": -0.14,
+      "realizedSwap": -1.81,
+      "realizedProfit": 1.52,
+      "netProfit": -0.43,
+      "duration": 48672,
+      "pipProfit": 0.8,
+      "stopLossPip": -41.2,
+      "takeProfitPip": 111.6,
+      "hasFiles": false,
+      "notes": [],
+      "tags": [],
+      "maxAdverseExcursionDetail": {
+        "pips": -4.2,
+        "grossProfit": -8.46,
+        "price": 4738.82,
+        "at": "2026-04-09T16:04:12+03:00",
+        "reason": "Tick"
+      },
+      "maxFavorableExcursionDetail": {
+        "pips": 57.9,
+        "grossProfit": 115.82,
+        "price": 4800.96,
+        "at": "2026-04-09T20:40:31+03:00",
+        "reason": "Tick"
+      }
+    },
+    {
+      "ticket": "121421016",
+      "openedAt": "2026-04-07T08:04:12",
+      "orderType": "buy",
+      "volume": 0.43,
+      "symbol": "USDJPY",
+      "openPrice": {
+        "value": 159.744,
+        "formattedNumber": "159.744"
+      },
+      "closePrice": {
+        "value": 159.754,
+        "formattedNumber": "159.754"
+      },
+      "stopLoss": {
+        "value": 159.761,
+        "formattedNumber": "159.761"
+      },
+      "profitTarget": {
+        "value": 160.497,
+        "formattedNumber": "160.497"
+      },
+      "closedAt": "2026-04-07T20:36:25",
+      "realizedCommission": -2.16,
+      "realizedSwap": 0,
+      "realizedProfit": 2.69,
+      "netProfit": 0.53,
+      "duration": 45133,
+      "pipProfit": 0,
+      "stopLossPip": 0,
+      "takeProfitPip": 0.8,
+      "hasFiles": false,
+      "notes": [],
+      "tags": [],
+      "maxAdverseExcursionDetail": {
+        "pips": -27.7,
+        "grossProfit": -74.69,
+        "price": 159.467,
+        "at": "2026-04-07T12:00:04+03:00",
+        "reason": "Tick"
+      },
+      "maxFavorableExcursionDetail": {
+        "pips": 28.5,
+        "grossProfit": 76.58,
+        "price": 160.029,
+        "at": "2026-04-07T18:09:05+03:00",
+        "reason": "Tick"
+      }
+    },
+    {
+      "ticket": "120082581",
+      "openedAt": "2026-04-01T08:27:39",
+      "orderType": "buy",
+      "volume": 0.28,
+      "symbol": "GBPUSD",
+      "openPrice": {
+        "value": 1.32545,
+        "formattedNumber": "1.32545"
+      },
+      "closePrice": {
+        "value": 1.33228,
+        "formattedNumber": "1.33228"
+      },
+      "stopLoss": {
+        "value": 1.32196,
+        "formattedNumber": "1.32196"
+      },
+      "profitTarget": {
+        "value": 1.34089,
+        "formattedNumber": "1.34089"
+      },
+      "closedAt": "2026-04-01T15:01:26",
+      "realizedCommission": -1.4,
+      "realizedSwap": 0,
+      "realizedProfit": 191.24,
+      "netProfit": 189.84,
+      "duration": 23627,
+      "pipProfit": 0,
+      "stopLossPip": 0,
+      "takeProfitPip": 0,
+      "hasFiles": false,
+      "notes": [],
+      "tags": [],
+      "maxAdverseExcursionDetail": {
+        "pips": -1.7,
+        "grossProfit": -4.76,
+        "price": 1.32528,
+        "at": "2026-04-01T08:28:11+03:00",
+        "reason": "Tick"
+      },
+      "maxFavorableExcursionDetail": {
+        "pips": 69.9,
+        "grossProfit": 195.72,
+        "price": 1.33244,
+        "at": "2026-04-01T14:57:35+03:00",
+        "reason": "Tick"
+      }
+    },
+    {
+      "ticket": "118036318",
+      "openedAt": "2026-03-25T18:59:49",
+      "orderType": "buy",
+      "volume": 0.26,
+      "symbol": "USDJPY",
+      "openPrice": {
+        "value": 159.21,
+        "formattedNumber": "159.210"
+      },
+      "closePrice": {
+        "value": 159.504,
+        "formattedNumber": "159.504"
+      },
+      "stopLoss": {
+        "value": 159.258,
+        "formattedNumber": "159.258"
+      },
+      "profitTarget": {
+        "value": 159.951,
+        "formattedNumber": "159.951"
+      },
+      "closedAt": "2026-03-27T04:10:24",
+      "realizedCommission": -1.3,
+      "realizedSwap": 2.14,
+      "realizedProfit": 47.92,
+      "netProfit": 48.76,
+      "duration": 119435,
+      "pipProfit": 0.3,
+      "stopLossPip": 0,
+      "takeProfitPip": 0.7,
+      "hasFiles": false,
+      "notes": [],
+      "tags": [],
+      "maxAdverseExcursionDetail": {
+        "pips": -8.8,
+        "grossProfit": -14.38,
+        "price": 159.122,
+        "at": "2026-03-25T19:02:18+03:00",
+        "reason": "Tick"
+      },
+      "maxFavorableExcursionDetail": {
+        "pips": 63.5,
+        "grossProfit": 103.29,
+        "price": 159.845,
+        "at": "2026-03-26T23:09:10+03:00",
+        "reason": "Tick"
+      }
+    },
+    {
+      "ticket": "117671822",
+      "openedAt": "2026-03-25T02:01:54",
+      "orderType": "sell",
+      "volume": 0.49,
+      "symbol": "USDJPY",
+      "openPrice": {
+        "value": 158.672,
+        "formattedNumber": "158.672"
+      },
+      "closePrice": {
+        "value": 158.994,
+        "formattedNumber": "158.994"
+      },
+      "stopLoss": {
+        "value": 158.992,
+        "formattedNumber": "158.992"
+      },
+      "profitTarget": {
+        "value": 158.008,
+        "formattedNumber": "158.008"
+      },
+      "closedAt": "2026-03-25T08:51:03",
+      "realizedCommission": -2.46,
+      "realizedSwap": 0,
+      "realizedProfit": -99.24,
+      "netProfit": -101.7,
+      "duration": 24549,
+      "pipProfit": -0.3,
+      "stopLossPip": -0.3,
+      "takeProfitPip": 0.7,
+      "hasFiles": false,
+      "notes": [],
+      "tags": [],
+      "maxAdverseExcursionDetail": {
+        "pips": -32.2,
+        "grossProfit": -99.24,
+        "price": 158.994,
+        "at": "2026-03-25T08:51:03+03:00",
+        "reason": "Tick"
+      },
+      "maxFavorableExcursionDetail": {
+        "pips": 9.2,
+        "grossProfit": 28.43,
+        "price": 158.58,
+        "at": "2026-03-25T03:54:41+03:00",
+        "reason": "Tick"
+      }
+    },
+    {
+      "ticket": "117582115",
+      "openedAt": "2026-03-24T19:45:55",
+      "orderType": "buy",
+      "volume": 0.01,
+      "symbol": "XAUUSD",
+      "openPrice": {
+        "value": 4426.13,
+        "formattedNumber": "4,426.13"
+      },
+      "closePrice": {
+        "value": 4394.15,
+        "formattedNumber": "4,394.15"
+      },
+      "stopLoss": {
+        "value": 4351.51,
+        "formattedNumber": "4,351.51"
+      },
+      "profitTarget": {
+        "value": 0,
+        "formattedNumber": "-"
+      },
+      "closedAt": "2026-03-24T20:09:06",
+      "realizedCommission": -0.06,
+      "realizedSwap": 0,
+      "realizedProfit": -31.98,
+      "netProfit": -32.04,
+      "duration": 1391,
+      "pipProfit": -32,
+      "stopLossPip": -74.6,
+      "takeProfitPip": 0,
+      "hasFiles": false,
+      "notes": [],
+      "tags": [],
+      "maxAdverseExcursionDetail": {
+        "pips": -35.8,
+        "grossProfit": -35.77,
+        "price": 4390.36,
+        "at": "2026-03-24T20:08:47+03:00",
+        "reason": "Tick"
+      },
+      "maxFavorableExcursionDetail": {
+        "pips": 1.1,
+        "grossProfit": 1.14,
+        "price": 4427.27,
+        "at": "2026-03-24T19:46:03+03:00",
+        "reason": "Tick"
+      }
+    },
+    {
+      "ticket": "117534856",
+      "openedAt": "2026-03-24T17:52:51",
+      "orderType": "sell",
+      "volume": 0.49,
+      "symbol": "USDJPY",
+      "openPrice": {
+        "value": 158.619,
+        "formattedNumber": "158.619"
+      },
+      "closePrice": {
+        "value": 158.806,
+        "formattedNumber": "158.806"
+      },
+      "stopLoss": {
+        "value": 158.926,
+        "formattedNumber": "158.926"
+      },
+      "profitTarget": {
+        "value": 157.969,
+        "formattedNumber": "157.969"
+      },
+      "closedAt": "2026-03-24T18:49:04",
+      "realizedCommission": -2.46,
+      "realizedSwap": 0,
+      "realizedProfit": -57.7,
+      "netProfit": -60.16,
+      "duration": 3373,
+      "pipProfit": -0.2,
+      "stopLossPip": -0.3,
+      "takeProfitPip": 0.7,
+      "hasFiles": false,
+      "notes": [],
+      "tags": [],
+      "maxAdverseExcursionDetail": {
+        "pips": -18.9,
+        "grossProfit": -58.32,
+        "price": 158.808,
+        "at": "2026-03-24T18:48:22+03:00",
+        "reason": "Tick"
+      },
+      "maxFavorableExcursionDetail": {
+        "pips": 3.7,
+        "grossProfit": 11.43,
+        "price": 158.582,
+        "at": "2026-03-24T17:54:15+03:00",
+        "reason": "Tick"
+      }
+    },
+    {
+      "ticket": "117453032",
+      "openedAt": "2026-03-24T15:59:52",
+      "orderType": "buy",
+      "volume": 0.49,
+      "symbol": "USDJPY",
+      "openPrice": {
+        "value": 158.821,
+        "formattedNumber": "158.821"
+      },
+      "closePrice": {
+        "value": 158.67,
+        "formattedNumber": "158.670"
+      },
+      "stopLoss": {
+        "value": 158.501,
+        "formattedNumber": "158.501"
+      },
+      "profitTarget": {
+        "value": 159.685,
+        "formattedNumber": "159.685"
+      },
+      "closedAt": "2026-03-24T17:22:35",
+      "realizedCommission": -2.46,
+      "realizedSwap": 0,
+      "realizedProfit": -46.63,
+      "netProfit": -49.09,
+      "duration": 4963,
+      "pipProfit": -0.2,
+      "stopLossPip": -0.3,
+      "takeProfitPip": 0.9,
+      "hasFiles": false,
+      "notes": [],
+      "tags": [],
+      "maxAdverseExcursionDetail": {
+        "pips": -15.4,
+        "grossProfit": -47.56,
+        "price": 158.667,
+        "at": "2026-03-24T17:22:25+03:00",
+        "reason": "Tick"
+      },
+      "maxFavorableExcursionDetail": {
+        "pips": 13,
+        "grossProfit": 40.08,
+        "price": 158.951,
+        "at": "2026-03-24T16:30:27+03:00",
+        "reason": "Tick"
+      }
+    },
+    {
+      "ticket": "117314152",
+      "openedAt": "2026-03-24T10:01:01",
+      "orderType": "buy",
+      "volume": 0.01,
+      "symbol": "XAUUSD",
+      "openPrice": {
+        "value": 4411.34,
+        "formattedNumber": "4,411.34"
+      },
+      "closePrice": {
+        "value": 4363.4,
+        "formattedNumber": "4,363.40"
+      },
+      "stopLoss": {
+        "value": 4323.31,
+        "formattedNumber": "4,323.31"
+      },
+      "profitTarget": {
+        "value": 4598.88,
+        "formattedNumber": "4,598.88"
+      },
+      "closedAt": "2026-03-24T15:40:17",
+      "realizedCommission": -0.06,
+      "realizedSwap": 0,
+      "realizedProfit": -47.94,
+      "netProfit": -48,
+      "duration": 20356,
+      "pipProfit": -47.9,
+      "stopLossPip": -88,
+      "takeProfitPip": 187.5,
+      "hasFiles": false,
+      "notes": [],
+      "tags": [],
+      "maxAdverseExcursionDetail": {
+        "pips": -49.3,
+        "grossProfit": -49.34,
+        "price": 4362,
+        "at": "2026-03-24T15:40:14+03:00",
+        "reason": "Tick"
+      },
+      "maxFavorableExcursionDetail": {
+        "pips": 30.4,
+        "grossProfit": 30.36,
+        "price": 4441.7,
+        "at": "2026-03-24T14:01:01+03:00",
+        "reason": "Tick"
+      }
+    },
+    {
+      "ticket": "116863565",
+      "openedAt": "2026-03-23T11:24:42",
+      "orderType": "sell",
+      "volume": 0.02,
+      "symbol": "BTCUSD",
+      "openPrice": {
+        "value": 68514.6,
+        "formattedNumber": "68,514.60"
+      },
+      "closePrice": {
+        "value": 71388.41,
+        "formattedNumber": "71,388.41"
+      },
+      "stopLoss": {
+        "value": 73181.88,
+        "formattedNumber": "73,181.88"
+      },
+      "profitTarget": {
+        "value": 58231.26,
+        "formattedNumber": "58,231.26"
+      },
+      "closedAt": "2026-03-23T16:51:20",
+      "realizedCommission": -0.91,
+      "realizedSwap": 0,
+      "realizedProfit": -57.48,
+      "netProfit": -58.39,
+      "duration": 19598,
+      "pipProfit": -2873.8,
+      "stopLossPip": -4667.3,
+      "takeProfitPip": 10283.3,
+      "hasFiles": false,
+      "notes": [],
+      "tags": [],
+      "maxAdverseExcursionDetail": {
+        "pips": -2952.3,
+        "grossProfit": -59.05,
+        "price": 71466.9,
+        "at": "2026-03-23T14:13:12+03:00",
+        "reason": "Tick"
+      },
+      "maxFavorableExcursionDetail": {
+        "pips": 634.2,
+        "grossProfit": 12.68,
+        "price": 67880.36,
+        "at": "2026-03-23T12:37:41+03:00",
+        "reason": "Tick"
+      }
+    },
+    {
+      "ticket": "116824626",
+      "openedAt": "2026-03-23T10:13:40",
+      "orderType": "sell",
+      "volume": 0.32,
+      "symbol": "GBPUSD",
+      "openPrice": {
+        "value": 1.32937,
+        "formattedNumber": "1.32937"
+      },
+      "closePrice": {
+        "value": 1.33244,
+        "formattedNumber": "1.33244"
+      },
+      "stopLoss": {
+        "value": 1.33244,
+        "formattedNumber": "1.33244"
+      },
+      "profitTarget": {
+        "value": 1.32309,
+        "formattedNumber": "1.32309"
+      },
+      "closedAt": "2026-03-23T11:22:52",
+      "realizedCommission": -1.6,
+      "realizedSwap": 0,
+      "realizedProfit": -98.24,
+      "netProfit": -99.84,
+      "duration": 4152,
+      "pipProfit": 0,
+      "stopLossPip": 0,
+      "takeProfitPip": 0,
+      "hasFiles": false,
+      "notes": [],
+      "tags": [],
+      "maxAdverseExcursionDetail": {
+        "pips": -30.7,
+        "grossProfit": -98.24,
+        "price": 1.33244,
+        "at": "2026-03-23T11:22:52+03:00",
+        "reason": "Tick"
+      },
+      "maxFavorableExcursionDetail": {
+        "pips": 11.6,
+        "grossProfit": 37.12,
+        "price": 1.32821,
+        "at": "2026-03-23T10:28:18+03:00",
+        "reason": "Tick"
+      }
+    },
+    {
+      "ticket": "115178185",
+      "openedAt": "2026-03-18T06:00:43",
+      "orderType": "sell",
+      "volume": 0.03,
+      "symbol": "XAUUSD",
+      "openPrice": {
+        "value": 4991.57,
+        "formattedNumber": "4,991.57"
+      },
+      "closePrice": {
+        "value": 4991.25,
+        "formattedNumber": "4,991.25"
+      },
+      "stopLoss": {
+        "value": 5023.14,
+        "formattedNumber": "5,023.14"
+      },
+      "profitTarget": {
+        "value": 0,
+        "formattedNumber": "-"
+      },
+      "closedAt": "2026-03-18T08:30:15",
+      "realizedCommission": -0.2,
+      "realizedSwap": 0,
+      "realizedProfit": 0.96,
+      "netProfit": 0.76,
+      "duration": 8972,
+      "pipProfit": 0.3,
+      "stopLossPip": -31.6,
+      "takeProfitPip": 0,
+      "hasFiles": false,
+      "notes": [],
+      "tags": [],
+      "maxAdverseExcursionDetail": {
+        "pips": -6.4,
+        "grossProfit": -19.2,
+        "price": 4997.97,
+        "at": "2026-03-18T06:37:58+03:00",
+        "reason": "Tick"
+      },
+      "maxFavorableExcursionDetail": {
+        "pips": 9.3,
+        "grossProfit": 27.9,
+        "price": 4982.27,
+        "at": "2026-03-18T07:40:56+03:00",
+        "reason": "Tick"
+      }
+    },
+    {
+      "ticket": "115038813",
+      "openedAt": "2026-03-17T18:30:16",
+      "orderType": "sell",
+      "volume": 0.02,
+      "symbol": "XAUUSD",
+      "openPrice": {
+        "value": 4997.44,
+        "formattedNumber": "4,997.44"
+      },
+      "closePrice": {
+        "value": 5004.36,
+        "formattedNumber": "5,004.36"
+      },
+      "stopLoss": {
+        "value": 5021.56,
+        "formattedNumber": "5,021.56"
+      },
+      "profitTarget": {
+        "value": 4907.23,
+        "formattedNumber": "4,907.23"
+      },
+      "closedAt": "2026-03-17T20:01:26",
+      "realizedCommission": -0.14,
+      "realizedSwap": 0,
+      "realizedProfit": -13.84,
+      "netProfit": -13.98,
+      "duration": 5470,
+      "pipProfit": -6.9,
+      "stopLossPip": -24.1,
+      "takeProfitPip": 90.2,
+      "hasFiles": false,
+      "notes": [],
+      "tags": [],
+      "maxAdverseExcursionDetail": {
+        "pips": -8.7,
+        "grossProfit": -17.48,
+        "price": 5006.18,
+        "at": "2026-03-17T19:30:58+03:00",
+        "reason": "Tick"
+      },
+      "maxFavorableExcursionDetail": {
+        "pips": 23.4,
+        "grossProfit": 46.84,
+        "price": 4974.02,
+        "at": "2026-03-17T18:41:46+03:00",
+        "reason": "Tick"
+      }
+    },
+    {
+      "ticket": "114812789",
+      "openedAt": "2026-03-17T10:35:46",
+      "orderType": "sell",
+      "volume": 0.65,
+      "symbol": "USDJPY",
+      "openPrice": {
+        "value": 159.217,
+        "formattedNumber": "159.217"
+      },
+      "closePrice": {
+        "value": 158.748,
+        "formattedNumber": "158.748"
+      },
+      "stopLoss": {
+        "value": 159.205,
+        "formattedNumber": "159.205"
+      },
+      "profitTarget": {
+        "value": 158.671,
+        "formattedNumber": "158.671"
+      },
+      "closedAt": "2026-03-17T16:36:37",
+      "realizedCommission": -3.26,
+      "realizedSwap": 0,
+      "realizedProfit": 192.03,
+      "netProfit": 188.77,
+      "duration": 21651,
+      "pipProfit": 0.5,
+      "stopLossPip": 0,
+      "takeProfitPip": 0.5,
+      "hasFiles": false,
+      "notes": [],
+      "tags": [],
+      "maxAdverseExcursionDetail": {
+        "pips": -7.3,
+        "grossProfit": -29.79,
+        "price": 159.29,
+        "at": "2026-03-17T10:57:53+03:00",
+        "reason": "Tick"
+      },
+      "maxFavorableExcursionDetail": {
+        "pips": 47.5,
+        "grossProfit": 194.51,
+        "price": 158.742,
+        "at": "2026-03-17T16:36:22+03:00",
+        "reason": "Tick"
+      }
+    },
+    {
+      "ticket": "114861551",
+      "openedAt": "2026-03-17T12:57:33",
+      "orderType": "sell",
+      "volume": 0.03,
+      "symbol": "XAUUSD",
+      "openPrice": {
+        "value": 5013,
+        "formattedNumber": "5,013.00"
+      },
+      "closePrice": {
+        "value": 5021.27,
+        "formattedNumber": "5,021.27"
+      },
+      "stopLoss": {
+        "value": 5036.01,
+        "formattedNumber": "5,036.01"
+      },
+      "profitTarget": {
+        "value": 4938.12,
+        "formattedNumber": "4,938.12"
+      },
+      "closedAt": "2026-03-17T16:32:27",
+      "realizedCommission": -0.22,
+      "realizedSwap": 0,
+      "realizedProfit": -24.81,
+      "netProfit": -25.03,
+      "duration": 12894,
+      "pipProfit": -8.3,
+      "stopLossPip": -23,
+      "takeProfitPip": 74.9,
+      "hasFiles": false,
+      "notes": [],
+      "tags": [],
+      "maxAdverseExcursionDetail": {
+        "pips": -11.3,
+        "grossProfit": -33.99,
+        "price": 5024.33,
+        "at": "2026-03-17T15:35:30+03:00",
+        "reason": "Tick"
+      },
+      "maxFavorableExcursionDetail": {
+        "pips": 20.4,
+        "grossProfit": 61.23,
+        "price": 4992.59,
+        "at": "2026-03-17T13:43:28+03:00",
+        "reason": "Tick"
+      }
+    },
+    {
+      "ticket": "114801748",
+      "openedAt": "2026-03-17T09:59:57",
+      "orderType": "sell",
+      "volume": 0.03,
+      "symbol": "XAUUSD",
+      "openPrice": {
+        "value": 5009.64,
+        "formattedNumber": "5,009.64"
+      },
+      "closePrice": {
+        "value": 5023.34,
+        "formattedNumber": "5,023.34"
+      },
+      "stopLoss": {
+        "value": 5039.17,
+        "formattedNumber": "5,039.17"
+      },
+      "profitTarget": {
+        "value": 4945.32,
+        "formattedNumber": "4,945.32"
+      },
+      "closedAt": "2026-03-17T10:33:23",
+      "realizedCommission": -0.22,
+      "realizedSwap": 0,
+      "realizedProfit": -41.1,
+      "netProfit": -41.32,
+      "duration": 2006,
+      "pipProfit": -13.7,
+      "stopLossPip": -29.5,
+      "takeProfitPip": 64.3,
+      "hasFiles": false,
+      "notes": [],
+      "tags": [],
+      "maxAdverseExcursionDetail": {
+        "pips": -13.7,
+        "grossProfit": -41.19,
+        "price": 5023.37,
+        "at": "2026-03-17T10:33:15+03:00",
+        "reason": "Tick"
+      },
+      "maxFavorableExcursionDetail": {
+        "pips": 0.3,
+        "grossProfit": 0.78,
+        "price": 5009.38,
+        "at": "2026-03-17T10:21:27+03:00",
+        "reason": "Tick"
+      }
+    },
+    {
+      "ticket": "114750174",
+      "openedAt": "2026-03-17T06:28:20",
+      "orderType": "buy",
+      "volume": 0.02,
+      "symbol": "XAUUSD",
+      "openPrice": {
+        "value": 5032.46,
+        "formattedNumber": "5,032.46"
+      },
+      "closePrice": {
+        "value": 5007.9,
+        "formattedNumber": "5,007.90"
+      },
+      "stopLoss": {
+        "value": 4996.97,
+        "formattedNumber": "4,996.97"
+      },
+      "profitTarget": {
+        "value": 5120.3,
+        "formattedNumber": "5,120.30"
+      },
+      "closedAt": "2026-03-17T09:19:08",
+      "realizedCommission": -0.14,
+      "realizedSwap": 0,
+      "realizedProfit": -49.12,
+      "netProfit": -49.26,
+      "duration": 10248,
+      "pipProfit": -24.6,
+      "stopLossPip": -35.5,
+      "takeProfitPip": 87.8,
+      "hasFiles": false,
+      "notes": [],
+      "tags": [],
+      "maxAdverseExcursionDetail": {
+        "pips": -25.7,
+        "grossProfit": -51.38,
+        "price": 5006.77,
+        "at": "2026-03-17T09:11:12+03:00",
+        "reason": "Tick"
+      },
+      "maxFavorableExcursionDetail": {
+        "pips": 11.8,
+        "grossProfit": 23.5,
+        "price": 5044.21,
+        "at": "2026-03-17T08:17:15+03:00",
+        "reason": "Tick"
+      }
+    },
+    {
+      "ticket": "114445953",
+      "openedAt": "2026-03-16T14:27:53",
+      "orderType": "sell",
+      "volume": 0.4,
+      "symbol": "EURUSD",
+      "openPrice": {
+        "value": 1.14738,
+        "formattedNumber": "1.14738"
+      },
+      "closePrice": {
+        "value": 1.14861,
+        "formattedNumber": "1.14861"
+      },
+      "stopLoss": {
+        "value": 1.1486,
+        "formattedNumber": "1.14860"
+      },
+      "profitTarget": {
+        "value": 1.14474,
+        "formattedNumber": "1.14474"
+      },
+      "closedAt": "2026-03-16T14:47:13",
+      "realizedCommission": -2,
+      "realizedSwap": 0,
+      "realizedProfit": -49.2,
+      "netProfit": -51.2,
+      "duration": 1160,
+      "pipProfit": 0,
+      "stopLossPip": 0,
+      "takeProfitPip": 0,
+      "hasFiles": false,
+      "notes": [],
+      "tags": [],
+      "maxAdverseExcursionDetail": {
+        "pips": -12.3,
+        "grossProfit": -49.2,
+        "price": 1.14861,
+        "at": "2026-03-16T14:47:13+03:00",
+        "reason": "Tick"
+      },
+      "maxFavorableExcursionDetail": {
+        "pips": 1.4,
+        "grossProfit": 5.6,
+        "price": 1.14724,
+        "at": "2026-03-16T14:33:57+03:00",
+        "reason": "Tick"
+      }
+    },
+    {
+      "ticket": "114377758",
+      "openedAt": "2026-03-16T11:43:14",
+      "orderType": "sell",
+      "volume": 0.42,
+      "symbol": "GBPUSD",
+      "openPrice": {
+        "value": 1.32462,
+        "formattedNumber": "1.32462"
+      },
+      "closePrice": {
+        "value": 1.32547,
+        "formattedNumber": "1.32547"
+      },
+      "stopLoss": {
+        "value": 1.3257,
+        "formattedNumber": "1.32570"
+      },
+      "profitTarget": {
+        "value": 1.32193,
+        "formattedNumber": "1.32193"
+      },
+      "closedAt": "2026-03-16T13:11:38",
+      "realizedCommission": -2.1,
+      "realizedSwap": 0,
+      "realizedProfit": -35.7,
+      "netProfit": -37.8,
+      "duration": 5304,
+      "pipProfit": 0,
+      "stopLossPip": 0,
+      "takeProfitPip": 0,
+      "hasFiles": false,
+      "notes": [],
+      "tags": [],
+      "maxAdverseExcursionDetail": {
+        "pips": -10.4,
+        "grossProfit": -43.68,
+        "price": 1.32566,
+        "at": "2026-03-16T12:49:05+03:00",
+        "reason": "Tick"
+      },
+      "maxFavorableExcursionDetail": {
+        "pips": 4.7,
+        "grossProfit": 19.74,
+        "price": 1.32415,
+        "at": "2026-03-16T12:35:40+03:00",
+        "reason": "Tick"
+      }
+    },
+    {
+      "ticket": "114377637",
+      "openedAt": "2026-03-16T11:42:57",
+      "orderType": "sell",
+      "volume": 0.42,
+      "symbol": "USDJPY",
+      "openPrice": {
+        "value": 159.335,
+        "formattedNumber": "159.335"
+      },
+      "closePrice": {
+        "value": 159.34,
+        "formattedNumber": "159.340"
+      },
+      "stopLoss": {
+        "value": 0,
+        "formattedNumber": "-"
+      },
+      "profitTarget": {
+        "value": 0,
+        "formattedNumber": "-"
+      },
+      "closedAt": "2026-03-16T11:43:02",
+      "realizedCommission": -2.1,
+      "realizedSwap": 0,
+      "realizedProfit": -1.32,
+      "netProfit": -3.42,
+      "duration": 5,
+      "pipProfit": 0,
+      "stopLossPip": 0,
+      "takeProfitPip": 0,
+      "hasFiles": false,
+      "notes": [],
+      "tags": [],
+      "maxAdverseExcursionDetail": {
+        "pips": -0.6,
+        "grossProfit": -1.58,
+        "price": 159.341,
+        "at": "2026-03-16T11:42:57+03:00",
+        "reason": "Tick"
+      },
+      "maxFavorableExcursionDetail": {
+        "pips": -0.5,
+        "grossProfit": -1.32,
+        "price": 159.34,
+        "at": "2026-03-16T11:42:57+03:00",
+        "reason": "PositionOpen"
+      }
+    },
+    {
+      "ticket": "114346959",
+      "openedAt": "2026-03-16T10:30:42",
+      "orderType": "buy",
+      "volume": 0.5,
+      "symbol": "USDJPY",
+      "openPrice": {
+        "value": 159.343,
+        "formattedNumber": "159.343"
+      },
+      "closePrice": {
+        "value": 159.231,
+        "formattedNumber": "159.231"
+      },
+      "stopLoss": {
+        "value": 159.188,
+        "formattedNumber": "159.188"
+      },
+      "profitTarget": {
+        "value": 159.676,
+        "formattedNumber": "159.676"
+      },
+      "closedAt": "2026-03-16T11:24:35",
+      "realizedCommission": -2.5,
+      "realizedSwap": 0,
+      "realizedProfit": -35.17,
+      "netProfit": -37.67,
+      "duration": 3233,
+      "pipProfit": -0.1,
+      "stopLossPip": -0.2,
+      "takeProfitPip": 0.3,
+      "hasFiles": false,
+      "notes": [],
+      "tags": [],
+      "maxAdverseExcursionDetail": {
+        "pips": -11.2,
+        "grossProfit": -35.17,
+        "price": 159.231,
+        "at": "2026-03-16T11:24:26+03:00",
+        "reason": "Tick"
+      },
+      "maxFavorableExcursionDetail": {
+        "pips": 3.7,
+        "grossProfit": 11.61,
+        "price": 159.38,
+        "at": "2026-03-16T10:43:54+03:00",
+        "reason": "Tick"
+      }
+    },
+    {
+      "ticket": "113749300",
+      "openedAt": "2026-03-13T04:40:49",
+      "orderType": "sell",
+      "volume": 0.29,
+      "symbol": "GBPUSD",
+      "openPrice": {
+        "value": 1.33625,
+        "formattedNumber": "1.33625"
+      },
+      "closePrice": {
+        "value": 1.33608,
+        "formattedNumber": "1.33608"
+      },
+      "stopLoss": {
+        "value": 1.33776,
+        "formattedNumber": "1.33776"
+      },
+      "profitTarget": {
+        "value": 1.33348,
+        "formattedNumber": "1.33348"
+      },
+      "closedAt": "2026-03-13T05:12:54",
+      "realizedCommission": -1.46,
+      "realizedSwap": 0,
+      "realizedProfit": 4.93,
+      "netProfit": 3.47,
+      "duration": 1925,
+      "pipProfit": 0,
+      "stopLossPip": 0,
+      "takeProfitPip": 0,
+      "hasFiles": false,
+      "notes": [],
+      "tags": [],
+      "maxAdverseExcursionDetail": {
+        "pips": -0.7,
+        "grossProfit": -2.03,
+        "price": 1.33632,
+        "at": "2026-03-13T04:40:52+03:00",
+        "reason": "Tick"
+      },
+      "maxFavorableExcursionDetail": {
+        "pips": 7.6,
+        "grossProfit": 22.04,
+        "price": 1.33549,
+        "at": "2026-03-13T04:58:10+03:00",
+        "reason": "Tick"
+      }
+    },
+    {
+      "ticket": "113627685",
+      "openedAt": "2026-03-12T19:41:23",
+      "orderType": "sell",
+      "volume": 0.45,
+      "symbol": "USDJPY",
+      "openPrice": {
+        "value": 159.158,
+        "formattedNumber": "159.158"
+      },
+      "closePrice": {
+        "value": 159.365,
+        "formattedNumber": "159.365"
+      },
+      "stopLoss": {
+        "value": 159.36,
+        "formattedNumber": "159.360"
+      },
+      "profitTarget": {
+        "value": 158.563,
+        "formattedNumber": "158.563"
+      },
+      "closedAt": "2026-03-12T21:07:21",
+      "realizedCommission": -2.26,
+      "realizedSwap": 0,
+      "realizedProfit": -58.45,
+      "netProfit": -60.71,
+      "duration": 5158,
+      "pipProfit": -0.2,
+      "stopLossPip": -0.2,
+      "takeProfitPip": 0.6,
+      "hasFiles": false,
+      "notes": [],
+      "tags": [],
+      "maxAdverseExcursionDetail": {
+        "pips": -20.7,
+        "grossProfit": -58.45,
+        "price": 159.365,
+        "at": "2026-03-12T21:07:21+03:00",
+        "reason": "Tick"
+      },
+      "maxFavorableExcursionDetail": {
+        "pips": 3.6,
+        "grossProfit": 10.18,
+        "price": 159.122,
+        "at": "2026-03-12T20:06:59+03:00",
+        "reason": "Tick"
+      }
+    },
+    {
+      "ticket": "113321679",
+      "openedAt": "2026-03-12T10:03:12",
+      "orderType": "buy",
+      "volume": 0.02,
+      "symbol": "XAUUSD",
+      "openPrice": {
+        "value": 5167.69,
+        "formattedNumber": "5,167.69"
+      },
+      "closePrice": {
+        "value": 5174.55,
+        "formattedNumber": "5,174.55"
+      },
+      "stopLoss": {
+        "value": 5136.91,
+        "formattedNumber": "5,136.91"
+      },
+      "profitTarget": {
+        "value": 5237.07,
+        "formattedNumber": "5,237.07"
+      },
+      "closedAt": "2026-03-12T14:19:31",
+      "realizedCommission": -0.14,
+      "realizedSwap": 0,
+      "realizedProfit": 13.72,
+      "netProfit": 13.58,
+      "duration": 15379,
+      "pipProfit": 6.9,
+      "stopLossPip": -30.8,
+      "takeProfitPip": 69.4,
+      "hasFiles": false,
+      "notes": [],
+      "tags": [],
+      "maxAdverseExcursionDetail": {
+        "pips": -2.3,
+        "grossProfit": -4.54,
+        "price": 5165.42,
+        "at": "2026-03-12T10:08:35+03:00",
+        "reason": "Tick"
+      },
+      "maxFavorableExcursionDetail": {
+        "pips": 23.8,
+        "grossProfit": 47.6,
+        "price": 5191.49,
+        "at": "2026-03-12T13:06:42+03:00",
+        "reason": "Tick"
+      }
+    },
+    {
+      "ticket": "113121683",
+      "openedAt": "2026-03-11T19:01:30",
+      "orderType": "sell",
+      "volume": 0.02,
+      "symbol": "XAUUSD",
+      "openPrice": {
+        "value": 5167.72,
+        "formattedNumber": "5,167.72"
+      },
+      "closePrice": {
+        "value": 5155.96,
+        "formattedNumber": "5,155.96"
+      },
+      "stopLoss": {
+        "value": 5183.68,
+        "formattedNumber": "5,183.68"
+      },
+      "profitTarget": {
+        "value": 5088.57,
+        "formattedNumber": "5,088.57"
+      },
+      "closedAt": "2026-03-12T09:00:21",
+      "realizedCommission": -0.14,
+      "realizedSwap": 1.24,
+      "realizedProfit": 23.52,
+      "netProfit": 24.62,
+      "duration": 50331,
+      "pipProfit": 11.8,
+      "stopLossPip": -16,
+      "takeProfitPip": 79.2,
+      "hasFiles": false,
+      "notes": [],
+      "tags": [],
+      "maxAdverseExcursionDetail": {
+        "pips": -16.3,
+        "grossProfit": -32.62,
+        "price": 5184.03,
+        "at": "2026-03-11T23:00:04+03:00",
+        "reason": "Tick"
+      },
+      "maxFavorableExcursionDetail": {
+        "pips": 41.6,
+        "grossProfit": 83.16,
+        "price": 5126.14,
+        "at": "2026-03-12T03:07:26+03:00",
+        "reason": "Tick"
+      }
+    },
+    {
+      "ticket": "112982636",
+      "openedAt": "2026-03-11T16:02:02",
+      "orderType": "sell",
+      "volume": 0.15,
+      "symbol": "GBPUSD",
+      "openPrice": {
+        "value": 1.34062,
+        "formattedNumber": "1.34062"
+      },
+      "closePrice": {
+        "value": 1.34386,
+        "formattedNumber": "1.34386"
+      },
+      "stopLoss": {
+        "value": 1.34388,
+        "formattedNumber": "1.34388"
+      },
+      "profitTarget": {
+        "value": 1.33251,
+        "formattedNumber": "1.33251"
+      },
+      "closedAt": "2026-03-11T17:01:17",
+      "realizedCommission": -0.76,
+      "realizedSwap": 0,
+      "realizedProfit": -48.6,
+      "netProfit": -49.36,
+      "duration": 3555,
+      "pipProfit": 0,
+      "stopLossPip": 0,
+      "takeProfitPip": 0,
+      "hasFiles": false,
+      "notes": [],
+      "tags": [],
+      "maxAdverseExcursionDetail": {
+        "pips": -32.7,
+        "grossProfit": -49.05,
+        "price": 1.34389,
+        "at": "2026-03-11T17:01:17+03:00",
+        "reason": "Tick"
+      },
+      "maxFavorableExcursionDetail": {
+        "pips": 5.6,
+        "grossProfit": 8.4,
+        "price": 1.34006,
+        "at": "2026-03-11T16:48:14+03:00",
+        "reason": "Tick"
+      }
+    },
+    {
+      "ticket": "112296989",
+      "openedAt": "2026-03-10T05:59:49",
+      "orderType": "buy",
+      "volume": 0.01,
+      "symbol": "XAUUSD",
+      "openPrice": {
+        "value": 5165.53,
+        "formattedNumber": "5,165.53"
+      },
+      "closePrice": {
+        "value": 5185.4,
+        "formattedNumber": "5,185.40"
+      },
+      "stopLoss": {
+        "value": 5168.94,
+        "formattedNumber": "5,168.94"
+      },
+      "profitTarget": {
+        "value": 5287.9,
+        "formattedNumber": "5,287.90"
+      },
+      "closedAt": "2026-03-11T15:07:56",
+      "realizedCommission": -0.08,
+      "realizedSwap": -0.85,
+      "realizedProfit": 19.87,
+      "netProfit": 18.94,
+      "duration": 119287,
+      "pipProfit": 19.9,
+      "stopLossPip": 3.4,
+      "takeProfitPip": 122.4,
+      "hasFiles": false,
+      "notes": [],
+      "tags": [],
+      "maxAdverseExcursionDetail": {
+        "pips": -11.3,
+        "grossProfit": -11.28,
+        "price": 5154.25,
+        "at": "2026-03-10T07:05:28+03:00",
+        "reason": "Tick"
+      },
+      "maxFavorableExcursionDetail": {
+        "pips": 72.8,
+        "grossProfit": 72.82,
+        "price": 5238.35,
+        "at": "2026-03-10T18:45:45+03:00",
+        "reason": "Tick"
+      }
+    },
+    {
+      "ticket": "111239745",
+      "openedAt": "2026-03-06T03:58:56",
+      "orderType": "buy",
+      "volume": 0.15,
+      "symbol": "GBPUSD",
+      "openPrice": {
+        "value": 1.3366,
+        "formattedNumber": "1.33660"
+      },
+      "closePrice": {
+        "value": 1.33599,
+        "formattedNumber": "1.33599"
+      },
+      "stopLoss": {
+        "value": 1.33328,
+        "formattedNumber": "1.33328"
+      },
+      "profitTarget": {
+        "value": 1.34393,
+        "formattedNumber": "1.34393"
+      },
+      "closedAt": "2026-03-06T11:02:46",
+      "realizedCommission": -0.76,
+      "realizedSwap": 0,
+      "realizedProfit": -9.15,
+      "netProfit": -9.91,
+      "duration": 25430,
+      "pipProfit": 0,
+      "stopLossPip": 0,
+      "takeProfitPip": 0,
+      "hasFiles": false,
+      "notes": [],
+      "tags": [],
+      "maxAdverseExcursionDetail": {
+        "pips": -14,
+        "grossProfit": -21,
+        "price": 1.3352,
+        "at": "2026-03-06T08:05:30+02:00",
+        "reason": "Tick"
+      },
+      "maxFavorableExcursionDetail": {
+        "pips": 13.2,
+        "grossProfit": 19.8,
+        "price": 1.33792,
+        "at": "2026-03-06T10:40:38+02:00",
+        "reason": "Tick"
+      }
+    },
+    {
+      "ticket": "110965735",
+      "openedAt": "2026-03-05T15:43:50",
+      "orderType": "sell",
+      "volume": 0.01,
+      "symbol": "XAUUSD",
+      "openPrice": {
+        "value": 5133.69,
+        "formattedNumber": "5,133.69"
+      },
+      "closePrice": {
+        "value": 5129.99,
+        "formattedNumber": "5,129.99"
+      },
+      "stopLoss": {
+        "value": 5129.95,
+        "formattedNumber": "5,129.95"
+      },
+      "profitTarget": {
+        "value": 5017.48,
+        "formattedNumber": "5,017.48"
+      },
+      "closedAt": "2026-03-06T03:50:50",
+      "realizedCommission": -0.08,
+      "realizedSwap": 0.2,
+      "realizedProfit": 3.7,
+      "netProfit": 3.82,
+      "duration": 43620,
+      "pipProfit": 3.7,
+      "stopLossPip": 3.7,
+      "takeProfitPip": 116.2,
+      "hasFiles": false,
+      "notes": [],
+      "tags": [],
+      "maxAdverseExcursionDetail": {
+        "pips": -2.4,
+        "grossProfit": -2.42,
+        "price": 5136.11,
+        "at": "2026-03-05T15:44:03+02:00",
+        "reason": "Tick"
+      },
+      "maxFavorableExcursionDetail": {
+        "pips": 81.7,
+        "grossProfit": 81.7,
+        "price": 5051.99,
+        "at": "2026-03-05T20:03:28+02:00",
+        "reason": "Tick"
+      }
+    },
+    {
+      "ticket": "109193967",
+      "openedAt": "2026-03-02T04:47:12",
+      "orderType": "buy",
+      "volume": 0.22,
+      "symbol": "USDJPY",
+      "openPrice": {
+        "value": 156.295,
+        "formattedNumber": "156.295"
+      },
+      "closePrice": {
+        "value": 157.017,
+        "formattedNumber": "157.017"
+      },
+      "stopLoss": {
+        "value": 156.323,
+        "formattedNumber": "156.323"
+      },
+      "profitTarget": {
+        "value": 157.627,
+        "formattedNumber": "157.627"
+      },
+      "closedAt": "2026-03-02T09:12:37",
+      "realizedCommission": -1.1,
+      "realizedSwap": 0,
+      "realizedProfit": 101.16,
+      "netProfit": 100.06,
+      "duration": 15925,
+      "pipProfit": 0.7,
+      "stopLossPip": 0,
+      "takeProfitPip": 1.3,
+      "hasFiles": false,
+      "notes": [],
+      "tags": [],
+      "maxAdverseExcursionDetail": {
+        "pips": -14,
+        "grossProfit": -19.72,
+        "price": 156.155,
+        "at": "2026-03-02T05:28:34+02:00",
+        "reason": "Tick"
+      },
+      "maxFavorableExcursionDetail": {
+        "pips": 73.3,
+        "grossProfit": 102.7,
+        "price": 157.028,
+        "at": "2026-03-02T09:03:27+02:00",
+        "reason": "Tick"
+      }
+    },
+    {
+      "ticket": "108588199",
+      "openedAt": "2026-02-27T03:56:54",
+      "orderType": "buy",
+      "volume": 0.02,
+      "symbol": "XAUUSD",
+      "openPrice": {
+        "value": 5191.98,
+        "formattedNumber": "5,191.98"
+      },
+      "closePrice": {
+        "value": 5174.77,
+        "formattedNumber": "5,174.77"
+      },
+      "stopLoss": {
+        "value": 5161.5,
+        "formattedNumber": "5,161.50"
+      },
+      "profitTarget": {
+        "value": 5279.36,
+        "formattedNumber": "5,279.36"
+      },
+      "closedAt": "2026-02-27T12:03:31",
+      "realizedCommission": -0.14,
+      "realizedSwap": 0,
+      "realizedProfit": -34.42,
+      "netProfit": -34.56,
+      "duration": 29197,
+      "pipProfit": -17.2,
+      "stopLossPip": -30.5,
+      "takeProfitPip": 87.4,
+      "hasFiles": false,
+      "notes": [],
+      "tags": [],
+      "maxAdverseExcursionDetail": {
+        "pips": -19.8,
+        "grossProfit": -39.6,
+        "price": 5172.18,
+        "at": "2026-02-27T11:55:20+02:00",
+        "reason": "Tick"
+      },
+      "maxFavorableExcursionDetail": {
+        "pips": 8.3,
+        "grossProfit": 16.68,
+        "price": 5200.32,
+        "at": "2026-02-27T07:58:37+02:00",
+        "reason": "Tick"
+      }
+    },
+    {
+      "ticket": "107933215",
+      "openedAt": "2026-02-25T17:59:25",
+      "orderType": "buy",
+      "volume": 0.16,
+      "symbol": "GBPUSD",
+      "openPrice": {
+        "value": 1.3534,
+        "formattedNumber": "1.35340"
+      },
+      "closePrice": {
+        "value": 1.35389,
+        "formattedNumber": "1.35389"
+      },
+      "stopLoss": {
+        "value": 1.3539,
+        "formattedNumber": "1.35390"
+      },
+      "profitTarget": {
+        "value": 1.36038,
+        "formattedNumber": "1.36038"
+      },
+      "closedAt": "2026-02-26T10:03:22",
+      "realizedCommission": -0.8,
+      "realizedSwap": -2.77,
+      "realizedProfit": 7.84,
+      "netProfit": 4.27,
+      "duration": 57837,
+      "pipProfit": 0,
+      "stopLossPip": 0,
+      "takeProfitPip": 0,
+      "hasFiles": false,
+      "notes": [],
+      "tags": [],
+      "maxAdverseExcursionDetail": {
+        "pips": -2.1,
+        "grossProfit": -3.36,
+        "price": 1.35319,
+        "at": "2026-02-25T18:07:39+02:00",
+        "reason": "Tick"
+      },
+      "maxFavorableExcursionDetail": {
+        "pips": 41.1,
+        "grossProfit": 65.76,
+        "price": 1.35751,
+        "at": "2026-02-26T04:00:46+02:00",
+        "reason": "Tick"
+      }
+    },
+    {
+      "ticket": "107684446",
+      "openedAt": "2026-02-25T09:57:25",
+      "orderType": "buy",
+      "volume": 0.2,
+      "symbol": "USDJPY",
+      "openPrice": {
+        "value": 155.883,
+        "formattedNumber": "155.883"
+      },
+      "closePrice": {
+        "value": 156.76,
+        "formattedNumber": "156.760"
+      },
+      "stopLoss": {
+        "value": 155.501,
+        "formattedNumber": "155.501"
+      },
+      "profitTarget": {
+        "value": 157.591,
+        "formattedNumber": "157.591"
+      },
+      "closedAt": "2026-02-25T12:53:08",
+      "realizedCommission": -1,
+      "realizedSwap": 0,
+      "realizedProfit": 111.89,
+      "netProfit": 110.89,
+      "duration": 10543,
+      "pipProfit": 0.9,
+      "stopLossPip": -0.4,
+      "takeProfitPip": 1.7,
+      "hasFiles": false,
+      "notes": [],
+      "tags": [],
+      "maxAdverseExcursionDetail": {
+        "pips": -1.1,
+        "grossProfit": -1.41,
+        "price": 155.872,
+        "at": "2026-02-25T09:57:25+02:00",
+        "reason": "PositionOpen"
+      },
+      "maxFavorableExcursionDetail": {
+        "pips": 89.3,
+        "grossProfit": 113.92,
+        "price": 156.776,
+        "at": "2026-02-25T12:51:18+02:00",
+        "reason": "Tick"
+      }
+    },
+    {
+      "ticket": "107142827",
+      "openedAt": "2026-02-24T06:11:08",
+      "orderType": "sell",
+      "volume": 0.15,
+      "symbol": "GBPUSD",
+      "openPrice": {
+        "value": 1.34864,
+        "formattedNumber": "1.34864"
+      },
+      "closePrice": {
+        "value": 1.3492,
+        "formattedNumber": "1.34920"
+      },
+      "stopLoss": {
+        "value": 1.35187,
+        "formattedNumber": "1.35187"
+      },
+      "profitTarget": {
+        "value": 1.33994,
+        "formattedNumber": "1.33994"
+      },
+      "closedAt": "2026-02-24T16:02:06",
+      "realizedCommission": -0.76,
+      "realizedSwap": 0,
+      "realizedProfit": -8.4,
+      "netProfit": -9.16,
+      "duration": 35458,
+      "pipProfit": 0,
+      "stopLossPip": 0,
+      "takeProfitPip": 0,
+      "hasFiles": false,
+      "notes": [],
+      "tags": [],
+      "maxAdverseExcursionDetail": {
+        "pips": -20.1,
+        "grossProfit": -30.15,
+        "price": 1.35065,
+        "at": "2026-02-24T12:36:22+02:00",
+        "reason": "Tick"
+      },
+      "maxFavorableExcursionDetail": {
+        "pips": 16.2,
+        "grossProfit": 24.3,
+        "price": 1.34702,
+        "at": "2026-02-24T10:07:35+02:00",
+        "reason": "Tick"
+      }
+    },
+    {
+      "ticket": "107230275",
+      "openedAt": "2026-02-24T11:00:15",
+      "orderType": "sell",
+      "volume": 0.25,
+      "symbol": "US100.cash",
+      "openPrice": {
+        "value": 24742.45,
+        "formattedNumber": "24,742.45"
+      },
+      "closePrice": {
+        "value": 24844.75,
+        "formattedNumber": "24,844.75"
+      },
+      "stopLoss": {
+        "value": 24925.87,
+        "formattedNumber": "24,925.87"
+      },
+      "profitTarget": {
+        "value": 24377.7,
+        "formattedNumber": "24,377.70"
+      },
+      "closedAt": "2026-02-24T14:06:16",
+      "realizedCommission": 0,
+      "realizedSwap": 0,
+      "realizedProfit": -25.58,
+      "netProfit": -25.58,
+      "duration": 11161,
+      "pipProfit": -102.3,
+      "stopLossPip": -183.4,
+      "takeProfitPip": 364.8,
+      "hasFiles": false,
+      "notes": [],
+      "tags": [],
+      "maxAdverseExcursionDetail": {
+        "pips": -102.3,
+        "grossProfit": -25.58,
+        "price": 24844.75,
+        "at": "2026-02-24T14:06:16+02:00",
+        "reason": "Tick"
+      },
+      "maxFavorableExcursionDetail": {
+        "pips": 5,
+        "grossProfit": 1.25,
+        "price": 24737.45,
+        "at": "2026-02-24T11:01:11+02:00",
+        "reason": "Tick"
+      }
+    },
+    {
+      "ticket": "107002911",
+      "openedAt": "2026-02-23T20:17:30",
+      "orderType": "sell",
+      "volume": 0.25,
+      "symbol": "US100.cash",
+      "openPrice": {
+        "value": 24731.38,
+        "formattedNumber": "24,731.38"
+      },
+      "closePrice": {
+        "value": 24826.88,
+        "formattedNumber": "24,826.88"
+      },
+      "stopLoss": {
+        "value": 24926.76,
+        "formattedNumber": "24,926.76"
+      },
+      "profitTarget": {
+        "value": 24316.56,
+        "formattedNumber": "24,316.56"
+      },
+      "closedAt": "2026-02-24T06:10:20",
+      "realizedCommission": 0,
+      "realizedSwap": 0.06,
+      "realizedProfit": -23.88,
+      "netProfit": -23.82,
+      "duration": 35570,
+      "pipProfit": -95.5,
+      "stopLossPip": -195.4,
+      "takeProfitPip": 414.8,
+      "hasFiles": false,
+      "notes": [],
+      "tags": [],
+      "maxAdverseExcursionDetail": {
+        "pips": -101.6,
+        "grossProfit": -25.39,
+        "price": 24832.95,
+        "at": "2026-02-24T05:24:41+02:00",
+        "reason": "Tick"
+      },
+      "maxFavorableExcursionDetail": {
+        "pips": 105.8,
+        "grossProfit": 26.45,
+        "price": 24625.58,
+        "at": "2026-02-23T22:13:27+02:00",
+        "reason": "Tick"
+      }
+    },
+    {
+      "ticket": "106139975",
+      "openedAt": "2026-02-20T09:24:07",
+      "orderType": "buy",
+      "volume": 0.02,
+      "symbol": "XAUUSD",
+      "openPrice": {
+        "value": 5013.18,
+        "formattedNumber": "5,013.18"
+      },
+      "closePrice": {
+        "value": 5020.44,
+        "formattedNumber": "5,020.44"
+      },
+      "stopLoss": {
+        "value": 4981.37,
+        "formattedNumber": "4,981.37"
+      },
+      "profitTarget": {
+        "value": 5119.17,
+        "formattedNumber": "5,119.17"
+      },
+      "closedAt": "2026-02-20T14:15:56",
+      "realizedCommission": -0.14,
+      "realizedSwap": 0,
+      "realizedProfit": 14.52,
+      "netProfit": 14.38,
+      "duration": 17509,
+      "pipProfit": 7.3,
+      "stopLossPip": -31.8,
+      "takeProfitPip": 106,
+      "hasFiles": false,
+      "notes": [],
+      "tags": [],
+      "maxAdverseExcursionDetail": {
+        "pips": -8.2,
+        "grossProfit": -16.36,
+        "price": 5005,
+        "at": "2026-02-20T10:12:25+02:00",
+        "reason": "Tick"
+      },
+      "maxFavorableExcursionDetail": {
+        "pips": 29.2,
+        "grossProfit": 58.48,
+        "price": 5042.42,
+        "at": "2026-02-20T11:23:40+02:00",
+        "reason": "Tick"
+      }
+    },
+    {
+      "ticket": "105145051",
+      "openedAt": "2026-02-18T05:55:43",
+      "orderType": "buy",
+      "volume": 0.15,
+      "symbol": "USDJPY",
+      "openPrice": {
+        "value": 153.574,
+        "formattedNumber": "153.574"
+      },
+      "closePrice": {
+        "value": 154.565,
+        "formattedNumber": "154.565"
+      },
+      "stopLoss": {
+        "value": 153.59,
+        "formattedNumber": "153.590"
+      },
+      "profitTarget": {
+        "value": 154.652,
+        "formattedNumber": "154.652"
+      },
+      "closedAt": "2026-02-18T19:48:11",
+      "realizedCommission": -0.76,
+      "realizedSwap": 0,
+      "realizedProfit": 96.17,
+      "netProfit": 95.41,
+      "duration": 49948,
+      "pipProfit": 1,
+      "stopLossPip": 0,
+      "takeProfitPip": 1.1,
+      "hasFiles": false,
+      "notes": [],
+      "tags": [],
+      "maxAdverseExcursionDetail": {
+        "pips": -18.3,
+        "grossProfit": -17.89,
+        "price": 153.391,
+        "at": "2026-02-18T08:50:06+02:00",
+        "reason": "Tick"
+      },
+      "maxFavorableExcursionDetail": {
+        "pips": 102,
+        "grossProfit": 98.97,
+        "price": 154.594,
+        "at": "2026-02-18T19:39:11+02:00",
+        "reason": "Tick"
+      }
+    },
+    {
+      "ticket": "105008405",
+      "openedAt": "2026-02-17T18:33:48",
+      "orderType": "buy",
+      "volume": 0.21,
+      "symbol": "USDJPY",
+      "openPrice": {
+        "value": 153.618,
+        "formattedNumber": "153.618"
+      },
+      "closePrice": {
+        "value": 153.263,
+        "formattedNumber": "153.263"
+      },
+      "stopLoss": {
+        "value": 153.263,
+        "formattedNumber": "153.263"
+      },
+      "profitTarget": {
+        "value": 154.408,
+        "formattedNumber": "154.408"
+      },
+      "closedAt": "2026-02-17T21:58:42",
+      "realizedCommission": -1.06,
+      "realizedSwap": 0,
+      "realizedProfit": -48.64,
+      "netProfit": -49.7,
+      "duration": 12294,
+      "pipProfit": -0.4,
+      "stopLossPip": -0.4,
+      "takeProfitPip": 0.8,
+      "hasFiles": false,
+      "notes": [],
+      "tags": [],
+      "maxAdverseExcursionDetail": {
+        "pips": -35.5,
+        "grossProfit": -48.64,
+        "price": 153.263,
+        "at": "2026-02-17T21:58:42+02:00",
+        "reason": "Tick"
+      },
+      "maxFavorableExcursionDetail": {
+        "pips": 0.3,
+        "grossProfit": 0.41,
+        "price": 153.621,
+        "at": "2026-02-17T18:34:07+02:00",
+        "reason": "Tick"
+      }
+    },
+    {
+      "ticket": "104743632",
+      "openedAt": "2026-02-17T11:07:54",
+      "orderType": "sell",
+      "volume": 0.18,
+      "symbol": "USDJPY",
+      "openPrice": {
+        "value": 152.817,
+        "formattedNumber": "152.817"
+      },
+      "closePrice": {
+        "value": 153.213,
+        "formattedNumber": "153.213"
+      },
+      "stopLoss": {
+        "value": 153.213,
+        "formattedNumber": "153.213"
+      },
+      "profitTarget": {
+        "value": 151.947,
+        "formattedNumber": "151.947"
+      },
+      "closedAt": "2026-02-17T15:42:34",
+      "realizedCommission": -0.9,
+      "realizedSwap": 0,
+      "realizedProfit": -46.52,
+      "netProfit": -47.42,
+      "duration": 16480,
+      "pipProfit": -0.4,
+      "stopLossPip": -0.4,
+      "takeProfitPip": 0.9,
+      "hasFiles": false,
+      "notes": [],
+      "tags": [],
+      "maxAdverseExcursionDetail": {
+        "pips": -39.6,
+        "grossProfit": -46.52,
+        "price": 153.213,
+        "at": "2026-02-17T15:42:34+02:00",
+        "reason": "Tick"
+      },
+      "maxFavorableExcursionDetail": {
+        "pips": 4.1,
+        "grossProfit": 4.83,
+        "price": 152.776,
+        "at": "2026-02-17T11:10:58+02:00",
+        "reason": "Tick"
+      }
+    },
+    {
+      "ticket": "104452577",
+      "openedAt": "2026-02-16T15:26:47",
+      "orderType": "sell",
+      "volume": 0.21,
+      "symbol": "EURUSD",
+      "openPrice": {
+        "value": 1.18511,
+        "formattedNumber": "1.18511"
+      },
+      "closePrice": {
+        "value": 1.18447,
+        "formattedNumber": "1.18447"
+      },
+      "stopLoss": {
+        "value": 1.18501,
+        "formattedNumber": "1.18501"
+      },
+      "profitTarget": {
+        "value": 1.18023,
+        "formattedNumber": "1.18023"
+      },
+      "closedAt": "2026-02-17T11:17:30",
+      "realizedCommission": -1.06,
+      "realizedSwap": 0.19,
+      "realizedProfit": 13.44,
+      "netProfit": 12.57,
+      "duration": 71443,
+      "pipProfit": 0,
+      "stopLossPip": 0,
+      "takeProfitPip": 0,
+      "hasFiles": false,
+      "notes": [],
+      "tags": [],
+      "maxAdverseExcursionDetail": {
+        "pips": -12.7,
+        "grossProfit": -26.67,
+        "price": 1.18638,
+        "at": "2026-02-16T16:31:37+02:00",
+        "reason": "Tick"
+      },
+      "maxFavorableExcursionDetail": {
+        "pips": 22.3,
+        "grossProfit": 46.83,
+        "price": 1.18288,
+        "at": "2026-02-17T09:55:30+02:00",
+        "reason": "Tick"
+      }
+    }
+  ]
+}
