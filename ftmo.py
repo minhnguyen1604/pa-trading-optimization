@@ -32,6 +32,10 @@ OUT_DIR = ROOT / "output"
 TRADES_URL = "https://gw2.ftmo.com/api/v1/trading-journal/{login}"
 DETAIL_URL = "https://gw2.ftmo.com/trading/v2/accounts/{server}/{login}/positions/{ticket}/"
 DETAILS_DIR = ROOT / "data" / "details"
+# Nen 1 phut (du lieu thi truong, khong gan voi tai khoan). 'source' = server MT5.
+CANDLES_URL = "https://gw2.ftmo.com/market/v3/candles/"
+CANDLES_DIR = ROOT / "data" / "candles"
+CANDLES_FROM = "2026-05-01"  # mac dinh chi tai nen cho lenh tu ngay nay (gio VN), giong analyze.py
 # Body bo loc trang Trading Journal gui (khong loc gi, sap xep theo gio dong lenh)
 DEFAULT_BODY = '{"filters":[],"sort":[{"key":"closeAt","direction":"desc"}]}'
 
@@ -227,6 +231,177 @@ def cmd_details(args) -> None:
             time.sleep(args.delay / 2)
         done = len(list(out_dir.glob("*.json")))
         print(f"[*] {acc['name']}: chi tiet {done}/{len(items)} lenh (moi tai {new})")
+
+
+# --------------------------------------------------------------------------- #
+# Nen 1 phut quanh moi lenh unique -> backtest quan ly lenh
+# --------------------------------------------------------------------------- #
+def _iso(ts) -> str:
+    return ts.strftime("%Y-%m-%dT%H:%M:%S.000Z")
+
+
+# Khung thoi gian -> so phut moi nen, va cac gia tri 'bucketSize' se thu
+# (trang bieu do FTMO chi lo ra '1M'; khung lon phai do).
+TF_MINUTES = {"M1": 1, "H1": 60, "H4": 240, "D": 1440}
+BUCKET_CANDIDATES = {"M1": ["1M"], "H1": ["1H", "60M", "H1"], "H4": ["4H", "240M", "H4"],
+                     "D": ["1D", "D", "D1", "24H"]}
+
+
+def fetch_candles(session, symbol: str, source: str, side: str, start, end, limit: int, delay: float,
+                  bucket: str = "1M", bar_min: int = 1) -> list:
+    """Tai nen [start, end] theo tung khuc (limit-1) nen, nhu trang bieu do FTMO.
+    Chia theo thoi gian chu khong theo so nen, vi cuoi tuan khong co nen."""
+    import pandas as pd
+
+    rows: dict[str, list] = {}
+    cur, step = start, pd.Timedelta(minutes=(limit - 1) * bar_min)
+    while cur < end:
+        nxt = min(cur + step, end)
+        q = urlencode({"limit": limit, "symbol": symbol, "source": source, "side": side,
+                       "bucketSize": bucket, "from": _iso(cur), "to": _iso(nxt)})
+        for c in fetch_json(session, f"{CANDLES_URL}?{q}", None).get("items", []):
+            rows[c["timestamp"]] = [c["timestamp"], c["open"], c["high"], c["low"], c["close"]]
+        cur = nxt
+        time.sleep(delay)
+    return [rows[k] for k in sorted(rows)]
+
+
+def resolve_bucket(session, tf: str, symbol: str, source: str, ref, delay: float) -> str | None:
+    """Do gia tri bucketSize FTMO chap nhan cho khung tf: thu tung ung vien (chi GET),
+    nhan cai tra ve nen cach nhau dung bang khung thoi gian.
+    Tra ve None = FTMO khong nhan khung nay; "" = chua ket luan duoc (khong co nen), thu lai o lenh sau."""
+    import pandas as pd
+    import requests
+
+    bar = TF_MINUTES[tf]
+    got_data = False
+    for cand in BUCKET_CANDIDATES[tf]:
+        try:
+            rows = fetch_candles(session, symbol, source, "BID", ref - pd.Timedelta(minutes=30 * bar), ref,
+                                 1000, delay, cand, bar)
+        except requests.HTTPError:
+            continue
+        got_data = got_data or bool(rows)
+        gaps = pd.Series(pd.to_datetime([r[0] for r in rows], utc=True)).diff().dropna().dt.total_seconds() / 60
+        if len(gaps) >= 3 and gaps.min() >= bar * 0.99:
+            return cand
+    return None if got_data else ""
+
+
+def cmd_candles(args) -> None:
+    """Tai nen cho tung lenh unique (chi GET; da tai du thi bo qua -> resume):
+    - M1 tu truoc gio vao lenh den sau gio dong lenh, ca BID lan ASK (lenh Sell cham SL/TP theo ASK)
+      -> mo phong quan ly lenh tung phut.
+    - H1/H4/D (BID) nhin nguoc nhieu ngay truoc diem vao -> boi canh luc vao lenh."""
+    import pandas as pd
+    import requests
+
+    csv = OUT_DIR / "ftmo_unique_trades.csv"
+    if not csv.exists():
+        sys.exit("[!] Chua co output/ftmo_unique_trades.csv. Chay 'python ftmo.py merge' truoc.")
+    servers = {a["name"]: a.get("server") for a in json.loads(ACCOUNTS_FILE.read_text(encoding="utf-8-sig"))}
+    u = pd.read_csv(csv)
+    u["o"] = pd.to_datetime(u["opened_utc"], utc=True)
+    u["c"] = pd.to_datetime(u["closed_utc"], utc=True)
+    if args.candles_from != "all":
+        start = pd.Timestamp(args.candles_from).tz_localize("Asia/Ho_Chi_Minh")
+        u = u[u["o"] >= start]
+    for acc in u["source_account"].unique():
+        if not servers.get(acc):
+            sys.exit(f"[!] Tai khoan '{acc}' chua co 'server' trong accounts.json.")
+
+    lookback = {}
+    for part in filter(None, (x.strip() for x in args.htf.split(","))):
+        tf, days = part.split(":")
+        tf = tf.strip().upper()
+        if tf not in TF_MINUTES or tf == "M1":
+            sys.exit(f"[!] --htf: khung '{tf}' khong ho tro (chi H1, H4, D)")
+        lookback[tf] = float(days)
+
+    headers, _ = load_curl()
+    headers.pop("content-type", None)
+    session = requests.Session()
+    session.headers.update(headers)
+
+    sides = [s.strip().upper() for s in args.sides.split(",") if s.strip()]
+    now = pd.Timestamp.now(tz="UTC")
+    delay = args.delay / 2
+    new = skipped = 0
+    for _, t in u.iterrows():
+        out = CANDLES_DIR / t["source_account"] / f"{t['source_ticket']}.json"
+        if out.exists():
+            old = json.loads(out.read_text(encoding="utf-8"))
+            if old.get("complete") and all(s in old["candles"] for s in sides):
+                skipped += 1
+                continue
+        source = servers[t["source_account"]]
+        start = t["o"].floor("min") - pd.Timedelta(minutes=args.before_min)
+        end = t["c"].ceil("min") + pd.Timedelta(hours=args.after_hours)
+        candles = {}
+        for side in list(sides):
+            try:
+                candles[side] = fetch_candles(session, t["symbol"], source, side,
+                                              start, min(end, now), args.candle_limit, delay)
+            except requests.HTTPError as e:
+                if side == "BID":
+                    raise
+                print(f"    [!] side={side} bi tu choi ({e.response.status_code}), bo qua {side} tu gio")
+                sides.remove(side)
+        if not candles.get("BID"):
+            print(f"    [!] {t['symbol']} {t['source_account']}/{t['source_ticket']}: khong co nen nao, "
+                  f"khong luu (lan sau chay lai se thu tiep)")
+            continue
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(json.dumps({
+            "trade_id": int(t["trade_id"]), "symbol": t["symbol"], "source": source, "timeframe": "M1",
+            "from": _iso(start), "to": _iso(min(end, now)), "complete": bool(end <= now),
+            "columns": ["timestamp", "open", "high", "low", "close"], "candles": candles,
+        }, separators=(",", ":")), encoding="utf-8")
+        new += 1
+        print(f"    M1 {t['symbol']:<11} {t['source_account']}/{t['source_ticket']}: "
+              + ", ".join(f"{s} {len(v)} nen" for s, v in candles.items()))
+    print(f"[*] Nen M1: {len(u)} lenh (moi tai {new}, da co {skipped})")
+
+    # ---- H1/H4/D: boi canh truoc diem vao (file <ticket>_htf.json) ----
+    if not lookback:
+        return
+    buckets: dict[str, str | None] = {}
+    new = skipped = 0
+    for _, t in u.iterrows():
+        out = CANDLES_DIR / t["source_account"] / f"{t['source_ticket']}_htf.json"
+        frames = json.loads(out.read_text(encoding="utf-8"))["frames"] if out.exists() else {}
+        todo = [tf for tf in lookback
+                if not frames.get(tf, {}).get("complete") and buckets.get(tf, "?") is not None]
+        if not todo:
+            skipped += 1
+            continue
+        source = servers[t["source_account"]]
+        end = t["c"].ceil("min") + pd.Timedelta(hours=args.after_hours)
+        for tf in todo:
+            if tf not in buckets:
+                b = resolve_bucket(session, tf, t["symbol"], source, t["o"].floor("min"), delay)
+                if b == "":
+                    continue  # lenh nay khong co nen de do, do lai o lenh sau
+                buckets[tf] = b
+                print(f"    [*] {tf}: bucketSize={b}" if b else f"    [!] {tf}: FTMO khong nhan khung nay, bo qua")
+            if not buckets[tf]:
+                continue
+            start = t["o"].floor("D") - pd.Timedelta(days=lookback[tf])
+            rows = fetch_candles(session, t["symbol"], source, "BID", start, min(end, now),
+                                 args.candle_limit, delay, buckets[tf], TF_MINUTES[tf])
+            frames[tf] = {"bucket": buckets[tf], "from": _iso(start), "to": _iso(min(end, now)),
+                          "complete": bool(end <= now) and bool(rows), "rows": rows}
+        if not frames:
+            continue
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(json.dumps({
+            "trade_id": int(t["trade_id"]), "symbol": t["symbol"], "source": source, "side": "BID",
+            "columns": ["timestamp", "open", "high", "low", "close"], "frames": frames,
+        }, separators=(",", ":")), encoding="utf-8")
+        new += 1
+        print(f"    HTF {t['symbol']:<11} {t['source_account']}/{t['source_ticket']}: "
+              + ", ".join(f"{tf} {len(f['rows'])} nen" for tf, f in frames.items()))
+    print(f"[*] Nen {'/'.join(lookback)}: {len(u)} lenh (moi tai {new}, da co {skipped}) -> {CANDLES_DIR}")
 
 
 # --------------------------------------------------------------------------- #
@@ -430,13 +605,24 @@ def cmd_merge(args) -> None:
 
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("command", nargs="?", default="all", choices=["all", "crawl", "details", "merge"])
+    p.add_argument("command", nargs="?", default="all",
+                   choices=["all", "crawl", "details", "merge", "candles"])
     p.add_argument("--page-size", type=int, default=100, help="so lenh moi trang khi crawl")
     p.add_argument("--delay", type=float, default=0.7, help="nghi giua cac request (giay)")
     p.add_argument("--tolerance-min", type=float, default=10,
                    help="lech gio vao lenh toi da (phut) de coi la cung 1 lenh")
     p.add_argument("--match-exit", action="store_true",
                    help="chi ghep khi ca gio dong lenh cung lech <= tolerance (mac dinh: ghep theo diem vao)")
+    p.add_argument("--candles-from", default=CANDLES_FROM,
+                   help="chi tai nen cho lenh vao tu ngay nay (gio VN), 'all' = tat ca lenh")
+    p.add_argument("--before-min", type=int, default=60, help="tai nen tu truoc gio vao lenh bao nhieu phut")
+    p.add_argument("--after-hours", type=float, default=24,
+                   help="tai nen den sau gio dong lenh bao nhieu gio (de thu giu lenh lau hon)")
+    p.add_argument("--sides", default="BID,ASK", help="gia nen can tai: BID, ASK hoac ca hai")
+    p.add_argument("--htf", default="",
+                   help="(tuy chon) tai them khung lon + so ngay nhin nguoc truoc diem vao, "
+                        "vd 'H1:14,H4:60,D:365'. Mac dinh khong tai: chi M1")
+    p.add_argument("--candle-limit", type=int, default=1000, help="so nen toi da moi request")
     p.add_argument("--raw-dir", default=str(RAW_DIR))
     p.add_argument("--out-dir", default=str(OUT_DIR))
     args = p.parse_args()
@@ -447,6 +633,8 @@ def main() -> None:
         cmd_details(args)
     if args.command in ("all", "merge"):
         cmd_merge(args)
+    if args.command in ("all", "candles"):
+        cmd_candles(args)
 
 
 if __name__ == "__main__":

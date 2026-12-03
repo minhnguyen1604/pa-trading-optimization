@@ -1,0 +1,394 @@
+<title>Phân tích lệnh FTMO</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: báo cáo phân tích cho chính trader
+   IDEA trang phân tích của bàn giao dịch: kết luận trước, đơn vị R thay cho tiền
+   PICTURE đường R tích lũy qua 100 lệnh, mảng xanh leo lên, mỗi lệnh một bước
+   COLOUR nền trắng, mực #0b0b10, xanh tín hiệu #00a862 (lãi), đỏ #e5484d (lỗ), mist #eafaf2
+   TYPE Space Grotesk 500/700 + Inter
+   LAYOUT laptop: tiêu đề + 5 số liệu một hàng, biểu đồ full width bên dưới; điện thoại: xếp dọc */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#07130d);--ink:light-dark(#0b0b10,#e8efe9);--muted:light-dark(#545962,#9fb0a7);--rule:light-dark(#e3e6ea,#1d2d25);--mist:light-dark(#eafaf2,#0c2119);--pos:light-dark(#00a862,#2fcf86);--neg:light-dark(#d93f43,#ff6b6e);--posbg:light-dark(#c9f0dc,#124a31)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
+h1,h2,h3,.num{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.08}
+h1{font-size:clamp(32px,4.4vw,50px);font-weight:700;margin:0 0 12px}
+h2{font-size:clamp(24px,2.6vw,30px);font-weight:700;margin:0 0 6px}
+h3{font-size:18px;font-weight:500;margin:0 0 10px}
+p{margin:0 0 12px;max-width:70ch}
+.band{padding-block:clamp(24px,3.5vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:17px;color:var(--ink);max-width:62ch}
+.sub{color:var(--muted);font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:0;margin:22px 0 8px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.kpi{padding:14px 16px 14px 0}
+.kpi .num{font-size:clamp(28px,3vw,38px);font-weight:700;white-space:nowrap}
+.kpi .l{font-size:13px;color:var(--muted)}
+.hero{background:var(--mist)}
+.fig{position:relative;height:360px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px Inter,sans-serif;fill:var(--muted);paint-order:stroke;stroke:var(--mist);stroke-width:4px}
+.tip{position:absolute;pointer-events:none;background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:8px 10px;font-size:13px;line-height:1.4;box-shadow:0 2px 8px rgb(0 0 0/.08);white-space:nowrap}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(24px,4vw,56px)}
+.rows{display:grid;gap:6px}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr) 5.6em;align-items:center;gap:10px;font-size:14px}
+.row .lab{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .val{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.row .meta{grid-column:2/4;font-size:12.5px;color:var(--muted);margin-top:-4px}
+.track{position:relative;height:18px}
+.track::before{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;border-left:1px solid var(--muted);opacity:.5}
+.bar{position:absolute;top:2px;height:14px;border-radius:3px}
+.bar.p{background:var(--pos)}.bar.n{background:var(--neg)}
+.one .track::before{display:none}
+.side{font-size:12px;color:var(--muted);display:inline-block;width:2.6em}
+.ladder .bar{left:0;background:var(--pos)}
+.mark{position:absolute;top:-4px;bottom:-4px;border-left:2px dashed var(--ink)}
+.facts{display:grid;gap:14px;margin:0;padding:0;list-style:none}
+.facts li{border-left:3px solid var(--pos);padding-left:12px}
+.facts li.bad{border-color:var(--neg)}
+.facts b{font-family:"Space Grotesk",Inter,sans-serif;font-size:20px;display:block}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:7px 10px;text-align:right;border-bottom:1px solid var(--rule);white-space:nowrap}
+th{font-weight:600;color:var(--muted);font-size:13px}
+th:first-child,td:first-child{text-align:left}
+tr.hl td{background:var(--mist);font-weight:600}
+.pos{color:var(--pos)}.neg{color:var(--neg)}
+ol.recs{padding-left:1.2em;margin:0;display:grid;gap:12px;max-width:80ch}
+details summary{cursor:pointer;font-weight:600;padding:8px 0}
+.note{font-size:14px;color:var(--muted);max-width:80ch}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}.row{grid-template-columns:6em minmax(0,1fr) 4.8em}}
+</style>
+
+<header class="band"><div class="wrap">
+  <h1 id="h1">Phân tích lệnh FTMO</h1>
+  <p class="lead" id="lead"></p>
+  <div class="kpis" id="kpis"></div>
+  <p class="sub" id="scope"></p>
+</div></header>
+
+<section class="band hero"><div class="wrap">
+  <h3>R tích lũy theo từng lệnh</h3>
+  <div class="fig" id="eq"></div>
+  <p class="sub" id="eqnote"></p>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Lợi thế nằm ở đâu</h2>
+  <p class="sub">Tổng R của từng nhóm. Nhóm có dưới 10 lệnh chỉ nên xem là gợi ý.</p>
+  <div class="cols" style="margin-top:18px">
+    <div><h3>Theo mã và chiều lệnh</h3><div class="rows" id="symside"></div></div>
+    <div><h3>Theo phiên vào lệnh (giờ VN)</h3><div class="rows" id="sess"></div>
+      <h3 style="margin-top:26px">Theo tháng</h3><div class="rows" id="month"></div></div>
+  </div>
+</div></section>
+
+<section class="band hero"><div class="wrap">
+  <h2>Quản lý lệnh: cắt lỗ sớm và dời hòa vốn tạo ra lợi thế</h2>
+  <div class="cols" style="margin-top:18px">
+    <div><h3>Tỷ lệ lệnh đi được tới mức lãi (MFE)</h3><div class="rows one ladder" id="ladder"></div>
+      <p class="sub" id="laddernote" style="margin-top:12px"></p></div>
+    <ul class="facts" id="facts"></ul>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Quản lý lệnh chi tiết</h2>
+  <p class="sub">Dữ liệu gồm lịch sử dời SL/TP của từng lệnh (thời điểm và giá trị mỗi lần sửa), cộng với điểm âm sâu nhất (MAE) và điểm lãi cao nhất (MFE) kèm thời điểm, đều do FTMO ghi. Đây không phải toàn bộ đường giá trong lúc giữ lệnh. Lưu ý: anh chỉ dời SL hay TP khi lệnh đang đi đúng hướng, nên các nhóm này phản ánh diễn biến của lệnh nhiều hơn là tác dụng của việc dời.</p>
+  <div class="cols" style="margin-top:18px">
+    <div><h3>SL thấp nhất trong suốt lệnh</h3><div class="rows" id="slpath"></div>
+      <h3 style="margin-top:26px">Thay đổi TP</h3><div class="rows" id="tpmove"></div></div>
+    <div><h3>Lệnh thắng và lệnh thua diễn biến khác nhau thế nào</h3><div class="scroll"><table id="timing"></table></div>
+      <ul class="facts" id="exitfacts" style="margin-top:18px"></ul></div>
+  </div>
+</div></section>
+
+<section class="band hero"><div class="wrap">
+  <h2 id="freqh">Nhịp giao dịch</h2>
+  <div class="cols" style="margin-top:18px">
+    <div><h3>Số lệnh trong tuần</h3><div class="rows" id="perweek"></div>
+      <h3 style="margin-top:26px">Số lệnh trong ngày</h3><div class="rows" id="perday"></div></div>
+    <div><h3>Theo kết quả lệnh liền trước</h3><div class="rows" id="after"></div>
+      <h3 style="margin-top:26px">Giữ lệnh qua cuối tuần</h3><div class="rows" id="weekend"></div></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Lợi thế có thật hay do may mắn?</h2>
+  <div class="cols" style="margin-top:12px">
+    <div><p id="conf"></p><p class="sub" id="confnote"></p></div>
+    <div><h3>Kỳ vọng trung bình 10 lệnh gần nhất</h3><div class="fig" id="roll" style="height:230px"></div></div>
+  </div>
+</div></section>
+
+<section class="band hero" id="btsec"><div class="wrap">
+  <h2 id="simh">Backtest quản lý lệnh trên nến 1 phút</h2>
+  <p class="note" id="btnote"></p>
+  <div class="cols" style="margin-top:18px">
+    <ul class="facts" id="btfacts"></ul>
+    <div><h3>Điểm vào đi được bao xa trước khi chạm SL gốc</h3><div class="rows one ladder" id="potential"></div>
+      <p class="sub" id="potnote" style="margin-top:12px"></p></div>
+  </div>
+  <h3 style="margin-top:34px">Cùng điểm vào và SL ban đầu, chỉ đổi cách quản lý</h3>
+  <div class="scroll"><table id="bt"></table></div>
+  <p class="sub" style="margin-top:10px">"So với thực tế" là chênh lệch tổng R. "Tốt/tệ hơn" là số lệnh có kết quả cao hơn/thấp hơn thực tế trên 0.05R. "P(tốt hơn)" là xác suất quy tắc thật sự tốt hơn cách anh đang làm (bootstrap theo từng lệnh); dưới 90% nghĩa là chưa đủ bằng chứng. "Chưa xong" là số lệnh hết dữ liệu nến mà chưa chạm SL/TP, nên được đóng ở giá cuối.</p>
+  <h3 style="margin-top:34px">Lưới: dời hòa vốn ở +x R × mức TP (tổng R)</h3>
+  <div class="scroll"><table id="btgrid"></table></div>
+  <p class="sub" style="margin-top:10px" id="gridnote"></p>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Mô phỏng theo luật FTMO</h2>
+  <p class="note" id="mcnote"></p>
+  <div class="scroll" style="margin-top:12px"><table id="mc"></table></div>
+  <p class="sub" style="margin-top:10px">Mô phỏng 20.000 lần bằng cách bốc ngẫu nhiên các lệnh thật của anh. Mục tiêu +10%, thua tối đa −10% tính trên vốn gốc. Không tính giới hạn lỗ trong ngày (5%), vì anh hiếm khi có quá 2 lệnh mỗi ngày. Đây là kết quả tính toán trên dữ liệu quá khứ, không phải lời khuyên về khối lượng giao dịch.</p>
+</div></section>
+
+<section class="band hero"><div class="wrap">
+  <h2>Nên kiểm chứng tiếp</h2>
+  <ol class="recs" id="recs"></ol>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Giới hạn của phân tích</h2>
+  <ul class="note" id="caveats"></ul>
+  <details><summary id="tsum">Danh sách lệnh</summary><div class="scroll"><table id="trades"></table></div></details>
+</div></section>
+
+<script>
+{
+const D = /*DATA*/null;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fR = (x, d = 1) => x == null ? "–" : (x > 0 ? "+" : x < 0 ? "−" : "") + Math.abs(x).toFixed(d) + "R";
+const pct = x => x == null ? "–" : Math.round(x * 100) + "%";
+const cls = x => x > 0.05 ? "pos" : x < -0.05 ? "neg" : "";
+const O = D.overall, T = D.series.trades;
+const side = s => s === "buy" ? "Buy" : "Sell";
+
+const bs = Object.fromEntries(D.by_side.map(r => [r.orderType, r]));
+const B = D.before;
+const vn = s => s ? s.split("-").reverse().join("/") : "";
+$("h1").textContent = O.start ? `Từ khi có trading rules: ${fR(O.total_R)} sau ${O.n} lệnh` : `${fR(O.total_R)} sau ${O.n} lệnh`;
+$("lead").textContent = `Từ ${vn(O.first)} đến ${vn(O.last)}: kỳ vọng ${fR(O.avg_R, 2)} mỗi lệnh, profit factor ${O.profit_factor}, sụt giảm lớn nhất chỉ ${fR(O.max_dd_R)}. ` +
+  (B && B.n ? `Giai đoạn trước đó (${vn(B.first)} – ${vn(B.last)}, chưa có rules) cho ${fR(B.total_R)} sau ${B.n} lệnh, kỳ vọng ${fR(B.avg_R, 2)}. ` : "") +
+  `Cả Buy (${fR(bs.buy.total_R)}) và Sell (${fR(bs.sell.total_R)}) đều có lãi. Lệnh thắng trung bình ${fR(O.avg_win_R, 2)}, lệnh thua chỉ ${fR(O.avg_loss_R, 2)} nhờ anh cắt lỗ sớm.`;
+$("scope").textContent = (O.start ? `Chỉ tính lệnh vào từ ${vn(O.start)}. ` : "") + `Đơn vị R = rủi ro ban đầu của lệnh (khoảng cách tới SL lúc đặt). Không dùng số tiền. Giờ theo giờ Việt Nam (UTC+7).`;
+
+$("kpis").innerHTML = [
+  [fR(O.total_R), `tổng sau ${O.n} lệnh`], [fR(O.avg_R, 2), "kỳ vọng mỗi lệnh"],
+  [pct(O.win_rate), `thắng · ${pct(O.be_rate)} hòa · ${pct(O.loss_rate)} thua`],
+  [O.profit_factor, "profit factor (theo R)"], [fR(O.max_dd_R), `sụt giảm lớn nhất · chuỗi thua ${O.max_loss_streak}`]
+].map(([v, l]) => `<div class="kpi"><div class="num">${esc(v)}</div><div class="l">${esc(l)}</div></div>`).join("");
+
+// ---- equity curve ----
+const eq = $("eq"); let cum = 0;
+const pts = T.map((t, i) => ({ ...t, i, cum: (cum += t.R) }));
+const tip = document.createElement("div"); tip.className = "tip"; tip.hidden = true; eq.appendChild(tip);
+const drawEq = () => {
+  const W = eq.clientWidth, H = eq.clientHeight, m = { l: 44, r: 58, t: 16, b: 28 };
+  const lo = Math.min(0, ...pts.map(p => p.cum)), hi = Math.max(...pts.map(p => p.cum));
+  const yMin = Math.floor(lo / 5) * 5, yMax = Math.ceil(hi / 5) * 5;
+  const x = i => m.l + (W - m.l - m.r) * i / (pts.length - 1), y = v => m.t + (H - m.t - m.b) * (yMax - v) / (yMax - yMin);
+  let g = "";
+  for (let v = yMin; v <= yMax; v += 5) g += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--rule)" ${v === 0 ? 'stroke-width="1.5" stroke="var(--muted)"' : ""}/><text x="${m.l - 8}" y="${y(v) + 4}" text-anchor="end">${v}R</text>`;
+  let last = "", step = W < 520 ? 2 : 1, k = 0;
+  pts.forEach(p => { const mo = p.date.slice(0, 7); if (mo !== last) { if (k++ % step === 0) g += `<text x="${x(p.i)}" y="${H - 8}">T${+mo.slice(5)}</text>`; last = mo; } });
+  const line = pts.map(p => `${x(p.i)},${y(p.cum)}`).join(" ");
+  const area = `${x(0)},${y(0)} ${line} ${x(pts.length - 1)},${y(0)}`;
+  const e = pts[pts.length - 1];
+  const dots = pts.map(p => `<circle cx="${x(p.i)}" cy="${y(p.cum)}" r="${W < 520 ? 2 : 3}" fill="${p.R > 0.05 ? "var(--pos)" : p.R < -0.05 ? "var(--neg)" : "var(--muted)"}"/>`).join("");
+  eq.querySelector("svg")?.remove();
+  eq.insertAdjacentHTML("afterbegin", `<svg>${g}<polygon points="${area}" fill="var(--posbg)" opacity=".7"/><polyline points="${line}" fill="none" stroke="var(--pos)" stroke-width="2"/>${dots}<text x="${x(e.i) + 8}" y="${y(e.cum) + 5}" style="fill:var(--ink);font-weight:600">${fR(e.cum)}</text><line id="cx" y1="${m.t}" y2="${H - m.b}" stroke="var(--muted)" stroke-dasharray="3 3" visibility="hidden"/></svg>`);
+  const svg = eq.querySelector("svg"), cx = svg.querySelector("#cx");
+  svg.onpointermove = ev => {
+    const r = svg.getBoundingClientRect(), i = Math.max(0, Math.min(pts.length - 1, Math.round((ev.clientX - r.left - m.l) / (W - m.l - m.r) * (pts.length - 1)))), p = pts[i];
+    cx.setAttribute("x1", x(i)); cx.setAttribute("x2", x(i)); cx.setAttribute("visibility", "visible");
+    tip.hidden = false;
+    tip.innerHTML = `<b>#${i + 1} · ${esc(p.date)}</b><br>${esc(p.symbol)} ${side(p.side)} · <span class="${cls(p.R)}">${fR(p.R, 2)}</span><br>MFE ${fR(p.mfe_R, 2)} · MAE ${fR(p.mae_R, 2)}<br>Tích lũy ${fR(p.cum)}`;
+    const tx = x(i) + 14 + tip.offsetWidth > W ? x(i) - tip.offsetWidth - 14 : x(i) + 14;
+    tip.style.left = tx + "px"; tip.style.top = Math.max(4, y(p.cum) - 40) + "px";
+  };
+  svg.onpointerleave = () => { tip.hidden = true; cx.setAttribute("visibility", "hidden"); };
+};
+const roEq = new ResizeObserver(drawEq); roEq.observe(eq);
+const ddEnd = pts.reduce((a, p) => { a.pk = Math.max(a.pk, p.cum); if (p.cum - a.pk < a.dd) { a.dd = p.cum - a.pk; a.at = p.date; } return a; }, { pk: 0, dd: 0, at: "" });
+const worstM = D.by_month.reduce((a, r) => r.total_R < a.total_R ? r : a);
+$("eqnote").textContent = `Mỗi chấm là một lệnh (xanh thắng, đỏ thua, xám hòa vốn). Sụt giảm sâu nhất ${fR(ddEnd.dd)}, chạm đáy ngày ${vn(ddEnd.at)}. Tháng yếu nhất là tháng ${+worstM.month.slice(5)}: ${worstM.n} lệnh, thắng ${pct(worstM.win_rate)}, ${fR(worstM.total_R)}.`;
+
+// ---- diverging rows ----
+const rows = (el, items, max, labW) => {
+  const st = labW ? ` style="grid-template-columns:${labW} minmax(0,1fr) 5em"` : "";
+  $(el).innerHTML = items.map(it => {
+    const w = Math.min(50, Math.abs(it.v) / max * 50);
+    const pos = it.v >= 0 ? `left:50%;width:${w}%` : `right:50%;width:${w}%`;
+    return `<div class="row"${st}><span class="lab">${it.lab}</span><div class="track" title="${esc(it.tip || "")}"><div class="bar ${it.v >= 0 ? "p" : "n"}" style="${pos}"></div></div><span class="val ${cls(it.v)}">${fR(it.v)}</span>${it.meta ? `<span class="meta">${esc(it.meta)}</span>` : ""}</div>`;
+  }).join("");
+};
+const meta = r => `${r.n} lệnh · thắng ${pct(r.win_rate)} · TB ${fR(r.avg_R, 2)}`;
+const ss = D.by_symbol_side.slice().sort((a, b) => a.symbol.localeCompare(b.symbol) || a.side.localeCompare(b.side));
+const mx1 = Math.max(...ss.map(r => Math.abs(r.total_R)));
+rows("symside", ss.map(r => ({ lab: `${esc(r.symbol.replace(".cash", ""))} <span class="side">${side(r.side)}</span>`, v: r.total_R, meta: meta(r) })), mx1);
+const sl = { "0-5h": "0–5h", "6-13h": "6–13h · Á", "14-19h": "14–19h · London", "20-23h": "20–23h · New York" };
+const mx2 = Math.max(...D.by_session.map(r => Math.abs(r.total_R)), ...D.by_month.map(r => Math.abs(r.total_R)));
+rows("sess", D.by_session.map(r => ({ lab: esc(sl[r.session] || r.session), v: r.total_R, meta: meta(r) })), mx2);
+$("sess").querySelectorAll(".row").forEach(r => r.style.gridTemplateColumns = "9.5em minmax(0,1fr) 5em");
+rows("month", D.by_month.map(r => ({ lab: `Tháng ${+r.month.slice(5)}`, v: r.total_R, meta: `${r.n} lệnh · thắng ${pct(r.win_rate)}` })), mx2);
+
+// ---- MFE ladder ----
+const lv = [0.5, 1, 1.5, 2, 3];
+$("ladder").innerHTML = lv.map(k => {
+  const v = D.mfe[`reach_${k}R`];
+  const mk = k === 2 ? `<div class="mark" style="left:${v * 100}%" title="TP kế hoạch ~${D.planned_rr_median}R"></div>` : "";
+  return `<div class="row"><span class="lab">Đạt +${k}R</span><div class="track"><div class="bar p" style="width:${v * 100}%"></div></div><span class="val">${pct(v)}</span></div>`;
+}).join("");
+$("laddernote").textContent = `TP lúc đặt lệnh nằm ở khoảng +${D.planned_rr_median}R (trung vị), nhưng chỉ ${pct(D.mfe["reach_2R"])} lệnh từng đi tới +2R và chỉ ${pct(D.tp_hit_rate)} chạm TP ban đầu. Không lệnh nào đi tới +3R.`;
+const Lz = D.losers, bb = Object.fromEntries(D.by_be.map(r => [r.be, r])), mw = D.mae_winners;
+$("facts").innerHTML = [
+  ["", `${bb.moved_to_BE.n} lệnh dời SL về hòa vốn: ${fR(bb.moved_to_BE.total_R)}`, `Không lệnh nào trong nhóm này thua. Nhưng anh dời khá muộn: trung vị ${Math.round(D.be_after_min_median / 60)} giờ sau khi vào lệnh.`],
+  ["", `Cắt lỗ sớm: ${Lz.cut_manual}/${Lz.n} lệnh thua đóng tay, trung bình ${fR(Lz.cut_manual_avg_R, 2)}`, `Vì vậy lệnh thua trung bình chỉ ${fR(O.avg_loss_R, 2)}, không phải −1R. Đây là phần quan trọng giữ cho hệ thống có lãi.`],
+  ["", `Lệnh thắng ít khi đi ngược sâu: ${pct(mw["pct_mae_better_than_-0.5R"])} chưa bao giờ âm quá −0.5R`, `MAE trung vị của lệnh thắng là ${fR(mw.median_mae_R, 2)}. SL 1R đang rộng hơn mức các lệnh thắng cần.`],
+  ["bad", `${Lz["mfe_ge_0.3R"]} lệnh thua từng lãi +0.3R, ${Lz["mfe_ge_0.5R"]} lệnh từng lãi +0.5R`, `Các lệnh này đã đi đúng hướng một đoạn rồi mới quay đầu và thua.`],
+].map(([c, b, t]) => `<li class="${c}"><b>${esc(b)}</b>${esc(t)}</li>`).join("");
+
+// ---- backtest tren nen M1 ----
+const BT = D.backtest;
+const btRule = name => BT?.rules.find(r => r.name === name);
+const btAct = BT?.rules[0], btNoMan = btRule("Không đóng tay: giữ SL/TP đang đặt lúc đóng"), btSet = btRule("Đặt SL/TP ban đầu rồi để yên");
+const btMech = BT ? BT.rules.filter(r => r.group !== "Đối chứng") : [];
+const btBest = btMech.reduce((a, r) => !a || r.total_R > a.total_R ? r : a, null);
+const gTop = BT ? BT.grid.reduce((a, g) => g.total_R > a.total_R ? g : a) : null;
+const gTopLab = g => `dời hòa vốn ${g.be_at == null ? "không dời" : `ở +${g.be_at}R`}, ${g.tp === "plan" ? "TP ban đầu" : g.tp == null ? "không đặt TP" : `TP ${g.tp}R`}`;
+if (!BT) {
+  $("btsec").hidden = true;
+} else {
+  const V = BT.validation;
+  $("simh").textContent = btBest.total_R < btAct.total_R
+    ? `Backtest trên nến 1 phút: không quy tắc tự động nào thắng được cách anh đang quản lý lệnh`
+    : `Backtest trên nến 1 phút: "${btBest.name}" cho kết quả cao hơn thực tế`;
+  $("btnote").textContent = `Dùng nến M1 thật của FTMO cho ${BT.n} lệnh: giữ nguyên điểm vào và SL ban đầu, chỉ thay cách quản lý rồi chạy lại từng phút. Lệnh Buy đóng theo giá BID, Sell theo giá ASK, nên đã tính spread. Kiểm chứng: phát lại đúng lịch sử dời SL/TP và giờ đóng tay của anh cho ${fR(V.total_R_replay)}, so với thực tế ${fR(V.total_R_actual)}. ${V.within_0_1R}/${V.n} lệnh lệch dưới 0.1R, ${V.auto_exits_matched}/${V.auto_exits} lệnh chạm SL/TP khớp giờ đóng thật trong vòng 2 phút.`;
+  const manualGain = btAct.total_R - btNoMan.total_R, setGain = btAct.total_R - btSet.total_R;
+  const be = x => btRule(`Hòa vốn khi đạt +${x}R, giữ TP ban đầu`);
+  const tsAll = btMech.filter(r => r.group === "Thoát theo thời gian");
+  const tsBest = tsAll.reduce((a, r) => r.total_R > a.total_R ? r : a);
+  const tp15 = btRule("TP 1.5R, không dời SL");
+  $("btfacts").innerHTML = [
+    [manualGain > 0 ? "" : "bad", `Đóng tay ${manualGain >= 0 ? "đóng góp" : "làm mất"} ${fR(manualGain)}`, `${V.manual_exits}/${V.n} lệnh anh tự đóng. Nếu không đóng tay mà giữ nguyên SL/TP đang đặt lúc đó cho tới khi chạm, kết quả là ${fR(btNoMan.total_R)} thay vì ${fR(btAct.total_R)}. Xác suất cách làm "không đóng tay" tốt hơn chỉ ${pct(btNoMan.p_better)}.`],
+    [setGain > 0 ? "" : "bad", `Đặt SL/TP rồi để yên: ${fR(btSet.total_R)}`, `Toàn bộ phần quản lý của anh (dời SL, đổi TP, đóng tay) tạo thêm ${fR(setGain)} so với không làm gì. Sụt giảm lớn nhất cũng tăng từ ${fR(btAct.max_dd_R)} lên ${fR(btSet.max_dd_R)} nếu để yên.`],
+    be(0.5).total_R < btSet.total_R
+      ? ["bad", `Dời hòa vốn sớm ở +0.5R: ${fR(be(0.5).total_R)}`, `Kém hơn cả để yên (${fR(btSet.total_R)}): ${be(0.5).worse} lệnh tệ đi, ${be(0.5).better} lệnh tốt lên. Nhiều lệnh lùi về điểm vào sau khi lãi nhẹ rồi mới chạy, nên dời hòa vốn quá sớm bị quét ra.`]
+      : ["", `Dời hòa vốn ở +0.5R: ${fR(be(0.5).total_R)}`, `So với để yên ${fR(btSet.total_R)}: ${be(0.5).better} lệnh tốt lên, ${be(0.5).worse} lệnh tệ đi.`],
+    [tsBest.total_R < btAct.total_R / 2 ? "bad" : "", `Thoát theo thời gian: tốt nhất ${fR(tsBest.total_R)}`, `Quy tắc "${tsBest.name}" là phiên bản tốt nhất trong nhóm này. ` + (tsBest.total_R < btAct.total_R / 2 ? `Đóng lệnh vì chưa chạy đủ nhanh làm mất phần lớn lợi nhuận: lệnh thắng của anh cần thời gian. ` : "") + `TP cố định 1.5R cho ${fR(tp15.total_R)}.`],
+  ].map(([c, b, t]) => `<li class="${c}"><b>${esc(b)}</b>${esc(t)}</li>`).join("");
+
+  const PT = BT.potential, pl = [0.5, 1, 1.5, 2, 3, 4];
+  $("potential").innerHTML = pl.map(k => {
+    const v = PT[`reach_${k}R`];
+    return `<div class="row"><span class="lab">Đạt +${k}R</span><div class="track"><div class="bar p" style="width:${v * 100}%"></div></div><span class="val">${pct(v)}</span></div>`;
+  }).join("");
+  $("potnote").textContent = `Tính từ nến M1, kể cả sau giờ anh đóng lệnh (tối đa 24 giờ sau): điểm cao nhất giá đi được trước khi chạm SL ban đầu. Trung vị ${fR(PT.median_R, 2)}. Chỉ ${pct(PT.reach_3R)} điểm vào đi tới +3R, nên TP xa hơn ~3R hiếm khi chạm.`;
+
+  const diff = x => x == null ? "–" : `<span class="${cls(x)}">${fR(x)}</span>`;
+  let lastG = "";
+  $("bt").innerHTML = `<tr><th>Quy tắc</th><th>Tổng</th><th>TB/lệnh</th><th>Thắng</th><th>Hòa</th><th>PF</th><th>Sụt giảm</th><th>So với thực tế</th><th>Tốt/tệ hơn</th><th>P(tốt hơn)</th><th>Chưa xong</th></tr>` +
+    BT.rules.map((r, i) => {
+      const head = r.group !== lastG ? `<tr><td colspan="11" style="padding-top:16px;font-weight:600;color:var(--muted)">${esc(r.group)}</td></tr>` : "";
+      lastG = r.group;
+      return head + `<tr class="${i === 0 ? "hl" : ""}"><td>${esc(r.name)}</td><td class="${cls(r.total_R)}">${fR(r.total_R)}</td><td>${fR(r.avg_R, 2)}</td><td>${pct(r.win_rate)}</td><td>${pct(r.be_rate)}</td><td>${r.profit_factor ?? "–"}</td><td>${fR(r.max_dd_R)}</td><td>${i ? diff(r.diff_total_R) : "–"}</td><td>${i ? `${r.better}/${r.worse}` : "–"}</td><td>${r.p_better == null ? "–" : pct(r.p_better)}</td><td>${r.open_end || "–"}</td></tr>`;
+    }).join("");
+
+  const G = BT.grid, beAx = [...new Set(G.map(g => g.be_at))], tpAx = [...new Set(G.map(g => g.tp))];
+  const tpLab = t => t === "plan" ? "TP ban đầu" : t == null ? "Không TP" : `TP ${t}R`;
+  const gBest = G.reduce((a, g) => g.total_R > a.total_R ? g : a);
+  $("btgrid").innerHTML = `<tr><th>Dời hòa vốn</th>${tpAx.map(t => `<th>${tpLab(t)}</th>`).join("")}</tr>` +
+    beAx.map(b => `<tr><td>${b == null ? "Không dời" : `ở +${b}R`}</td>${tpAx.map(t => {
+      const g = G.find(x => x.be_at === b && x.tp === t);
+      const st = g === gBest ? ' style="font-weight:700;background:var(--posbg)"' : "";
+      return `<td${st} class="${g.total_R >= btAct.total_R ? "pos" : ""}" title="${g.open_end} lệnh chưa xong">${fR(g.total_R)}</td>`;
+    }).join("")}</tr>`).join("");
+  $("gridnote").textContent = `Thực tế: ${fR(btAct.total_R)}. Ô xanh là ô bằng hoặc vượt thực tế. Ô cao nhất là dời hòa vốn ${gBest.be_at == null ? "không dời" : `ở +${gBest.be_at}R`} với ${gBest.tp === "plan" ? "TP ban đầu" : gBest.tp == null ? "không đặt TP" : `TP ${gBest.tp}R`} (${fR(gBest.total_R)}, ${gBest.open_end} lệnh chưa xong). Các ô cạnh nhau chênh lệch nhiều cho thấy kết quả rất nhạy với tham số trên ${BT.n} lệnh, nên đừng chọn đúng ô cao nhất mà coi là quy tắc tối ưu.`;
+}
+
+// ---- deep: management, rhythm, confidence, Monte Carlo ----
+const P = D.deep;
+const grp = (el, arr, key, labW) => {
+  const mx = Math.max(...arr.map(r => Math.abs(r.total_R)), 0.1);
+  rows(el, arr.map(r => ({ lab: esc(r[key]), v: r.total_R, meta: meta(r) })), mx, labW);
+};
+grp("slpath", P.sl_path, "sl_path", "8.5em"); grp("tpmove", P.tp_move, "tp_move", "8.5em");
+const ord = (arr, key, order) => order.map(k => arr.find(r => r[key] === k)).filter(Boolean);
+const pw = ord(P.per_week, "per_week", ["1–2 lệnh", "3 lệnh", "4+ lệnh"]);
+grp("perweek", pw, "per_week", "7em"); grp("perday", ord(P.per_day, "per_day", ["1 lệnh", "2 lệnh", "3+ lệnh"]), "per_day", "7em");
+grp("after", ord(P.after, "after", ["Sau lệnh thắng", "Sau lệnh hòa", "Sau lệnh thua"]), "after", "9em");
+grp("weekend", P.weekend, "weekend", "9em");
+if (pw.length) $("freqh").textContent = `Nhịp giao dịch: tuần có ${pw[0].per_week} cho ${fR(pw[0].total_R)}, tuần có ${pw[pw.length - 1].per_week} cho ${fR(pw[pw.length - 1].total_R)}`;
+const tmo = ord(P.timing, "res", ["Thắng", "Hòa", "Thua"]);
+const hh = h => h == null ? "–" : h < 1 ? Math.round(h * 60) + " phút" : h.toFixed(1) + " giờ";
+$("timing").innerHTML = `<tr><th>Kết quả</th><th>Số lệnh</th><th>Âm sâu nhất lúc</th><th>Lãi cao nhất lúc</th><th>Giữ lệnh</th><th>MAE</th><th>MFE</th></tr>` +
+  tmo.map(r => `<tr><td>${esc(r.res)}</td><td>${r.n}</td><td>${hh(r.t_mae_h)}</td><td>${hh(r.t_mfe_h)}</td><td>${hh(r.hold_h)}</td><td>${fR(r.mae_R, 2)}</td><td>${fR(r.mfe_R, 2)}</td></tr>`).join("");
+const tw = tmo.find(r => r.res === "Thắng"), tl = tmo.find(r => r.res === "Thua"), X = P.exit, EH = P.early_heat;
+$("exitfacts").innerHTML = [
+  ["", `Lệnh thắng thường âm nhẹ trước (${fR(tw?.mae_R, 2)} sau ${hh(tw?.t_mae_h)}) rồi mới chạy`, `Lệnh thua thì ngược lại: lãi nhẹ ${fR(tl?.mfe_R, 2)} trong ${hh(tl?.t_mfe_h)} đầu, rồi quay đầu. Chỉ ${pct(tl?.mae_first)} lệnh thua âm ngay từ đầu.`],
+  ["", `Anh giữ được ${pct(X.win_capture_median)} mức lãi cao nhất của lệnh thắng`, `Lệnh thắng chỉ trả lại khoảng ${Math.abs(X.win_giveback_median).toFixed(2)}R so với đỉnh (trung vị), nên chốt lời đang làm tốt.`],
+  ["bad", `${X.loss_near_worst}/${X.loss_n} lệnh thua đóng ngay gần đáy (cách MAE dưới 0.1R)`, `Tức là anh cắt lỗ đúng lúc giá xấu nhất, không chờ được nhịp hồi. Đây là cái giá của việc cắt sớm.`],
+  ["bad", `${EH.n} lệnh có điểm âm sâu nhất (MAE) quá −0.5R rơi vào 3 giờ đầu: chỉ ${EH.wins} lệnh thắng, tổng ${fR(EH.total_R)}`, `Lệnh đi ngược mạnh ngay từ đầu gần như luôn thua. FTMO chỉ ghi điểm âm sâu nhất và thời điểm của nó, nên lệnh nào âm quá −0.5R trong 3 giờ đầu nhưng điểm sâu nhất rơi về sau sẽ không được đếm ở đây.`],
+].map(([c, b, t]) => `<li class="${c}"><b>${esc(b)}</b>${esc(t)}</li>`).join("");
+
+const C = P.confidence;
+$("conf").innerHTML = `Với ${O.n} lệnh, kỳ vọng ${fR(C.mean, 2)} mỗi lệnh có <b>khoảng tin cậy 90% từ ${fR(C.ci90[0], 2)} đến ${fR(C.ci90[1], 2)}</b> (bootstrap 20.000 lần). Xác suất kỳ vọng thật sự dương là khoảng <b>${pct(C.p_positive)}</b> (t = ${C.t}).`;
+$("confnote").textContent = `Nói cách khác, lợi thế nhiều khả năng là thật, nhưng độ lớn của nó còn rất bất định. Trong kịch bản xấu, kỳ vọng chỉ còn khoảng ${fR(C.ci90[0], 2)} mỗi lệnh. Rules thay đổi liên tục cũng làm dữ liệu kém đồng nhất.`;
+const rl = $("roll"), RS = P.rolling10;
+const drawRoll = () => {
+  const W = rl.clientWidth, H = rl.clientHeight, m = { l: 44, r: 16, t: 12, b: 26 };
+  if (!RS.length) return;
+  const vs = RS.map(r => r.v), lo = Math.min(-0.5, ...vs), hi = Math.max(1, ...vs);
+  const x = i => m.l + (W - m.l - m.r) * i / Math.max(1, RS.length - 1), y = v => m.t + (H - m.t - m.b) * (hi - v) / (hi - lo);
+  let g = "";
+  for (const v of [-0.5, 0, 0.5, 1]) if (v >= lo && v <= hi) g += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}" stroke="${v === 0 ? "var(--muted)" : "var(--rule)"}"/><text x="${m.l - 6}" y="${y(v) + 4}" text-anchor="end">${v}R</text>`;
+  g += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(C.mean)}" y2="${y(C.mean)}" stroke="var(--pos)" stroke-dasharray="4 4"/>`;
+  [0, Math.floor(RS.length / 2), RS.length - 1].forEach(i => g += `<text x="${x(i)}" y="${H - 6}" text-anchor="${i === 0 ? "start" : i === RS.length - 1 ? "end" : "middle"}">${vn(RS[i].date)}</text>`);
+  const ln = RS.map((r, i) => `${x(i)},${y(r.v)}`).join(" ");
+  rl.innerHTML = `<svg>${g}<polyline points="${ln}" fill="none" stroke="var(--ink)" stroke-width="2"/><circle cx="${x(RS.length - 1)}" cy="${y(vs[vs.length - 1])}" r="4" fill="var(--ink)"/></svg>`;
+};
+const roRoll = new ResizeObserver(drawRoll); roRoll.observe(rl);
+
+$("mcnote").textContent = `Tính theo nhịp hiện tại khoảng ${P.trades_per_month} lệnh/tháng. Kịch bản "cơ sở" dùng nguyên các lệnh thật (kỳ vọng ${fR(C.mean, 2)}). Kịch bản "thận trọng" kéo kỳ vọng xuống ${fR(C.ci90[0], 2)}, bằng cận dưới của khoảng tin cậy.`;
+$("mc").innerHTML = `<tr><th>Kịch bản</th><th>Rủi ro/lệnh</th><th>Đạt +10% trước −10%</th><th>Số lệnh để đạt</th><th>TB 12 tháng</th><th>Chạm −10% trong 12 tháng</th><th>Sụt giảm trung vị</th><th>Sụt giảm xấu (5%)</th></tr>` +
+  P.monte_carlo.map(r => `<tr><td>${esc(r.scenario)}</td><td>${r.risk}%</td><td>${pct(r.p_pass)}</td><td>${r.trades_to_pass ?? "–"}</td><td>+${r.year_pct}%</td><td class="${r.p_hit_minus10 >= 0.05 ? "neg" : ""}">${(r.p_hit_minus10 * 100).toFixed(1)}%</td><td>${r.dd_median}%</td><td class="${r.dd_worst5 <= -10 ? "neg" : ""}">${r.dd_worst5}%</td></tr>`).join("");
+
+// ---- recommendations & caveats ----
+const sym = Object.fromEntries(D.by_symbol.map(r => [r.symbol, r]));
+const sb = s => D.by_symbol_side.find(r => r.symbol === s.split(" ")[0] && r.side === s.split(" ")[1]);
+const worstSym = D.by_symbol.filter(r => r.n >= 5).reduce((a, r) => r.total_R < a.total_R ? r : a);
+const bestSS = D.by_symbol_side.reduce((a, r) => r.total_R > a.total_R ? r : a);
+const sess = Object.fromEntries(D.by_session.map(r => [r.session, r]));
+const pwLast = pw[pw.length - 1], pdLast = ord(P.per_day, "per_day", ["3+ lệnh"])[0];
+$("recs").innerHTML = [
+  `<b>Giới hạn số lệnh mỗi tuần.</b> Tuần có ${esc(pw[0]?.per_week)}: ${fR(pw[0]?.total_R)} trên ${pw[0]?.n} lệnh, thắng ${pct(pw[0]?.win_rate)}. Tuần có ${esc(pwLast?.per_week)}: ${fR(pwLast?.total_R)} trên ${pwLast?.n} lệnh.` + (pdLast ? ` Những ngày vào từ 3 lệnh trở lên: ${fR(pdLast.total_R)}.` : "") + ` Đây là tín hiệu rõ nhất trong dữ liệu: anh giao dịch tốt nhất khi kiên nhẫn chờ setup đẹp.`,
+  `<b>Xem lại ${esc(worstSym.symbol)}.</b> Đây là mã duy nhất có từ 5 lệnh trở lên mà vẫn lỗ: ${fR(worstSym.total_R)} trên ${worstSym.n} lệnh, thắng ${pct(worstSym.win_rate)}. Hoặc lọc setup chặt hơn với mã này, hoặc tạm bỏ.`,
+  `<b>Tìm hiểu tháng ${+worstM.month.slice(5)}.</b> ${worstM.n} lệnh nhưng chỉ thắng ${pct(worstM.win_rate)}, ${pct(worstM.be_rate)} lệnh hòa vốn. Tháng đó anh có đổi rules không, hay thị trường khác đi? Ngược lại, các tháng ít lệnh (5–6 lệnh) lại cho kết quả tốt nhất.`,
+  `<b>Phiên tối 20–23h là phiên mạnh nhất:</b> ${fR(sess["20-23h"]?.total_R)} trên ${sess["20-23h"]?.n} lệnh, thắng ${pct(sess["20-23h"]?.win_rate)}. Phiên 0–5h sáng thì ${sess["0-5h"]?.n} lệnh đều thua. ${esc(bestSS.symbol)} ${side(bestSS.side)} vẫn là setup đóng góp nhiều nhất (${fR(bestSS.total_R)}).`,
+  ...(BT ? [
+    Math.max(btBest.total_R, gTop.total_R) <= btAct.total_R + 0.05
+      ? `<b>Giữ cách quản lý bằng tay, đừng thay bằng quy tắc cơ học.</b> Backtest ${btMech.length} quy tắc tự động và ${BT.grid.length} tổ hợp hòa vốn × TP trên nến 1 phút. Tổ hợp cao nhất (${gTopLab(gTop)}) cho ${fR(gTop.total_R)}, chỉ ngang thực tế ${fR(btAct.total_R)}, trong khi ${gTop.open_end}/${BT.n} lệnh vẫn chưa kết thúc khi hết dữ liệu. Riêng việc đóng tay đã đóng góp ${fR(btAct.total_R - btNoMan.total_R)}. Nên ghi lại lý do mỗi lần đóng tay để biến nó thành rule rõ ràng.`
+      : `<b>Thử "${esc(btBest.name)}".</b> Backtest trên nến 1 phút cho ${fR(btBest.total_R)}, so với thực tế ${fR(btAct.total_R)} (P tốt hơn ${pct(btBest.p_better)}). Theo dõi thêm trước khi đưa vào rules.`,
+    `<b>Không dời hòa vốn quá sớm, không thoát lệnh vì chạy chậm.</b> Dời hòa vốn ở +0.5R cho ${fR(btRule("Hòa vốn khi đạt +0.5R, giữ TP ban đầu").total_R)}, chốt TP cố định 1.5R cho ${fR(btRule("TP 1.5R, không dời SL").total_R)}, so với thực tế ${fR(btAct.total_R)}.`,
+  ] : []),
+].map(s => `<li>${s}</li>`).join("");
+const sa = D.source_accounts;
+$("caveats").innerHTML = [
+  `Mẫu nhỏ: ${O.n} lệnh. Các nhóm dưới 10 lệnh (từng mã, từng khung giờ) rất dễ là ngẫu nhiên.`,
+  O.start ? `Chỉ tính lệnh từ ${vn(O.start)}, lúc bắt đầu có trading rules. Rules vẫn đang được tối ưu liên tục, nên các tháng sau cũng không hoàn toàn cùng một bộ quy tắc.` : `Gồm cả giai đoạn chưa có trading rules.`,
+  `Thời gian giữ lệnh và việc dời về hòa vốn phụ thuộc vào kết quả: lệnh đang lãi thì mới được giữ lâu và dời SL. Vì vậy không thể kết luận "giữ lâu hơn thì thắng".`,
+  `MAE/MFE chỉ đo trong lúc lệnh còn mở. Phần backtest dùng nến 1 phút nên thấy toàn bộ đường giá, nhưng vẫn có giới hạn: trong cùng 1 phút mà chạm cả SL lẫn TP thì tính là chạm SL; dời SL chỉ có hiệu lực từ phút sau; nến chỉ tải tới 24 giờ sau giờ đóng thật, nên với quy tắc giữ lệnh lâu hơn, các lệnh "chưa xong" được đóng ở giá cuối.`,
+  `Backtest chỉ thay cách quản lý, không thay điểm vào. Nó không trả lời được câu hỏi "nếu SL chặt hơn thì vào lệnh có khác không".`,
+  `${sa["10k_passed"] || 0}/${O.n} lệnh lấy từ tài khoản 10k passed, ${sa["100k"] || 0} từ 100k, ${sa["10k_live"] || 0} từ 10k live. ${D.overall.n_no_sl} lệnh không có SL nên bị loại khỏi phần tính R.`,
+  `Đây là phân tích dữ liệu giao dịch quá khứ của chính anh, không phải lời khuyên đầu tư.`,
+].map(s => `<li>${esc(s)}</li>`).join("");
+
+$("tsum").textContent = `Danh sách ${T.length} lệnh (theo thời gian vào lệnh)`;
+$("trades").innerHTML = `<tr><th>Ngày</th><th>Mã</th><th>Chiều</th><th>R</th><th>MFE</th><th>MAE</th><th>TP kế hoạch</th><th>Thoát</th><th>Giữ (h)</th></tr>` +
+  T.map(t => `<tr><td>${esc(t.date)}</td><td>${esc(t.symbol)}</td><td>${side(t.side)}</td><td class="${cls(t.R)}">${fR(t.R, 2)}</td><td>${fR(t.mfe_R, 2)}</td><td>${fR(t.mae_R, 2)}</td><td>${fR(t.tp_R, 1)}</td><td>${esc(t.exit)}${t.be === "moved_to_BE" ? " · BE" : ""}</td><td>${t.hold_h}</td></tr>`).join("");
+}
+</script>

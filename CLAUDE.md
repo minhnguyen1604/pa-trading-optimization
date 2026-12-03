@@ -43,6 +43,8 @@ Token gắn với hồ sơ người dùng, nên một token đọc được mọ
 | Chi tiết 1 lệnh | `GET /trading/v2/accounts/{server}/{login}/positions/{ticket}/` | Gồm `deals` (open/close) và `sltpChanges` (`changedAt`, `stopLoss`, `takeProfit`). `ticket` trong trading-journal **chính là** positionId. |
 | ticket → positionId | `GET /trading/v2/accounts/{server}/{login}/positions/by-ticket-id/{ticket}/` | Chỉ trả `{"positionId": ...}`. Hiện không cần dùng. |
 | Đường balance | `GET /api/v1/account/{login}/balance-curve?limit=100` | Không dùng trong phân tích |
+| Nến | `GET /market/v3/candles/?limit=1000&symbol=XAUUSD&source=mt5_live4&side=BID&bucketSize=1M&from=<ISO>&to=<ISO>` | Dữ liệu thị trường, không gắn tài khoản. `source` = server. `side` nhận `BID` và `ASK`. Response `{"items":[{"timestamp","open","high","low","close","count"}]}`, `timestamp` là giờ mở nến (UTC). Trả nến có `from < timestamp <= to`. Trang biểu đồ chia theo khúc 999 phút, script cũng làm vậy. Mới thấy `bucketSize=1M`, các khung lớn chưa kiểm chứng. |
+| Danh sách mã | `GET /market/v2/symbols/?limit=1000&source=mt5_live4` | Có `pipSize`, `digits`, `contractSize`. `pipSize` khớp quy tắc pip của script. |
 
 - Sai `server` → 404 `Position ... not found`. Muốn dò server của tài khoản mới, thử `mt5_live1..5` với GET chi tiết một ticket đã biết.
 - Đoán bừa các path con như `/deals/`, `/orders/`, `/candles/` → 405 `NOT_ALLOWED_TRADING_ACCOUNT_IDENTITY_MS`. Cần endpoint mới thì nhờ người dùng tìm trong DevTools (Ctrl+F trong tab Network với một giá trị đang hiện trên trang) và gửi URL, Method, Payload, mẫu Response. **Không cần token.**
@@ -61,6 +63,20 @@ Token gắn với hồ sơ người dùng, nên một token đọc được mọ
 - Gộp theo **điểm vào**: khác tài khoản, cùng symbol, cùng chiều, giờ vào lệch ≤ 10 phút, chọn ứng viên gần nhất. **Không** gộp các lệnh trong cùng một tài khoản: người dùng hay vào 2 lệnh cách nhau vài phút.
 - Thoát lệnh khác giờ vẫn gộp, gắn `exit_differs = TRUE`, và lấy dữ liệu của tài khoản đứng trước trong `accounts.json`.
 - `--match-exit` để quay lại cách cũ (bắt khớp cả giờ đóng). Kết quả hiện tại: 133 lệnh → **103 unique** (bắt khớp cả giờ đóng thì ra 106).
+
+## Phân tích (`analyze.py`)
+
+- Người dùng **bắt đầu có trading rules thật sự từ 01/05/2026** và vẫn đang tối ưu rules liên tục. Vì vậy `analyze.py` mặc định chỉ phân tích các lệnh vào lệnh từ ngày 01/05/2026 (giờ VN, `DEFAULT_START`), còn giai đoạn trước đó chỉ dùng để so sánh (`before`). Muốn tính tất cả lệnh thì chạy `python analyze.py --from all`.
+- Mọi số liệu tính bằng **R**: R = giá đóng so với giá vào, chia cho rủi ro ban đầu tính bằng giá (khoảng cách tới SL đầu tiên trong `sltpChanges`). Không dùng tiền.
+- `python analyze.py` ghi ra `output/analysis.json` và `output/report.html` (dựng từ `report_template.html`, dữ liệu chèn vào chỗ `/*DATA*/null`). Các câu chữ trong báo cáo được tính từ dữ liệu, nên khi dữ liệu thay đổi thì kết luận cũng tự cập nhật. Đừng viết cứng con số nào vào template.
+
+## Nến và backtest (`ftmo.py candles`, `backtest.py`)
+
+- Người dùng **chọn chỉ lấy M1** (họ không giao dịch trên M1, nhưng M1 cần để mô phỏng chính xác thứ tự chạm SL/TP). Không tự tải thêm khung lớn. `--htf` có sẵn nhưng mặc định tắt.
+- `data/candles/<account>/<ticket>.json`: `{"candles":{"BID":[[ts,o,h,l,c],...],"ASK":[...]}, "complete":...}`. Khung thời gian: 1 giờ trước khi vào lệnh → 24 giờ sau khi đóng. Một file cho mỗi lệnh unique (theo `source_account`/`source_ticket`).
+- Nếu cần tìm request mới trên trang mà người dùng khó dò: nhờ họ xuất **HAR (sanitized)** vào thư mục dự án (`*.har` đã gitignore), rồi lọc URL bằng script, **không in header hay body chứa token**. Response `refresh-tokens` trong HAR có token. Xong việc thì nhắc họ xóa file HAR.
+- `backtest.py` giữ điểm vào + SL ban đầu, chỉ đổi cách quản lý. `analyze.py` gọi `backtest.run(d)` → `res["backtest"]`. Kiểm chứng sau khi sửa engine: phát lại (`validation.total_R_replay`) phải ≈ thực tế (hiện 18.08 vs 17.93, 46/47 lệnh lệch ≤ 0.1R, 10/10 lệnh SL/TP khớp giờ).
+- Kết luận hiện tại (12/2026): không quy tắc cơ học nào vượt cách người dùng quản lý bằng tay. Đóng tay đóng góp khoảng +7.9R. Ước lượng cũ bằng MAE/MFE (dời hòa vốn ở +0.5R → +20R) **sai** và đã bị bỏ. Đừng dùng MAE/MFE để mô phỏng nữa.
 
 ## Kiểm tra sau khi sửa code
 

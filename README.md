@@ -23,6 +23,9 @@ Cách này giống công cụ The5er làm trước đây.
 token_curl.txt ──► crawl   ──► data/raw/<tài khoản>.json        (lịch sử lệnh)
                └─► details ──► data/details/<tài khoản>/<ticket>.json  (deals + dời SL/TP)
                    merge   ──► output/ftmo_unique_trades.xlsx / .csv
+               └─► candles ──► data/candles/<tài khoản>/<ticket>.json  (nến M1 BID + ASK quanh mỗi lệnh unique)
+
+analyze.py (+ backtest.py) ──► output/analysis.json + output/report.html   (không cần token)
 ```
 
 ---
@@ -111,10 +114,12 @@ Nếu chạy đúng, kết quả in ra sẽ giống thế này:
 
 | Lệnh | Cần token? | Việc làm |
 |---|---|---|
-| `python ftmo.py` | có | Chạy cả 3 bước `crawl` → `details` → `merge` |
+| `python ftmo.py` | có | Chạy cả 4 bước `crawl` → `details` → `merge` → `candles` |
 | `python ftmo.py crawl` | có | Tải lịch sử lệnh của từng tài khoản vào `data/raw/`. Lần nào cũng tải lại toàn bộ. |
 | `python ftmo.py details` | có | Tải chi tiết từng lệnh vào `data/details/`. **Lệnh nào đã có thì bỏ qua**, nên nếu token hết hạn giữa chừng thì dán token mới và chạy lại để làm tiếp. |
 | `python ftmo.py merge` | không | Gộp và xuất Excel/CSV từ dữ liệu đã tải |
+| `python ftmo.py candles` | có | Tải nến 1 phút (giá BID và ASK) cho từng lệnh unique, từ 1 giờ trước khi vào lệnh tới 24 giờ sau khi đóng. Mặc định chỉ tải lệnh từ 01/05/2026. **Lệnh nào đã có thì bỏ qua.** 49 lệnh cần khoảng 290 request, nên thường phải dán token 2 lần. Cần chạy `merge` trước. |
+| `python analyze.py` | không | Phân tích + backtest quản lý lệnh trên nến M1 → `output/analysis.json` và `output/report.html` |
 
 Các tham số:
 
@@ -123,7 +128,12 @@ Các tham số:
 | `--tolerance-min N` | 10 | Giờ vào lệnh lệch nhau tối đa N phút thì coi là cùng 1 lệnh |
 | `--match-exit` | tắt | Chỉ ghép khi **cả giờ đóng lệnh** cũng lệch không quá N phút |
 | `--page-size N` | 100 | Số lệnh mỗi trang khi crawl. Nếu bị từ chối, script tự hạ xuống 10. |
-| `--delay S` | 0.7 | Thời gian nghỉ giữa các request, tính bằng giây |
+| `--delay S` | 0.7 | Thời gian nghỉ giữa các request, tính bằng giây (`details`/`candles` nghỉ một nửa) |
+| `--candles-from D` | 2026-05-01 | `candles`: chỉ tải cho lệnh vào từ ngày D (giờ VN). `all` = mọi lệnh |
+| `--after-hours H` | 24 | `candles`: tải tới H giờ sau giờ đóng lệnh, để thử các quy tắc giữ lệnh lâu hơn |
+| `--before-min N` | 60 | `candles`: tải từ N phút trước giờ vào lệnh |
+| `--sides` | `BID,ASK` | `candles`: Buy chạm SL/TP theo BID, Sell theo ASK, nên cần cả hai |
+| `--htf` | (trống) | `candles`: tải thêm khung lớn để xem bối cảnh trước điểm vào, ví dụ `H1:14,H4:60,D:365` (khung:số ngày nhìn lại). Giá trị `bucketSize` của khung lớn chưa được kiểm chứng; script tự dò. |
 
 ### Lỗi thường gặp
 
@@ -213,7 +223,10 @@ Mặc định chỉ cần **điểm vào** khớp. Nếu các tài khoản thoá
 ## 7. Cấu trúc thư mục
 
 ```
-ftmo.py            script chính (crawl, details, merge)
+ftmo.py            script chính (crawl, details, merge, candles)
+analyze.py         phân tích theo R -> output/analysis.json + report.html
+backtest.py        backtest cách quản lý lệnh trên nến M1 (analyze.py gọi)
+report_template.html  khung báo cáo HTML, analyze.py chèn dữ liệu vào
 accounts.json      danh sách tài khoản (login, server)
 requirements.txt   thư viện Python cần cài
 README.md          tài liệu này
@@ -221,5 +234,17 @@ CLAUDE.md          hướng dẫn cho Claude Code khi làm việc với repo
 token_curl.txt     (không commit) token FTMO
 data/raw/          lịch sử lệnh thô từ FTMO (bản gốc, có cả cột tiền)
 data/details/      chi tiết từng lệnh: deals + lịch sử dời SL/TP
-output/            Excel/CSV kết quả (không có cột tiền)
+data/candles/      nến M1 BID/ASK quanh mỗi lệnh unique (dữ liệu thị trường)
+output/            Excel/CSV kết quả (không có cột tiền), analysis.json, report.html
 ```
+
+---
+
+## 8. Backtest quản lý lệnh (`backtest.py`)
+
+Giữ nguyên **điểm vào và SL ban đầu thật** của từng lệnh, chỉ thay **cách quản lý** (dời hòa vốn, TP cố định, trailing stop, thoát theo giờ), rồi chạy lại từng phút trên nến M1. Mọi kết quả tính bằng R.
+
+- Buy đóng theo giá BID, Sell đóng theo ASK, nên đã tính spread.
+- Bắt đầu từ nến **sau** phút vào lệnh. Nếu trong cùng một nến chạm cả SL lẫn TP, tính là chạm SL. Dời SL chỉ có hiệu lực từ nến kế tiếp.
+- Kiểm chứng: phát lại đúng lịch sử dời SL/TP và giờ đóng tay thật thì ra **+18.1R**, so với thực tế **+17.9R** (46/47 lệnh lệch dưới 0.1R).
+- Chạy riêng `python backtest.py` để in bảng kết quả ra màn hình.
