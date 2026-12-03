@@ -118,7 +118,7 @@ Nếu chạy đúng, kết quả in ra sẽ giống thế này:
 | `python ftmo.py crawl` | có | Tải lịch sử lệnh của từng tài khoản vào `data/raw/`. Lần nào cũng tải lại toàn bộ. |
 | `python ftmo.py details` | có | Tải chi tiết từng lệnh vào `data/details/`. **Lệnh nào đã có thì bỏ qua**, nên nếu token hết hạn giữa chừng thì dán token mới và chạy lại để làm tiếp. |
 | `python ftmo.py merge` | không | Gộp và xuất Excel/CSV từ dữ liệu đã tải |
-| `python ftmo.py candles` | có | Tải nến 1 phút (giá BID và ASK) cho từng lệnh unique, từ 1 giờ trước khi vào lệnh tới 24 giờ sau khi đóng. Mặc định chỉ tải lệnh từ 01/05/2026. **Lệnh nào đã có thì bỏ qua.** 49 lệnh cần khoảng 290 request, nên thường phải dán token 2 lần. Cần chạy `merge` trước. |
+| `python ftmo.py candles` | có | Tải nến 1 phút (giá BID và ASK) cho từng lệnh unique, từ 1 giờ trước khi vào lệnh tới 72 giờ sau khi đóng. Mặc định chỉ tải lệnh từ 01/05/2026. **Lệnh nào đã đủ thì bỏ qua; file cũ ngắn hơn (ví dụ tải trước với 24 giờ) thì chỉ tải thêm phần còn thiếu rồi nối vào.** 49 lệnh cần khoảng 290 request, nên thường phải dán token 2 lần. Cần chạy `merge` trước. |
 | `python analyze.py` | không | Phân tích + backtest quản lý lệnh trên nến M1 → `output/analysis.json` và `output/report.html` |
 
 Các tham số:
@@ -130,7 +130,7 @@ Các tham số:
 | `--page-size N` | 100 | Số lệnh mỗi trang khi crawl. Nếu bị từ chối, script tự hạ xuống 10. |
 | `--delay S` | 0.7 | Thời gian nghỉ giữa các request, tính bằng giây (`details`/`candles` nghỉ một nửa) |
 | `--candles-from D` | 2026-05-01 | `candles`: chỉ tải cho lệnh vào từ ngày D (giờ VN). `all` = mọi lệnh |
-| `--after-hours H` | 24 | `candles`: tải tới H giờ sau giờ đóng lệnh, để thử các quy tắc giữ lệnh lâu hơn |
+| `--after-hours H` | 72 | `candles`: tải tới H giờ sau giờ đóng lệnh, để thử các quy tắc giữ lệnh lâu hơn |
 | `--before-min N` | 60 | `candles`: tải từ N phút trước giờ vào lệnh |
 | `--sides` | `BID,ASK` | `candles`: Buy chạm SL/TP theo BID, Sell theo ASK, nên cần cả hai |
 | `--htf` | (trống) | `candles`: tải thêm khung lớn để xem bối cảnh trước điểm vào, ví dụ `H1:14,H4:60,D:365` (khung:số ngày nhìn lại). Giá trị `bucketSize` của khung lớn chưa được kiểm chứng; script tự dò. |

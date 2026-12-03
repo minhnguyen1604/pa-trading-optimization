@@ -1527,69 +1527,269 @@
     "group": "Đối chứng",
     "name": "Không đóng tay: giữ SL/TP đang đặt lúc đóng",
     "n": 47,
-    "total_R": 10.03,
-    "avg_R": 0.213,
-    "win_rate": 0.447,
+    "total_R": 7.49,
+    "avg_R": 0.159,
+    "win_rate": 0.426,
     "be_rate": 0.106,
-    "loss_rate": 0.447,
-    "profit_factor": 1.6,
-    "max_dd_R": -7.66,
-    "diff_total_R": -7.9,
-    "changed": 30,
-    "better": 13,
-    "worse": 17,
-    "p_better": 0.01,
+    "loss_rate": 0.468,
+    "profit_factor": 1.38,
+    "max_dd_R": -8.91,
+    "diff_total_R": -10.44,
+    "changed": 31,
+    "better": 9,
+    "worse": 22,
+    "p_better": 0.007,
     "exits": {
-     "sl": 14,
-     "open_end": 14,
+     "sl": 19,
      "auto": 10,
-     "tp": 9
+     "tp": 9,
+     "open_end": 9
     },
     "ambiguous": 0,
-    "open_end": 14,
+    "open_end": 9,
     "hold_h_median": null
    },
    {
     "group": "Đối chứng",
     "name": "Đặt SL/TP ban đầu rồi để yên",
     "n": 47,
-    "total_R": 12.2,
-    "avg_R": 0.26,
+    "total_R": 10.46,
+    "avg_R": 0.223,
     "win_rate": 0.447,
-    "be_rate": 0.043,
-    "loss_rate": 0.511,
-    "profit_factor": 1.64,
-    "max_dd_R": -8.6,
-    "diff_total_R": -5.72,
-    "changed": 37,
-    "better": 16,
-    "worse": 21,
-    "p_better": 0.097,
+    "be_rate": 0.021,
+    "loss_rate": 0.532,
+    "profit_factor": 1.47,
+    "max_dd_R": -10.22,
+    "diff_total_R": -7.47,
+    "changed": 38,
+    "better": 13,
+    "worse": 25,
+    "p_better": 0.074,
     "exits": {
-     "open_end": 18,
-     "sl": 16,
-     "tp": 13
+     "sl": 20,
+     "tp": 14,
+     "open_end": 13
     },
     "ambiguous": 0,
-    "open_end": 18,
-    "hold_h_median": 25.5
+    "open_end": 13,
+    "hold_h_median": 31.4
    },
    {
     "group": "Dời SL về hòa vốn",
     "name": "Hòa vốn khi đạt +0.5R, giữ TP ban đầu",
     "n": 47,
-    "total_R": 10.45,
-    "avg_R": 0.222,
-    "win_rate": 0.34,
-    "be_rate": 0.298,
+    "total_R": 6.53,
+    "avg_R": 0.139,
+    "win_rate": 0.277,
+    "be_rate": 0.362,
     "loss_rate": 0.362,
-    "profit_factor": 1.86,
-    "max_dd_R": -6.66,
-    "diff_total_R": -7.47,
+    "profit_factor": 1.46,
+    "max_dd_R": -7.78,
+    "diff_total_R": -11.4,
     "changed": 36,
+    "better": 12,
+    "worse": 24,
+    "p_better": 0.001,
+    "exits": {
+     "sl": 30,
+     "tp": 9,
+     "open_end": 8
+    },
+    "ambiguous": 0,
+    "open_end": 8,
+    "hold_h_median": 24.2
+   },
+   {
+    "group": "Dời SL về hòa vốn",
+    "name": "Hòa vốn khi đạt +0.75R, giữ TP ban đầu",
+    "n": 47,
+    "total_R": 11.15,
+    "avg_R": 0.237,
+    "win_rate": 0.34,
+    "be_rate": 0.255,
+    "loss_rate": 0.404,
+    "profit_factor": 1.71,
+    "max_dd_R": -8.78,
+    "diff_total_R": -6.77,
+    "changed": 38,
+    "better": 13,
+    "worse": 25,
+    "p_better": 0.081,
+    "exits": {
+     "sl": 26,
+     "tp": 12,
+     "open_end": 9
+    },
+    "ambiguous": 0,
+    "open_end": 9,
+    "hold_h_median": 26.2
+   },
+   {
+    "group": "Dời SL về hòa vốn",
+    "name": "Hòa vốn khi đạt +1R, giữ TP ban đầu",
+    "n": 47,
+    "total_R": 8.6,
+    "avg_R": 0.183,
+    "win_rate": 0.383,
+    "be_rate": 0.149,
+    "loss_rate": 0.468,
+    "profit_factor": 1.45,
+    "max_dd_R": -8.44,
+    "diff_total_R": -9.32,
+    "changed": 38,
+    "better": 13,
+    "worse": 25,
+    "p_better": 0.022,
+    "exits": {
+     "sl": 24,
+     "tp": 12,
+     "open_end": 11
+    },
+    "ambiguous": 0,
+    "open_end": 11,
+    "hold_h_median": 29.7
+   },
+   {
+    "group": "Dời SL về hòa vốn",
+    "name": "Hòa vốn khi đạt +1.5R, giữ TP ban đầu",
+    "n": 47,
+    "total_R": 10.46,
+    "avg_R": 0.223,
+    "win_rate": 0.447,
+    "be_rate": 0.021,
+    "loss_rate": 0.532,
+    "profit_factor": 1.47,
+    "max_dd_R": -10.22,
+    "diff_total_R": -7.47,
+    "changed": 38,
+    "better": 13,
+    "worse": 25,
+    "p_better": 0.069,
+    "exits": {
+     "sl": 20,
+     "tp": 14,
+     "open_end": 13
+    },
+    "ambiguous": 0,
+    "open_end": 13,
+    "hold_h_median": 31.4
+   },
+   {
+    "group": "TP cố định",
+    "name": "TP 1R, không dời SL",
+    "n": 47,
+    "total_R": 2.39,
+    "avg_R": 0.051,
+    "win_rate": 0.511,
+    "be_rate": 0.021,
+    "loss_rate": 0.468,
+    "profit_factor": 1.12,
+    "max_dd_R": -8.43,
+    "diff_total_R": -15.54,
+    "changed": 43,
+    "better": 13,
+    "worse": 30,
+    "p_better": 0.002,
+    "exits": {
+     "tp": 21,
+     "sl": 18,
+     "open_end": 8
+    },
+    "ambiguous": 0,
+    "open_end": 8,
+    "hold_h_median": 20.5
+   },
+   {
+    "group": "TP cố định",
+    "name": "TP 1.5R, không dời SL",
+    "n": 47,
+    "total_R": 2.79,
+    "avg_R": 0.059,
+    "win_rate": 0.447,
+    "be_rate": 0.021,
+    "loss_rate": 0.532,
+    "profit_factor": 1.13,
+    "max_dd_R": -10.21,
+    "diff_total_R": -15.14,
+    "changed": 42,
+    "better": 9,
+    "worse": 33,
+    "p_better": 0.0,
+    "exits": {
+     "sl": 20,
+     "tp": 15,
+     "open_end": 12
+    },
+    "ambiguous": 0,
+    "open_end": 12,
+    "hold_h_median": 25.7
+   },
+   {
+    "group": "TP cố định",
+    "name": "TP 2R, không dời SL",
+    "n": 47,
+    "total_R": 9.18,
+    "avg_R": 0.195,
+    "win_rate": 0.447,
+    "be_rate": 0.021,
+    "loss_rate": 0.532,
+    "profit_factor": 1.41,
+    "max_dd_R": -10.21,
+    "diff_total_R": -8.75,
+    "changed": 40,
+    "better": 10,
+    "worse": 30,
+    "p_better": 0.039,
+    "exits": {
+     "sl": 20,
+     "tp": 14,
+     "open_end": 13
+    },
+    "ambiguous": 0,
+    "open_end": 13,
+    "hold_h_median": 31.4
+   },
+   {
+    "group": "TP cố định",
+    "name": "TP 2.5R, không dời SL",
+    "n": 47,
+    "total_R": 10.57,
+    "avg_R": 0.225,
+    "win_rate": 0.426,
+    "be_rate": 0.021,
+    "loss_rate": 0.553,
+    "profit_factor": 1.46,
+    "max_dd_R": -10.21,
+    "diff_total_R": -7.35,
+    "changed": 42,
     "better": 16,
-    "worse": 20,
-    "p_better": 0.026,
+    "worse": 26,
+    "p_better": 0.112,
+    "exits": {
+     "sl": 21,
+     "open_end": 15,
+     "tp": 11
+    },
+    "ambiguous": 0,
+    "open_end": 15,
+    "hold_h_median": 39.1
+   },
+   {
+    "group": "TP cố định",
+    "name": "TP 3R, không dời SL",
+    "n": 47,
+    "total_R": 8.06,
+    "avg_R": 0.172,
+    "win_rate": 0.383,
+    "be_rate": 0.021,
+    "loss_rate": 0.596,
+    "profit_factor": 1.32,
+    "max_dd_R": -10.21,
+    "diff_total_R": -9.87,
+    "changed": 42,
+    "better": 15,
+    "worse": 27,
+    "p_better": 0.108,
     "exits": {
      "sl": 23,
      "open_end": 15,
@@ -1597,478 +1797,278 @@
     },
     "ambiguous": 0,
     "open_end": 15,
-    "hold_h_median": 22.5
-   },
-   {
-    "group": "Dời SL về hòa vốn",
-    "name": "Hòa vốn khi đạt +0.75R, giữ TP ban đầu",
-    "n": 47,
-    "total_R": 13.38,
-    "avg_R": 0.285,
-    "win_rate": 0.383,
-    "be_rate": 0.213,
-    "loss_rate": 0.404,
-    "profit_factor": 2.0,
-    "max_dd_R": -7.66,
-    "diff_total_R": -4.55,
-    "changed": 37,
-    "better": 16,
-    "worse": 21,
-    "p_better": 0.14,
-    "exits": {
-     "sl": 20,
-     "open_end": 16,
-     "tp": 11
-    },
-    "ambiguous": 0,
-    "open_end": 16,
-    "hold_h_median": 24.3
-   },
-   {
-    "group": "Dời SL về hòa vốn",
-    "name": "Hòa vốn khi đạt +1R, giữ TP ban đầu",
-    "n": 47,
-    "total_R": 9.95,
-    "avg_R": 0.212,
-    "win_rate": 0.404,
-    "be_rate": 0.128,
-    "loss_rate": 0.468,
-    "profit_factor": 1.58,
-    "max_dd_R": -7.66,
-    "diff_total_R": -7.97,
-    "changed": 37,
-    "better": 15,
-    "worse": 22,
-    "p_better": 0.02,
-    "exits": {
-     "sl": 19,
-     "open_end": 17,
-     "tp": 11
-    },
-    "ambiguous": 0,
-    "open_end": 17,
-    "hold_h_median": 25.1
-   },
-   {
-    "group": "Dời SL về hòa vốn",
-    "name": "Hòa vốn khi đạt +1.5R, giữ TP ban đầu",
-    "n": 47,
-    "total_R": 12.2,
-    "avg_R": 0.26,
-    "win_rate": 0.447,
-    "be_rate": 0.043,
-    "loss_rate": 0.511,
-    "profit_factor": 1.64,
-    "max_dd_R": -8.6,
-    "diff_total_R": -5.72,
-    "changed": 37,
-    "better": 16,
-    "worse": 21,
-    "p_better": 0.096,
-    "exits": {
-     "open_end": 18,
-     "sl": 16,
-     "tp": 13
-    },
-    "ambiguous": 0,
-    "open_end": 18,
-    "hold_h_median": 25.5
-   },
-   {
-    "group": "TP cố định",
-    "name": "TP 1R, không dời SL",
-    "n": 47,
-    "total_R": 2.2,
-    "avg_R": 0.047,
-    "win_rate": 0.511,
-    "be_rate": 0.021,
-    "loss_rate": 0.468,
-    "profit_factor": 1.13,
-    "max_dd_R": -7.62,
-    "diff_total_R": -15.72,
-    "changed": 41,
-    "better": 13,
-    "worse": 28,
-    "p_better": 0.0,
-    "exits": {
-     "tp": 17,
-     "open_end": 16,
-     "sl": 14
-    },
-    "ambiguous": 0,
-    "open_end": 16,
-    "hold_h_median": 16.9
-   },
-   {
-    "group": "TP cố định",
-    "name": "TP 1.5R, không dời SL",
-    "n": 47,
-    "total_R": 4.2,
-    "avg_R": 0.089,
-    "win_rate": 0.447,
-    "be_rate": 0.043,
-    "loss_rate": 0.511,
-    "profit_factor": 1.22,
-    "max_dd_R": -8.57,
-    "diff_total_R": -13.73,
-    "changed": 41,
-    "better": 11,
-    "worse": 30,
-    "p_better": 0.0,
-    "exits": {
-     "open_end": 17,
-     "sl": 16,
-     "tp": 14
-    },
-    "ambiguous": 0,
-    "open_end": 17,
-    "hold_h_median": 24.0
-   },
-   {
-    "group": "TP cố định",
-    "name": "TP 2R, không dời SL",
-    "n": 47,
-    "total_R": 10.05,
-    "avg_R": 0.214,
-    "win_rate": 0.447,
-    "be_rate": 0.043,
-    "loss_rate": 0.511,
-    "profit_factor": 1.53,
-    "max_dd_R": -8.57,
-    "diff_total_R": -7.88,
-    "changed": 39,
-    "better": 12,
-    "worse": 27,
-    "p_better": 0.035,
-    "exits": {
-     "open_end": 19,
-     "sl": 16,
-     "tp": 12
-    },
-    "ambiguous": 0,
-    "open_end": 19,
-    "hold_h_median": 25.1
-   },
-   {
-    "group": "TP cố định",
-    "name": "TP 2.5R, không dời SL",
-    "n": 47,
-    "total_R": 11.46,
-    "avg_R": 0.244,
-    "win_rate": 0.426,
-    "be_rate": 0.043,
-    "loss_rate": 0.532,
-    "profit_factor": 1.57,
-    "max_dd_R": -8.57,
-    "diff_total_R": -6.47,
-    "changed": 41,
-    "better": 18,
-    "worse": 23,
-    "p_better": 0.126,
-    "exits": {
-     "open_end": 21,
-     "sl": 17,
-     "tp": 9
-    },
-    "ambiguous": 0,
-    "open_end": 21,
-    "hold_h_median": 29.0
-   },
-   {
-    "group": "TP cố định",
-    "name": "TP 3R, không dời SL",
-    "n": 47,
-    "total_R": 13.06,
-    "avg_R": 0.278,
-    "win_rate": 0.426,
-    "be_rate": 0.043,
-    "loss_rate": 0.532,
-    "profit_factor": 1.65,
-    "max_dd_R": -8.57,
-    "diff_total_R": -4.87,
-    "changed": 41,
-    "better": 17,
-    "worse": 24,
-    "p_better": 0.21,
-    "exits": {
-     "open_end": 23,
-     "sl": 17,
-     "tp": 7
-    },
-    "ambiguous": 0,
-    "open_end": 23,
-    "hold_h_median": 31.6
+    "hold_h_median": 40.7
    },
    {
     "group": "TP cố định",
     "name": "TP 4R, không dời SL",
     "n": 47,
-    "total_R": 14.35,
-    "avg_R": 0.305,
-    "win_rate": 0.426,
-    "be_rate": 0.043,
-    "loss_rate": 0.532,
-    "profit_factor": 1.71,
-    "max_dd_R": -8.57,
-    "diff_total_R": -3.58,
-    "changed": 41,
-    "better": 16,
-    "worse": 25,
-    "p_better": 0.302,
+    "total_R": 9.05,
+    "avg_R": 0.193,
+    "win_rate": 0.383,
+    "be_rate": 0.021,
+    "loss_rate": 0.596,
+    "profit_factor": 1.36,
+    "max_dd_R": -10.21,
+    "diff_total_R": -8.87,
+    "changed": 42,
+    "better": 14,
+    "worse": 28,
+    "p_better": 0.156,
     "exits": {
-     "open_end": 28,
-     "sl": 17,
-     "tp": 2
+     "sl": 23,
+     "open_end": 21,
+     "tp": 3
     },
     "ambiguous": 0,
-    "open_end": 28,
-    "hold_h_median": 31.6
+    "open_end": 21,
+    "hold_h_median": 57.9
    },
    {
     "group": "TP cố định + hòa vốn",
     "name": "TP 2R, hòa vốn ở +0.5R",
     "n": 47,
-    "total_R": 8.7,
-    "avg_R": 0.185,
-    "win_rate": 0.34,
-    "be_rate": 0.298,
+    "total_R": 5.68,
+    "avg_R": 0.121,
+    "win_rate": 0.277,
+    "be_rate": 0.362,
     "loss_rate": 0.362,
-    "profit_factor": 1.71,
-    "max_dd_R": -6.62,
-    "diff_total_R": -9.23,
+    "profit_factor": 1.4,
+    "max_dd_R": -7.76,
+    "diff_total_R": -12.25,
     "changed": 37,
-    "better": 12,
-    "worse": 25,
-    "p_better": 0.008,
+    "better": 9,
+    "worse": 28,
+    "p_better": 0.001,
     "exits": {
-     "sl": 23,
-     "open_end": 16,
-     "tp": 8
+     "sl": 30,
+     "tp": 9,
+     "open_end": 8
     },
     "ambiguous": 0,
-    "open_end": 16,
-    "hold_h_median": 21.5
+    "open_end": 8,
+    "hold_h_median": 24.2
    },
    {
     "group": "TP cố định + hòa vốn",
     "name": "TP 3R, hòa vốn ở +0.5R",
     "n": 47,
-    "total_R": 13.85,
-    "avg_R": 0.295,
-    "win_rate": 0.34,
-    "be_rate": 0.298,
+    "total_R": 9.75,
+    "avg_R": 0.208,
+    "win_rate": 0.255,
+    "be_rate": 0.383,
     "loss_rate": 0.362,
-    "profit_factor": 2.14,
-    "max_dd_R": -6.62,
-    "diff_total_R": -4.08,
+    "profit_factor": 1.69,
+    "max_dd_R": -7.76,
+    "diff_total_R": -8.17,
     "changed": 39,
-    "better": 17,
-    "worse": 22,
-    "p_better": 0.19,
+    "better": 14,
+    "worse": 25,
+    "p_better": 0.062,
     "exits": {
-     "sl": 23,
-     "open_end": 18,
-     "tp": 6
+     "sl": 31,
+     "open_end": 9,
+     "tp": 7
     },
     "ambiguous": 0,
-    "open_end": 18,
-    "hold_h_median": 24.2
+    "open_end": 9,
+    "hold_h_median": 33.6
    },
    {
     "group": "TP cố định + hòa vốn",
     "name": "TP 4R, hòa vốn ở +0.5R",
     "n": 47,
-    "total_R": 14.14,
-    "avg_R": 0.301,
-    "win_rate": 0.34,
-    "be_rate": 0.298,
+    "total_R": 10.4,
+    "avg_R": 0.221,
+    "win_rate": 0.255,
+    "be_rate": 0.383,
     "loss_rate": 0.362,
-    "profit_factor": 2.16,
-    "max_dd_R": -6.62,
-    "diff_total_R": -3.79,
+    "profit_factor": 1.74,
+    "max_dd_R": -7.76,
+    "diff_total_R": -7.52,
     "changed": 39,
-    "better": 16,
-    "worse": 23,
-    "p_better": 0.221,
+    "better": 13,
+    "worse": 26,
+    "p_better": 0.092,
     "exits": {
-     "sl": 23,
-     "open_end": 23,
-     "tp": 1
+     "sl": 31,
+     "open_end": 14,
+     "tp": 2
     },
     "ambiguous": 0,
-    "open_end": 23,
-    "hold_h_median": 24.3
+    "open_end": 14,
+    "hold_h_median": 34.6
    },
    {
     "group": "TP cố định + hòa vốn",
     "name": "TP 2R, hòa vốn ở +1R",
     "n": 47,
-    "total_R": 8.05,
-    "avg_R": 0.171,
-    "win_rate": 0.404,
-    "be_rate": 0.128,
+    "total_R": 7.57,
+    "avg_R": 0.161,
+    "win_rate": 0.383,
+    "be_rate": 0.149,
     "loss_rate": 0.468,
-    "profit_factor": 1.47,
-    "max_dd_R": -7.62,
-    "diff_total_R": -9.87,
-    "changed": 38,
-    "better": 11,
-    "worse": 27,
-    "p_better": 0.008,
+    "profit_factor": 1.39,
+    "max_dd_R": -8.43,
+    "diff_total_R": -10.35,
+    "changed": 39,
+    "better": 10,
+    "worse": 29,
+    "p_better": 0.016,
     "exits": {
-     "sl": 19,
-     "open_end": 18,
-     "tp": 10
+     "sl": 24,
+     "tp": 12,
+     "open_end": 11
     },
     "ambiguous": 0,
-    "open_end": 18,
-    "hold_h_median": 24.3
+    "open_end": 11,
+    "hold_h_median": 29.6
    },
    {
     "group": "TP cố định + hòa vốn",
     "name": "TP 3R, hòa vốn ở +1R",
     "n": 47,
-    "total_R": 13.13,
-    "avg_R": 0.279,
-    "win_rate": 0.404,
-    "be_rate": 0.128,
+    "total_R": 10.53,
+    "avg_R": 0.224,
+    "win_rate": 0.34,
+    "be_rate": 0.191,
     "loss_rate": 0.468,
-    "profit_factor": 1.77,
-    "max_dd_R": -7.62,
-    "diff_total_R": -4.8,
-    "changed": 40,
-    "better": 16,
-    "worse": 24,
-    "p_better": 0.16,
+    "profit_factor": 1.54,
+    "max_dd_R": -8.43,
+    "diff_total_R": -7.4,
+    "changed": 41,
+    "better": 15,
+    "worse": 26,
+    "p_better": 0.127,
     "exits": {
-     "open_end": 22,
-     "sl": 19,
-     "tp": 6
+     "sl": 26,
+     "open_end": 13,
+     "tp": 8
     },
     "ambiguous": 0,
-    "open_end": 22,
-    "hold_h_median": 31.4
+    "open_end": 13,
+    "hold_h_median": 39.9
    },
    {
     "group": "TP cố định + hòa vốn",
     "name": "TP 4R, hòa vốn ở +1R",
     "n": 47,
-    "total_R": 13.42,
-    "avg_R": 0.286,
-    "win_rate": 0.404,
-    "be_rate": 0.128,
+    "total_R": 10.52,
+    "avg_R": 0.224,
+    "win_rate": 0.34,
+    "be_rate": 0.191,
     "loss_rate": 0.468,
-    "profit_factor": 1.79,
-    "max_dd_R": -7.62,
-    "diff_total_R": -4.5,
-    "changed": 40,
-    "better": 15,
-    "worse": 25,
-    "p_better": 0.194,
+    "profit_factor": 1.54,
+    "max_dd_R": -8.43,
+    "diff_total_R": -7.41,
+    "changed": 41,
+    "better": 14,
+    "worse": 27,
+    "p_better": 0.127,
     "exits": {
-     "open_end": 27,
-     "sl": 19,
-     "tp": 1
+     "sl": 26,
+     "open_end": 19,
+     "tp": 2
     },
     "ambiguous": 0,
-    "open_end": 27,
-    "hold_h_median": 31.4
+    "open_end": 19,
+    "hold_h_median": 52.8
    },
    {
     "group": "Trailing stop",
     "name": "Từ +1R kéo SL cách đỉnh 1R, không TP",
     "n": 47,
-    "total_R": 3.38,
-    "avg_R": 0.072,
+    "total_R": 3.64,
+    "avg_R": 0.078,
     "win_rate": 0.511,
     "be_rate": 0.021,
     "loss_rate": 0.468,
-    "profit_factor": 1.2,
-    "max_dd_R": -7.62,
-    "diff_total_R": -14.55,
-    "changed": 40,
+    "profit_factor": 1.19,
+    "max_dd_R": -8.43,
+    "diff_total_R": -14.28,
+    "changed": 42,
     "better": 13,
-    "worse": 27,
-    "p_better": 0.001,
+    "worse": 29,
+    "p_better": 0.01,
     "exits": {
-     "sl": 27,
-     "open_end": 20
+     "sl": 36,
+     "open_end": 11
     },
     "ambiguous": 0,
-    "open_end": 20,
-    "hold_h_median": 26.0
+    "open_end": 11,
+    "hold_h_median": 34.3
    },
    {
     "group": "Trailing stop",
     "name": "Từ +1R kéo SL cách đỉnh 0.5R, không TP",
     "n": 47,
-    "total_R": 6.1,
-    "avg_R": 0.13,
+    "total_R": 6.25,
+    "avg_R": 0.133,
     "win_rate": 0.511,
     "be_rate": 0.021,
     "loss_rate": 0.468,
-    "profit_factor": 1.36,
-    "max_dd_R": -7.62,
-    "diff_total_R": -11.83,
-    "changed": 40,
+    "profit_factor": 1.32,
+    "max_dd_R": -8.43,
+    "diff_total_R": -11.68,
+    "changed": 42,
     "better": 13,
-    "worse": 27,
-    "p_better": 0.004,
+    "worse": 29,
+    "p_better": 0.01,
     "exits": {
-     "sl": 31,
-     "open_end": 16
+     "sl": 38,
+     "open_end": 9
     },
     "ambiguous": 0,
-    "open_end": 16,
-    "hold_h_median": 23.2
+    "open_end": 9,
+    "hold_h_median": 25.5
    },
    {
     "group": "Trailing stop",
     "name": "Từ +1.5R kéo SL cách đỉnh 1R, không TP",
     "n": 47,
-    "total_R": 3.61,
-    "avg_R": 0.077,
+    "total_R": 3.44,
+    "avg_R": 0.073,
     "win_rate": 0.447,
-    "be_rate": 0.043,
-    "loss_rate": 0.511,
-    "profit_factor": 1.19,
-    "max_dd_R": -8.57,
-    "diff_total_R": -14.32,
-    "changed": 41,
-    "better": 12,
-    "worse": 29,
-    "p_better": 0.005,
+    "be_rate": 0.021,
+    "loss_rate": 0.532,
+    "profit_factor": 1.16,
+    "max_dd_R": -10.21,
+    "diff_total_R": -14.49,
+    "changed": 42,
+    "better": 11,
+    "worse": 31,
+    "p_better": 0.012,
     "exits": {
-     "sl": 26,
-     "open_end": 21
+     "sl": 33,
+     "open_end": 14
     },
     "ambiguous": 0,
-    "open_end": 21,
-    "hold_h_median": 26.0
+    "open_end": 14,
+    "hold_h_median": 34.6
    },
    {
     "group": "Trailing stop",
     "name": "Từ +2R kéo SL cách đỉnh 1R, không TP",
     "n": 47,
-    "total_R": 8.83,
-    "avg_R": 0.188,
+    "total_R": 9.2,
+    "avg_R": 0.196,
     "win_rate": 0.447,
-    "be_rate": 0.043,
-    "loss_rate": 0.511,
-    "profit_factor": 1.46,
-    "max_dd_R": -8.57,
-    "diff_total_R": -9.1,
-    "changed": 41,
-    "better": 14,
-    "worse": 27,
-    "p_better": 0.038,
+    "be_rate": 0.021,
+    "loss_rate": 0.532,
+    "profit_factor": 1.42,
+    "max_dd_R": -10.21,
+    "diff_total_R": -8.73,
+    "changed": 42,
+    "better": 13,
+    "worse": 29,
+    "p_better": 0.07,
     "exits": {
-     "sl": 24,
-     "open_end": 23
+     "sl": 30,
+     "open_end": 17
     },
     "ambiguous": 0,
-    "open_end": 23,
-    "hold_h_median": 26.0
+    "open_end": 17,
+    "hold_h_median": 37.5
    },
    {
     "group": "Thoát theo thời gian",
@@ -2099,18 +2099,18 @@
     "group": "Thoát theo thời gian",
     "name": "Sau 4h chưa chạm +0.5R thì đóng, giữ TP ban đầu",
     "n": 47,
-    "total_R": -1.85,
-    "avg_R": -0.039,
-    "win_rate": 0.277,
-    "be_rate": 0.17,
+    "total_R": -1.93,
+    "avg_R": -0.041,
+    "win_rate": 0.298,
+    "be_rate": 0.149,
     "loss_rate": 0.553,
     "profit_factor": 0.83,
-    "max_dd_R": -4.5,
-    "diff_total_R": -19.78,
+    "max_dd_R": -4.11,
+    "diff_total_R": -19.86,
     "changed": 37,
-    "better": 15,
-    "worse": 22,
-    "p_better": 0.002,
+    "better": 14,
+    "worse": 23,
+    "p_better": 0.001,
     "exits": {
      "time": 33,
      "sl": 8,
@@ -2125,18 +2125,18 @@
     "group": "Thoát theo thời gian",
     "name": "Sau 8h chưa chạm +0.5R thì đóng, giữ TP ban đầu",
     "n": 47,
-    "total_R": -0.64,
-    "avg_R": -0.014,
-    "win_rate": 0.34,
-    "be_rate": 0.106,
+    "total_R": -0.72,
+    "avg_R": -0.015,
+    "win_rate": 0.362,
+    "be_rate": 0.085,
     "loss_rate": 0.553,
-    "profit_factor": 0.96,
+    "profit_factor": 0.95,
     "max_dd_R": -6.18,
-    "diff_total_R": -18.57,
+    "diff_total_R": -18.65,
     "changed": 40,
-    "better": 16,
-    "worse": 24,
-    "p_better": 0.001,
+    "better": 15,
+    "worse": 25,
+    "p_better": 0.0,
     "exits": {
      "time": 28,
      "sl": 11,
@@ -2177,255 +2177,259 @@
    {
     "be_at": null,
     "tp": "plan",
-    "total_R": 12.2,
-    "avg_R": 0.26,
+    "total_R": 10.46,
+    "avg_R": 0.223,
     "win_rate": 0.447,
-    "open_end": 18
+    "open_end": 13
    },
    {
     "be_at": null,
     "tp": 1.5,
-    "total_R": 4.2,
-    "avg_R": 0.089,
+    "total_R": 2.79,
+    "avg_R": 0.059,
     "win_rate": 0.447,
-    "open_end": 17
+    "open_end": 12
    },
    {
     "be_at": null,
     "tp": 2,
-    "total_R": 10.05,
-    "avg_R": 0.214,
+    "total_R": 9.18,
+    "avg_R": 0.195,
     "win_rate": 0.447,
-    "open_end": 19
+    "open_end": 13
    },
    {
     "be_at": null,
     "tp": 3,
-    "total_R": 13.06,
-    "avg_R": 0.278,
-    "win_rate": 0.426,
-    "open_end": 23
-   },
-   {
-    "be_at": null,
-    "tp": 4,
-    "total_R": 14.35,
-    "avg_R": 0.305,
-    "win_rate": 0.426,
-    "open_end": 28
-   },
-   {
-    "be_at": null,
-    "tp": null,
-    "total_R": 10.41,
-    "avg_R": 0.222,
-    "win_rate": 0.404,
-    "open_end": 29
-   },
-   {
-    "be_at": 0.5,
-    "tp": "plan",
-    "total_R": 10.45,
-    "avg_R": 0.222,
-    "win_rate": 0.34,
-    "open_end": 15
-   },
-   {
-    "be_at": 0.5,
-    "tp": 1.5,
-    "total_R": 4.85,
-    "avg_R": 0.103,
-    "win_rate": 0.34,
-    "open_end": 14
-   },
-   {
-    "be_at": 0.5,
-    "tp": 2,
-    "total_R": 8.7,
-    "avg_R": 0.185,
-    "win_rate": 0.34,
-    "open_end": 16
-   },
-   {
-    "be_at": 0.5,
-    "tp": 3,
-    "total_R": 13.85,
-    "avg_R": 0.295,
-    "win_rate": 0.34,
-    "open_end": 18
-   },
-   {
-    "be_at": 0.5,
-    "tp": 4,
-    "total_R": 14.14,
-    "avg_R": 0.301,
-    "win_rate": 0.34,
-    "open_end": 23
-   },
-   {
-    "be_at": 0.5,
-    "tp": null,
-    "total_R": 15.2,
-    "avg_R": 0.323,
-    "win_rate": 0.34,
-    "open_end": 24
-   },
-   {
-    "be_at": 0.75,
-    "tp": "plan",
-    "total_R": 13.38,
-    "avg_R": 0.285,
-    "win_rate": 0.383,
-    "open_end": 16
-   },
-   {
-    "be_at": 0.75,
-    "tp": 1.5,
-    "total_R": 6.63,
-    "avg_R": 0.141,
+    "total_R": 8.06,
+    "avg_R": 0.172,
     "win_rate": 0.383,
     "open_end": 15
    },
    {
-    "be_at": 0.75,
-    "tp": 2,
-    "total_R": 11.48,
-    "avg_R": 0.244,
-    "win_rate": 0.383,
-    "open_end": 17
-   },
-   {
-    "be_at": 0.75,
-    "tp": 3,
-    "total_R": 16.56,
-    "avg_R": 0.352,
+    "be_at": null,
+    "tp": 4,
+    "total_R": 9.05,
+    "avg_R": 0.193,
     "win_rate": 0.383,
     "open_end": 21
    },
    {
-    "be_at": 0.75,
-    "tp": 4,
-    "total_R": 16.85,
-    "avg_R": 0.358,
-    "win_rate": 0.383,
-    "open_end": 26
-   },
-   {
-    "be_at": 0.75,
+    "be_at": null,
     "tp": null,
-    "total_R": 17.91,
-    "avg_R": 0.381,
-    "win_rate": 0.383,
-    "open_end": 27
-   },
-   {
-    "be_at": 1.0,
-    "tp": "plan",
-    "total_R": 9.95,
-    "avg_R": 0.212,
-    "win_rate": 0.404,
-    "open_end": 17
-   },
-   {
-    "be_at": 1.0,
-    "tp": 1.5,
-    "total_R": 3.2,
-    "avg_R": 0.068,
-    "win_rate": 0.404,
-    "open_end": 16
-   },
-   {
-    "be_at": 1.0,
-    "tp": 2,
-    "total_R": 8.05,
-    "avg_R": 0.171,
-    "win_rate": 0.404,
-    "open_end": 18
-   },
-   {
-    "be_at": 1.0,
-    "tp": 3,
-    "total_R": 13.13,
-    "avg_R": 0.279,
-    "win_rate": 0.404,
-    "open_end": 22
-   },
-   {
-    "be_at": 1.0,
-    "tp": 4,
-    "total_R": 13.42,
-    "avg_R": 0.286,
-    "win_rate": 0.404,
-    "open_end": 27
-   },
-   {
-    "be_at": 1.0,
-    "tp": null,
-    "total_R": 14.49,
-    "avg_R": 0.308,
-    "win_rate": 0.404,
-    "open_end": 28
-   },
-   {
-    "be_at": 1.5,
-    "tp": "plan",
-    "total_R": 12.2,
-    "avg_R": 0.26,
-    "win_rate": 0.447,
-    "open_end": 18
-   },
-   {
-    "be_at": 1.5,
-    "tp": 1.5,
-    "total_R": 4.2,
-    "avg_R": 0.089,
-    "win_rate": 0.447,
-    "open_end": 17
-   },
-   {
-    "be_at": 1.5,
-    "tp": 2,
-    "total_R": 10.05,
-    "avg_R": 0.214,
-    "win_rate": 0.447,
-    "open_end": 19
-   },
-   {
-    "be_at": 1.5,
-    "tp": 3,
-    "total_R": 14.13,
-    "avg_R": 0.301,
-    "win_rate": 0.426,
+    "total_R": 12.96,
+    "avg_R": 0.276,
+    "win_rate": 0.362,
     "open_end": 23
    },
    {
+    "be_at": 0.5,
+    "tp": "plan",
+    "total_R": 6.53,
+    "avg_R": 0.139,
+    "win_rate": 0.277,
+    "open_end": 8
+   },
+   {
+    "be_at": 0.5,
+    "tp": 1.5,
+    "total_R": 1.79,
+    "avg_R": 0.038,
+    "win_rate": 0.277,
+    "open_end": 7
+   },
+   {
+    "be_at": 0.5,
+    "tp": 2,
+    "total_R": 5.68,
+    "avg_R": 0.121,
+    "win_rate": 0.277,
+    "open_end": 8
+   },
+   {
+    "be_at": 0.5,
+    "tp": 3,
+    "total_R": 9.75,
+    "avg_R": 0.208,
+    "win_rate": 0.255,
+    "open_end": 9
+   },
+   {
+    "be_at": 0.5,
+    "tp": 4,
+    "total_R": 10.4,
+    "avg_R": 0.221,
+    "win_rate": 0.255,
+    "open_end": 14
+   },
+   {
+    "be_at": 0.5,
+    "tp": null,
+    "total_R": 19.31,
+    "avg_R": 0.411,
+    "win_rate": 0.255,
+    "open_end": 16
+   },
+   {
+    "be_at": 0.75,
+    "tp": "plan",
+    "total_R": 11.15,
+    "avg_R": 0.237,
+    "win_rate": 0.34,
+    "open_end": 9
+   },
+   {
+    "be_at": 0.75,
+    "tp": 1.5,
+    "total_R": 4.74,
+    "avg_R": 0.101,
+    "win_rate": 0.34,
+    "open_end": 8
+   },
+   {
+    "be_at": 0.75,
+    "tp": 2,
+    "total_R": 10.12,
+    "avg_R": 0.215,
+    "win_rate": 0.34,
+    "open_end": 9
+   },
+   {
+    "be_at": 0.75,
+    "tp": 3,
+    "total_R": 13.08,
+    "avg_R": 0.278,
+    "win_rate": 0.298,
+    "open_end": 11
+   },
+   {
+    "be_at": 0.75,
+    "tp": 4,
+    "total_R": 13.07,
+    "avg_R": 0.278,
+    "win_rate": 0.298,
+    "open_end": 17
+   },
+   {
+    "be_at": 0.75,
+    "tp": null,
+    "total_R": 21.98,
+    "avg_R": 0.468,
+    "win_rate": 0.298,
+    "open_end": 19
+   },
+   {
+    "be_at": 1.0,
+    "tp": "plan",
+    "total_R": 8.6,
+    "avg_R": 0.183,
+    "win_rate": 0.383,
+    "open_end": 11
+   },
+   {
+    "be_at": 1.0,
+    "tp": 1.5,
+    "total_R": 2.19,
+    "avg_R": 0.047,
+    "win_rate": 0.383,
+    "open_end": 10
+   },
+   {
+    "be_at": 1.0,
+    "tp": 2,
+    "total_R": 7.57,
+    "avg_R": 0.161,
+    "win_rate": 0.383,
+    "open_end": 11
+   },
+   {
+    "be_at": 1.0,
+    "tp": 3,
+    "total_R": 10.53,
+    "avg_R": 0.224,
+    "win_rate": 0.34,
+    "open_end": 13
+   },
+   {
+    "be_at": 1.0,
+    "tp": 4,
+    "total_R": 10.52,
+    "avg_R": 0.224,
+    "win_rate": 0.34,
+    "open_end": 19
+   },
+   {
+    "be_at": 1.0,
+    "tp": null,
+    "total_R": 19.43,
+    "avg_R": 0.413,
+    "win_rate": 0.34,
+    "open_end": 21
+   },
+   {
+    "be_at": 1.5,
+    "tp": "plan",
+    "total_R": 10.46,
+    "avg_R": 0.223,
+    "win_rate": 0.447,
+    "open_end": 13
+   },
+   {
+    "be_at": 1.5,
+    "tp": 1.5,
+    "total_R": 2.79,
+    "avg_R": 0.059,
+    "win_rate": 0.447,
+    "open_end": 12
+   },
+   {
+    "be_at": 1.5,
+    "tp": 2,
+    "total_R": 9.18,
+    "avg_R": 0.195,
+    "win_rate": 0.447,
+    "open_end": 13
+   },
+   {
+    "be_at": 1.5,
+    "tp": 3,
+    "total_R": 11.13,
+    "avg_R": 0.237,
+    "win_rate": 0.383,
+    "open_end": 15
+   },
+   {
     "be_at": 1.5,
     "tp": 4,
-    "total_R": 15.42,
-    "avg_R": 0.328,
-    "win_rate": 0.426,
-    "open_end": 28
+    "total_R": 12.12,
+    "avg_R": 0.258,
+    "win_rate": 0.383,
+    "open_end": 21
    },
    {
     "be_at": 1.5,
     "tp": null,
-    "total_R": 12.48,
-    "avg_R": 0.266,
-    "win_rate": 0.404,
-    "open_end": 29
+    "total_R": 17.03,
+    "avg_R": 0.362,
+    "win_rate": 0.362,
+    "open_end": 23
    }
   ],
   "potential": {
-   "reach_0.5R": 0.574,
-   "reach_1R": 0.362,
-   "reach_1.5R": 0.298,
-   "reach_2R": 0.255,
-   "reach_3R": 0.149,
-   "reach_4R": 0.043,
-   "reach_5R": 0.021,
-   "median_R": 0.76
+   "reach_0.5R": 0.617,
+   "reach_1R": 0.447,
+   "reach_1.5R": 0.319,
+   "reach_2R": 0.298,
+   "reach_3R": 0.191,
+   "reach_4R": 0.064,
+   "reach_5R": 0.043,
+   "median_R": 0.82
   },
-  "best_rule": "TP 4R, không dời SL",
+  "best_rule": "Hòa vốn khi đạt +0.75R, giữ TP ban đầu",
+  "post_close_h": {
+   "median": 72.0,
+   "min": 31.5
+  },
   "trades": [
    {
     "date": "2026-05-01",
@@ -2434,7 +2438,7 @@
     "R": 0.01,
     "max_before_sl": 0.82,
     "Đặt SL/TP ban đầu rồi để yên": -1.0,
-    "TP 4R, không dời SL": -1.0
+    "Hòa vốn khi đạt +0.75R, giữ TP ban đầu": 0.0
    },
    {
     "date": "2026-05-01",
@@ -2443,7 +2447,7 @@
     "R": 0.07,
     "max_before_sl": 4.75,
     "Đặt SL/TP ban đầu rồi để yên": 2.13,
-    "TP 4R, không dời SL": 4.0
+    "Hòa vốn khi đạt +0.75R, giữ TP ban đầu": 0.0
    },
    {
     "date": "2026-05-05",
@@ -2452,7 +2456,7 @@
     "R": -1.06,
     "max_before_sl": 0.82,
     "Đặt SL/TP ban đầu rồi để yên": -1.0,
-    "TP 4R, không dời SL": -1.0
+    "Hòa vốn khi đạt +0.75R, giữ TP ban đầu": 0.0
    },
    {
     "date": "2026-05-05",
@@ -2461,7 +2465,7 @@
     "R": -1.02,
     "max_before_sl": -0.02,
     "Đặt SL/TP ban đầu rồi để yên": -1.0,
-    "TP 4R, không dời SL": -1.0
+    "Hòa vốn khi đạt +0.75R, giữ TP ban đầu": -1.0
    },
    {
     "date": "2026-05-05",
@@ -2470,7 +2474,7 @@
     "R": 2.09,
     "max_before_sl": 2.16,
     "Đặt SL/TP ban đầu rồi để yên": 2.12,
-    "TP 4R, không dời SL": -1.07
+    "Hòa vốn khi đạt +0.75R, giữ TP ban đầu": 0.0
    },
    {
     "date": "2026-05-07",
@@ -2479,7 +2483,7 @@
     "R": -1.0,
     "max_before_sl": 0.77,
     "Đặt SL/TP ban đầu rồi để yên": -1.0,
-    "TP 4R, không dời SL": -1.0
+    "Hòa vốn khi đạt +0.75R, giữ TP ban đầu": 0.0
    },
    {
     "date": "2026-05-07",
@@ -2488,7 +2492,7 @@
     "R": -1.13,
     "max_before_sl": 0.41,
     "Đặt SL/TP ban đầu rồi để yên": -1.0,
-    "TP 4R, không dời SL": -1.0
+    "Hòa vốn khi đạt +0.75R, giữ TP ban đầu": -1.0
    },
    {
     "date": "2026-05-07",
@@ -2497,16 +2501,16 @@
     "R": -1.0,
     "max_before_sl": 0.2,
     "Đặt SL/TP ban đầu rồi để yên": -1.0,
-    "TP 4R, không dời SL": -1.0
+    "Hòa vốn khi đạt +0.75R, giữ TP ban đầu": -1.0
    },
    {
     "date": "2026-05-14",
     "symbol": "XAUUSD",
     "side": "sell",
     "R": 2.07,
-    "max_before_sl": 3.31,
+    "max_before_sl": 3.95,
     "Đặt SL/TP ban đầu rồi để yên": 2.06,
-    "TP 4R, không dời SL": 2.77
+    "Hòa vốn khi đạt +0.75R, giữ TP ban đầu": 2.06
    },
    {
     "date": "2026-05-22",
@@ -2514,8 +2518,8 @@
     "side": "sell",
     "R": -0.16,
     "max_before_sl": 0.44,
-    "Đặt SL/TP ban đầu rồi để yên": 0.11,
-    "TP 4R, không dời SL": 0.11
+    "Đặt SL/TP ban đầu rồi để yên": -1.0,
+    "Hòa vốn khi đạt +0.75R, giữ TP ban đầu": -1.0
    },
    {
     "date": "2026-05-26",
@@ -2524,25 +2528,25 @@
     "R": 2.14,
     "max_before_sl": 2.89,
     "Đặt SL/TP ban đầu rồi để yên": 2.04,
-    "TP 4R, không dời SL": 1.64
+    "Hòa vốn khi đạt +0.75R, giữ TP ban đầu": 2.04
    },
    {
     "date": "2026-06-01",
     "symbol": "BTCUSD",
     "side": "sell",
     "R": 2.1,
-    "max_before_sl": 5.11,
+    "max_before_sl": 13.39,
     "Đặt SL/TP ban đầu rồi để yên": 2.1,
-    "TP 4R, không dời SL": 4.0
+    "Hòa vốn khi đạt +0.75R, giữ TP ban đầu": 2.1
    },
    {
     "date": "2026-06-12",
     "symbol": "BTCUSD",
     "side": "buy",
     "R": 0.03,
-    "max_before_sl": 0.4,
-    "Đặt SL/TP ban đầu rồi để yên": 0.21,
-    "TP 4R, không dời SL": 0.21
+    "max_before_sl": 2.14,
+    "Đặt SL/TP ban đầu rồi để yên": 2.03,
+    "Hòa vốn khi đạt +0.75R, giữ TP ban đầu": 2.03
    },
    {
     "date": "2026-06-23",
@@ -2550,8 +2554,8 @@
     "side": "sell",
     "R": 0.51,
     "max_before_sl": 1.39,
-    "Đặt SL/TP ban đầu rồi để yên": -0.0,
-    "TP 4R, không dời SL": -0.0
+    "Đặt SL/TP ban đầu rồi để yên": 0.39,
+    "Hòa vốn khi đạt +0.75R, giữ TP ban đầu": 0.0
    },
    {
     "date": "2026-06-29",
@@ -2560,7 +2564,7 @@
     "R": 2.02,
     "max_before_sl": 2.63,
     "Đặt SL/TP ban đầu rồi để yên": 2.13,
-    "TP 4R, không dời SL": 1.47
+    "Hòa vốn khi đạt +0.75R, giữ TP ban đầu": 2.13
    },
    {
     "date": "2026-06-30",
@@ -2569,43 +2573,43 @@
     "R": 0.07,
     "max_before_sl": 0.76,
     "Đặt SL/TP ban đầu rồi để yên": -1.0,
-    "TP 4R, không dời SL": -1.0
+    "Hòa vốn khi đạt +0.75R, giữ TP ban đầu": 0.0
    },
    {
     "date": "2026-07-02",
     "symbol": "BTCUSD",
     "side": "buy",
     "R": 0.56,
-    "max_before_sl": 0.98,
-    "Đặt SL/TP ban đầu rồi để yên": 0.83,
-    "TP 4R, không dời SL": 0.83
+    "max_before_sl": 1.43,
+    "Đặt SL/TP ban đầu rồi để yên": 0.51,
+    "Hòa vốn khi đạt +0.75R, giữ TP ban đầu": 0.51
    },
    {
     "date": "2026-07-02",
     "symbol": "BTCUSD",
     "side": "buy",
     "R": 1.15,
-    "max_before_sl": 1.77,
-    "Đặt SL/TP ban đầu rồi để yên": 1.55,
-    "TP 4R, không dời SL": 1.55
+    "max_before_sl": 2.43,
+    "Đặt SL/TP ban đầu rồi để yên": 1.08,
+    "Hòa vốn khi đạt +0.75R, giữ TP ban đầu": 1.08
    },
    {
     "date": "2026-07-13",
     "symbol": "XAUUSD",
     "side": "sell",
     "R": 0.34,
-    "max_before_sl": 0.91,
-    "Đặt SL/TP ban đầu rồi để yên": 0.25,
-    "TP 4R, không dời SL": 0.25
+    "max_before_sl": 1.09,
+    "Đặt SL/TP ban đầu rồi để yên": 0.78,
+    "Hòa vốn khi đạt +0.75R, giữ TP ban đầu": -0.33
    },
    {
     "date": "2026-07-16",
     "symbol": "USDJPY",
     "side": "buy",
     "R": -0.05,
-    "max_before_sl": 0.22,
-    "Đặt SL/TP ban đầu rồi để yên": -0.07,
-    "TP 4R, không dời SL": -0.07
+    "max_before_sl": 0.3,
+    "Đặt SL/TP ban đầu rồi để yên": 0.19,
+    "Hòa vốn khi đạt +0.75R, giữ TP ban đầu": 0.19
    },
    {
     "date": "2026-07-20",
@@ -2614,7 +2618,7 @@
     "R": 2.03,
     "max_before_sl": 3.34,
     "Đặt SL/TP ban đầu rồi để yên": 2.1,
-    "TP 4R, không dời SL": 2.75
+    "Hòa vốn khi đạt +0.75R, giữ TP ban đầu": 2.1
    },
    {
     "date": "2026-07-20",
@@ -2623,7 +2627,7 @@
     "R": 2.06,
     "max_before_sl": 3.39,
     "Đặt SL/TP ban đầu rồi để yên": 2.13,
-    "TP 4R, không dời SL": 2.79
+    "Hòa vốn khi đạt +0.75R, giữ TP ban đầu": 2.13
    },
    {
     "date": "2026-08-03",
@@ -2631,17 +2635,17 @@
     "side": "sell",
     "R": 0.11,
     "max_before_sl": 0.55,
-    "Đặt SL/TP ban đầu rồi để yên": -0.22,
-    "TP 4R, không dời SL": -0.22
+    "Đặt SL/TP ban đầu rồi để yên": -0.55,
+    "Hòa vốn khi đạt +0.75R, giữ TP ban đầu": -0.55
    },
    {
     "date": "2026-08-05",
     "symbol": "XAUUSD",
     "side": "buy",
     "R": 1.78,
-    "max_before_sl": 2.31,
+    "max_before_sl": 3.07,
     "Đặt SL/TP ban đầu rồi để yên": 2.13,
-    "TP 4R, không dời SL": 1.68
+    "Hòa vốn khi đạt +0.75R, giữ TP ban đầu": 2.13
    },
    {
     "date": "2026-08-10",
@@ -2649,8 +2653,8 @@
     "side": "buy",
     "R": 0.08,
     "max_before_sl": 0.31,
-    "Đặt SL/TP ban đầu rồi để yên": -0.68,
-    "TP 4R, không dời SL": -0.68
+    "Đặt SL/TP ban đầu rồi để yên": -1.0,
+    "Hòa vốn khi đạt +0.75R, giữ TP ban đầu": -1.0
    },
    {
     "date": "2026-08-12",
@@ -2658,17 +2662,17 @@
     "side": "sell",
     "R": 0.05,
     "max_before_sl": 0.5,
-    "Đặt SL/TP ban đầu rồi để yên": 0.33,
-    "TP 4R, không dời SL": 0.33
+    "Đặt SL/TP ban đầu rồi để yên": 0.17,
+    "Hòa vốn khi đạt +0.75R, giữ TP ban đầu": 0.17
    },
    {
     "date": "2026-08-18",
     "symbol": "BTCUSD",
     "side": "buy",
     "R": 2.15,
-    "max_before_sl": 3.99,
+    "max_before_sl": 7.55,
     "Đặt SL/TP ban đầu rồi để yên": 2.11,
-    "TP 4R, không dời SL": 3.85
+    "Hòa vốn khi đạt +0.75R, giữ TP ban đầu": 2.11
    },
    {
     "date": "2026-09-08",
@@ -2676,8 +2680,8 @@
     "side": "buy",
     "R": -0.41,
     "max_before_sl": 0.1,
-    "Đặt SL/TP ban đầu rồi để yên": -0.41,
-    "TP 4R, không dời SL": -0.41
+    "Đặt SL/TP ban đầu rồi để yên": -1.0,
+    "Hòa vốn khi đạt +0.75R, giữ TP ban đầu": -1.0
    },
    {
     "date": "2026-09-23",
@@ -2685,8 +2689,8 @@
     "side": "sell",
     "R": 0.67,
     "max_before_sl": 0.96,
-    "Đặt SL/TP ban đầu rồi để yên": 0.42,
-    "TP 4R, không dời SL": 0.42
+    "Đặt SL/TP ban đầu rồi để yên": 0.34,
+    "Hòa vốn khi đạt +0.75R, giữ TP ban đầu": 0.0
    },
    {
     "date": "2026-09-30",
@@ -2695,16 +2699,16 @@
     "R": 0.04,
     "max_before_sl": 0.36,
     "Đặt SL/TP ban đầu rồi để yên": -1.0,
-    "TP 4R, không dời SL": -1.0
+    "Hòa vốn khi đạt +0.75R, giữ TP ban đầu": -1.0
    },
    {
     "date": "2026-10-01",
     "symbol": "BTCUSD",
     "side": "buy",
     "R": -0.0,
-    "max_before_sl": 0.03,
+    "max_before_sl": 0.04,
     "Đặt SL/TP ban đầu rồi để yên": -0.0,
-    "TP 4R, không dời SL": 0.03
+    "Hòa vốn khi đạt +0.75R, giữ TP ban đầu": -0.0
    },
    {
     "date": "2026-10-01",
@@ -2713,16 +2717,16 @@
     "R": -0.41,
     "max_before_sl": 0.74,
     "Đặt SL/TP ban đầu rồi để yên": -1.0,
-    "TP 4R, không dời SL": -1.0
+    "Hòa vốn khi đạt +0.75R, giữ TP ban đầu": -1.0
    },
    {
     "date": "2026-10-05",
     "symbol": "USDJPY",
     "side": "buy",
     "R": 0.01,
-    "max_before_sl": 0.06,
-    "Đặt SL/TP ban đầu rồi để yên": -0.47,
-    "TP 4R, không dời SL": -0.47
+    "max_before_sl": 0.38,
+    "Đặt SL/TP ban đầu rồi để yên": -0.09,
+    "Hòa vốn khi đạt +0.75R, giữ TP ban đầu": -0.09
    },
    {
     "date": "2026-10-06",
@@ -2731,7 +2735,7 @@
     "R": -0.06,
     "max_before_sl": 0.49,
     "Đặt SL/TP ban đầu rồi để yên": -1.0,
-    "TP 4R, không dời SL": -1.0
+    "Hòa vốn khi đạt +0.75R, giữ TP ban đầu": -1.0
    },
    {
     "date": "2026-10-07",
@@ -2739,8 +2743,8 @@
     "side": "sell",
     "R": -0.53,
     "max_before_sl": 0.14,
-    "Đặt SL/TP ban đầu rồi để yên": -0.87,
-    "TP 4R, không dời SL": -0.87
+    "Đặt SL/TP ban đầu rồi để yên": -1.0,
+    "Hòa vốn khi đạt +0.75R, giữ TP ban đầu": -1.0
    },
    {
     "date": "2026-10-09",
@@ -2749,7 +2753,7 @@
     "R": -0.47,
     "max_before_sl": 0.08,
     "Đặt SL/TP ban đầu rồi để yên": -1.0,
-    "TP 4R, không dời SL": -1.0
+    "Hòa vốn khi đạt +0.75R, giữ TP ban đầu": -1.0
    },
    {
     "date": "2026-10-09",
@@ -2758,16 +2762,16 @@
     "R": -0.32,
     "max_before_sl": 0.19,
     "Đặt SL/TP ban đầu rồi để yên": -1.0,
-    "TP 4R, không dời SL": -1.0
+    "Hòa vốn khi đạt +0.75R, giữ TP ban đầu": -1.0
    },
    {
     "date": "2026-10-12",
     "symbol": "USDJPY",
     "side": "buy",
     "R": 0.01,
-    "max_before_sl": 0.24,
-    "Đặt SL/TP ban đầu rồi để yên": -0.12,
-    "TP 4R, không dời SL": -0.12
+    "max_before_sl": 0.39,
+    "Đặt SL/TP ban đầu rồi để yên": -0.25,
+    "Hòa vốn khi đạt +0.75R, giữ TP ban đầu": -0.25
    },
    {
     "date": "2026-10-15",
@@ -2776,7 +2780,7 @@
     "R": -0.77,
     "max_before_sl": -0.01,
     "Đặt SL/TP ban đầu rồi để yên": -1.0,
-    "TP 4R, không dời SL": -1.0
+    "Hòa vốn khi đạt +0.75R, giữ TP ban đầu": -1.0
    },
    {
     "date": "2026-10-16",
@@ -2784,17 +2788,17 @@
     "side": "sell",
     "R": -0.33,
     "max_before_sl": 0.34,
-    "Đặt SL/TP ban đầu rồi để yên": -0.2,
-    "TP 4R, không dời SL": -0.2
+    "Đặt SL/TP ban đầu rồi để yên": -0.44,
+    "Hòa vốn khi đạt +0.75R, giữ TP ban đầu": -0.44
    },
    {
     "date": "2026-10-19",
     "symbol": "BTCUSD",
     "side": "buy",
     "R": -0.39,
-    "max_before_sl": 0.38,
-    "Đặt SL/TP ban đầu rồi để yên": 0.06,
-    "TP 4R, không dời SL": 0.06
+    "max_before_sl": 1.12,
+    "Đặt SL/TP ban đầu rồi để yên": -0.78,
+    "Hòa vốn khi đạt +0.75R, giữ TP ban đầu": 0.0
    },
    {
     "date": "2026-10-21",
@@ -2803,7 +2807,7 @@
     "R": 0.03,
     "max_before_sl": 1.12,
     "Đặt SL/TP ban đầu rồi để yên": -1.0,
-    "TP 4R, không dời SL": -1.0
+    "Hòa vốn khi đạt +0.75R, giữ TP ban đầu": 0.0
    },
    {
     "date": "2026-10-21",
@@ -2812,7 +2816,7 @@
     "R": 2.78,
     "max_before_sl": 3.63,
     "Đặt SL/TP ban đầu rồi để yên": 3.03,
-    "TP 4R, không dời SL": 2.12
+    "Hòa vốn khi đạt +0.75R, giữ TP ban đầu": 3.03
    },
    {
     "date": "2026-10-27",
@@ -2821,7 +2825,7 @@
     "R": 0.02,
     "max_before_sl": 0.27,
     "Đặt SL/TP ban đầu rồi để yên": -1.0,
-    "TP 4R, không dời SL": -1.0
+    "Hòa vốn khi đạt +0.75R, giữ TP ban đầu": -1.0
    },
    {
     "date": "2026-11-11",
@@ -2829,8 +2833,8 @@
     "side": "buy",
     "R": 1.81,
     "max_before_sl": 1.94,
-    "Đặt SL/TP ban đầu rồi để yên": 1.3,
-    "TP 4R, không dời SL": 1.3
+    "Đặt SL/TP ban đầu rồi để yên": 0.88,
+    "Hòa vốn khi đạt +0.75R, giữ TP ban đầu": 0.88
    },
    {
     "date": "2026-11-19",
@@ -2839,16 +2843,16 @@
     "R": 0.2,
     "max_before_sl": 1.17,
     "Đặt SL/TP ban đầu rồi để yên": -1.0,
-    "TP 4R, không dời SL": -1.0
+    "Hòa vốn khi đạt +0.75R, giữ TP ban đầu": 0.0
    },
    {
     "date": "2026-11-30",
     "symbol": "USDJPY",
     "side": "buy",
     "R": 0.04,
-    "max_before_sl": 2.44,
+    "max_before_sl": 3.6,
     "Đặt SL/TP ban đầu rồi để yên": 2.1,
-    "TP 4R, không dời SL": 2.29
+    "Hòa vốn khi đạt +0.75R, giữ TP ban đầu": 2.1
    }
   ]
  },

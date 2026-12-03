@@ -10,7 +10,7 @@ Quy uoc mo phong (than trong):
 - Trong 1 nen ma cham ca SL lan TP -> tinh la cham SL truoc (bi dem vao 'ambiguous').
 - Nen mo cua vuot qua SL/TP (gap, cuoi tuan) -> khop o gia mo cua.
 - Doi SL (BE, trailing) chi co hieu luc tu nen KE TIEP sau nen kich hoat.
-- Het du lieu (24h sau gio dong lenh that) ma chua cham gi -> dong o gia cuoi ('open_end').
+- Het du lieu (--after-hours, mac dinh 72h sau gio dong lenh that) ma chua cham gi -> dong o gia cuoi ('open_end').
 
   python backtest.py            -> in bang ket qua (analyze.py goi run() va dua vao bao cao)
 """
@@ -257,8 +257,11 @@ def run(d: pd.DataFrame) -> dict | None:
     potential["median_R"] = round(float(np.median(mx)), 2)
 
     best = max(out_rules[1:], key=lambda x: x["total_R"])
+    # nen sau gio dong that keo dai bao lau (gio) -> bao cao ghi dung khung du lieu
+    post = [float((paths[r.trade_id].t[-1] - utc64(r.closed_utc)) / np.timedelta64(1, "h")) for r in d.itertuples()]
     return {"n": int(len(d)), "validation": validation, "rules": out_rules, "grid": grid,
             "potential": potential, "best_rule": best["name"],
+            "post_close_h": {"median": round(float(np.median(post)), 1), "min": round(float(np.min(post)), 1)},
             "trades": [{"date": str(r.open_vn.date()), "symbol": r.symbol, "side": r.orderType,
                         "R": round(float(r.R), 2), "max_before_sl": round(float(m), 2),
                         **{k: round(float(v[i]), 2) for k, v in per_trade.items()

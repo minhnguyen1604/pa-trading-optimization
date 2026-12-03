@@ -287,7 +287,7 @@ if (!BT) {
     const v = PT[`reach_${k}R`];
     return `<div class="row"><span class="lab">Đạt +${k}R</span><div class="track"><div class="bar p" style="width:${v * 100}%"></div></div><span class="val">${pct(v)}</span></div>`;
   }).join("");
-  $("potnote").textContent = `Tính từ nến M1, kể cả sau giờ anh đóng lệnh (tối đa 24 giờ sau): điểm cao nhất giá đi được trước khi chạm SL ban đầu. Trung vị ${fR(PT.median_R, 2)}. Chỉ ${pct(PT.reach_3R)} điểm vào đi tới +3R, nên TP xa hơn ~3R hiếm khi chạm.`;
+  $("potnote").textContent = `Tính từ nến M1, kể cả sau giờ anh đóng lệnh (dữ liệu kéo dài khoảng ${Math.round(BT.post_close_h.median)} giờ sau giờ đóng): điểm cao nhất giá đi được trước khi chạm SL ban đầu. Trung vị ${fR(PT.median_R, 2)}. Chỉ ${pct(PT.reach_3R)} điểm vào đi tới +3R, nên TP xa hơn ~3R hiếm khi chạm.`;
 
   const diff = x => x == null ? "–" : `<span class="${cls(x)}">${fR(x)}</span>`;
   let lastG = "";
@@ -381,7 +381,7 @@ $("caveats").innerHTML = [
   `Mẫu nhỏ: ${O.n} lệnh. Các nhóm dưới 10 lệnh (từng mã, từng khung giờ) rất dễ là ngẫu nhiên.`,
   O.start ? `Chỉ tính lệnh từ ${vn(O.start)}, lúc bắt đầu có trading rules. Rules vẫn đang được tối ưu liên tục, nên các tháng sau cũng không hoàn toàn cùng một bộ quy tắc.` : `Gồm cả giai đoạn chưa có trading rules.`,
   `Thời gian giữ lệnh và việc dời về hòa vốn phụ thuộc vào kết quả: lệnh đang lãi thì mới được giữ lâu và dời SL. Vì vậy không thể kết luận "giữ lâu hơn thì thắng".`,
-  `MAE/MFE chỉ đo trong lúc lệnh còn mở. Phần backtest dùng nến 1 phút nên thấy toàn bộ đường giá, nhưng vẫn có giới hạn: trong cùng 1 phút mà chạm cả SL lẫn TP thì tính là chạm SL; dời SL chỉ có hiệu lực từ phút sau; nến chỉ tải tới 24 giờ sau giờ đóng thật, nên với quy tắc giữ lệnh lâu hơn, các lệnh "chưa xong" được đóng ở giá cuối.`,
+  `MAE/MFE chỉ đo trong lúc lệnh còn mở. Phần backtest dùng nến 1 phút nên thấy toàn bộ đường giá, nhưng vẫn có giới hạn: trong cùng 1 phút mà chạm cả SL lẫn TP thì tính là chạm SL; dời SL chỉ có hiệu lực từ phút sau; nến chỉ tải tới khoảng ${BT ? Math.round(BT.post_close_h.median) : "?"} giờ sau giờ đóng thật (ngắn nhất ${BT ? Math.round(BT.post_close_h.min) : "?"} giờ, vì cuối tuần không có nến), nên với quy tắc giữ lệnh lâu hơn, các lệnh "chưa xong" được đóng ở giá cuối.`,
   `Backtest chỉ thay cách quản lý, không thay điểm vào. Nó không trả lời được câu hỏi "nếu SL chặt hơn thì vào lệnh có khác không".`,
   `${sa["10k_passed"] || 0}/${O.n} lệnh lấy từ tài khoản 10k passed, ${sa["100k"] || 0} từ 100k, ${sa["10k_live"] || 0} từ 10k live. ${D.overall.n_no_sl} lệnh không có SL nên bị loại khỏi phần tính R.`,
   `Đây là phân tích dữ liệu giao dịch quá khứ của chính anh, không phải lời khuyên đầu tư.`,

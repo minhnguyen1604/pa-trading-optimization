@@ -327,26 +327,37 @@ def cmd_candles(args) -> None:
     now = pd.Timestamp.now(tz="UTC")
     delay = args.delay / 2
     new = skipped = 0
+    extended = 0
     for _, t in u.iterrows():
         out = CANDLES_DIR / t["source_account"] / f"{t['source_ticket']}.json"
-        if out.exists():
-            old = json.loads(out.read_text(encoding="utf-8"))
-            if old.get("complete") and all(s in old["candles"] for s in sides):
-                skipped += 1
-                continue
         source = servers[t["source_account"]]
         start = t["o"].floor("min") - pd.Timedelta(minutes=args.before_min)
         end = t["c"].ceil("min") + pd.Timedelta(hours=args.after_hours)
-        candles = {}
+        stop = min(end, now)
+        old = json.loads(out.read_text(encoding="utf-8")) if out.exists() else None
+        # File cu da co du cac side va bat dau du som -> chi tai them phan con thieu o cuoi (noi vao file)
+        reuse = (old is not None and all(s in old["candles"] for s in sides)
+                 and pd.Timestamp(old["from"]) <= start)
+        if reuse and pd.Timestamp(old["to"]) >= stop:
+            skipped += 1
+            continue
+        fetch_from = pd.Timestamp(old["to"]) if reuse else start
+        candles = dict(old["candles"]) if reuse else {}
         for side in list(sides):
             try:
-                candles[side] = fetch_candles(session, t["symbol"], source, side,
-                                              start, min(end, now), args.candle_limit, delay)
+                rows = fetch_candles(session, t["symbol"], source, side,
+                                     fetch_from, stop, args.candle_limit, delay)
             except requests.HTTPError as e:
                 if side == "BID":
                     raise
                 print(f"    [!] side={side} bi tu choi ({e.response.status_code}), bo qua {side} tu gio")
                 sides.remove(side)
+                continue
+            if reuse:  # noi vao nen cu, bo trung theo timestamp
+                merged = {r[0]: r for r in old["candles"][side]}
+                merged.update({r[0]: r for r in rows})
+                rows = [merged[k] for k in sorted(merged)]
+            candles[side] = rows
         if not candles.get("BID"):
             print(f"    [!] {t['symbol']} {t['source_account']}/{t['source_ticket']}: khong co nen nao, "
                   f"khong luu (lan sau chay lai se thu tiep)")
@@ -354,13 +365,17 @@ def cmd_candles(args) -> None:
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(json.dumps({
             "trade_id": int(t["trade_id"]), "symbol": t["symbol"], "source": source, "timeframe": "M1",
-            "from": _iso(start), "to": _iso(min(end, now)), "complete": bool(end <= now),
+            "from": old["from"] if reuse else _iso(start), "to": _iso(stop), "complete": bool(end <= now),
             "columns": ["timestamp", "open", "high", "low", "close"], "candles": candles,
-        }, separators=(",", ":")), encoding="utf-8")
-        new += 1
+        }, separators=(",", ":")), encoding="utf-8")  # ghi xong ca file 1 lan -> token het han giua chung khong hong file
+        if reuse:
+            extended += 1
+        else:
+            new += 1
         print(f"    M1 {t['symbol']:<11} {t['source_account']}/{t['source_ticket']}: "
+              + ("noi them -> " if reuse else "")
               + ", ".join(f"{s} {len(v)} nen" for s, v in candles.items()))
-    print(f"[*] Nen M1: {len(u)} lenh (moi tai {new}, da co {skipped})")
+    print(f"[*] Nen M1: {len(u)} lenh (moi tai {new}, noi them {extended}, da du {skipped})")
 
     # ---- H1/H4/D: boi canh truoc diem vao (file <ticket>_htf.json) ----
     if not lookback:
@@ -616,7 +631,7 @@ def main() -> None:
     p.add_argument("--candles-from", default=CANDLES_FROM,
                    help="chi tai nen cho lenh vao tu ngay nay (gio VN), 'all' = tat ca lenh")
     p.add_argument("--before-min", type=int, default=60, help="tai nen tu truoc gio vao lenh bao nhieu phut")
-    p.add_argument("--after-hours", type=float, default=24,
+    p.add_argument("--after-hours", type=float, default=72,
                    help="tai nen den sau gio dong lenh bao nhieu gio (de thu giu lenh lau hon)")
     p.add_argument("--sides", default="BID,ASK", help="gia nen can tai: BID, ASK hoac ca hai")
     p.add_argument("--htf", default="",
