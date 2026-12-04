@@ -76,7 +76,12 @@ Token gắn với hồ sơ người dùng, nên một token đọc được mọ
 - `data/candles/<account>/<ticket>.json`: `{"candles":{"BID":[[ts,o,h,l,c],...],"ASK":[...]}, "complete":...}`. Khung thời gian: 1 giờ trước khi vào lệnh → 72 giờ sau khi đóng (`--after-hours`, mặc định 72 từ 12/2026; trước đó là 24). Chạy lại với `--after-hours` lớn hơn thì script chỉ tải thêm phần cuối và nối vào file cũ (khóa theo timestamp, ghi cả file một lần). Một file cho mỗi lệnh unique (theo `source_account`/`source_ticket`).
 - Nếu cần tìm request mới trên trang mà người dùng khó dò: nhờ họ xuất **HAR (sanitized)** vào thư mục dự án (`*.har` đã gitignore), rồi lọc URL bằng script, **không in header hay body chứa token**. Response `refresh-tokens` trong HAR có token. Xong việc thì nhắc họ xóa file HAR.
 - `backtest.py` giữ điểm vào + SL ban đầu, chỉ đổi cách quản lý. `analyze.py` gọi `backtest.run(d)` → `res["backtest"]`. Kiểm chứng sau khi sửa engine: phát lại (`validation.total_R_replay`) phải ≈ thực tế (hiện 18.08 vs 17.93, 46/47 lệnh lệch ≤ 0.1R, 10/10 lệnh SL/TP khớp giờ).
-- Kết luận hiện tại (12/2026): không quy tắc cơ học nào vượt cách người dùng quản lý bằng tay. Đóng tay đóng góp khoảng +7.9R. Ước lượng cũ bằng MAE/MFE (dời hòa vốn ở +0.5R → +20R) **sai** và đã bị bỏ. Đừng dùng MAE/MFE để mô phỏng nữa.
+- Kết luận hiện tại (12/2026, nến 72 giờ): không quy tắc cơ học nào vượt cách người dùng quản lý bằng tay. Đóng tay đóng góp khoảng +10.4R (cắt sớm đúng 14/15 lệnh có kết quả rõ). Từ 08/05/2026 không lệnh nào lỗ đủ 1R. Người dùng có quy tắc dời SL về entry khi lãi +0.5R; chỉ 3 lần bị quét ở hòa vốn, 2 lần sau đó giá chạy tới TP (ví dụ USDJPY 30/11). Mẫu còn quá nhỏ để đổi quy tắc.
+- Khi thử quy tắc chồng lên cách quản lý thật (phát lại `sltp_changes`): chỉ ép đóng ở giờ đóng thật với lệnh `exit_type == manual`. Ép cả lệnh thoát bằng SL/TP sẽ che mất tác động của việc đổi SL (lỗi này từng làm em kết luận sai rằng hoãn dời hòa vốn không có tác dụng). Ước lượng cũ bằng MAE/MFE (dời hòa vốn ở +0.5R → +20R) **sai** và đã bị bỏ. Đừng dùng MAE/MFE để mô phỏng nữa.
+
+## Câu hỏi nghiên cứu (`QUESTIONS.md`)
+
+Người dùng muốn **lưu lại mọi câu hỏi phân tích của họ** (thực thi lệnh, dời SL, cắt sớm, cỡ mẫu, tư duy) vào `QUESTIONS.md` để đối chiếu với file rule execution họ để ở nhà. Mỗi khi trả lời một câu hỏi phân tích mới, hãy thêm vào đúng phần, ghi ngày và số liệu. Nếu dữ liệu thay đổi làm câu trả lời cũ sai, hãy cập nhật lại. Câu hỏi chưa tính thì để ở mục "đang mở".
 
 ## Kiểm tra sau khi sửa code
 
