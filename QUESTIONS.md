@@ -1,6 +1,6 @@
 # Câu hỏi nghiên cứu về cách thực thi lệnh
 
-File này ghi lại những câu anh hỏi khi phân tích dữ liệu, kèm câu trả lời theo dữ liệu tại thời điểm đó. Mục đích là đối chiếu với file rule execution anh để ở nhà.
+File này ghi lại những câu anh hỏi khi phân tích dữ liệu, kèm câu trả lời theo dữ liệu tại thời điểm đó. Mục đích là đối chiếu với bộ quy tắc trong `tradingrules&journal/` (file Word là bản mới nhất, 04/11/2026).
 
 - Mọi số liệu tính bằng **R**, cho các lệnh vào từ **01/05/2026**: 47 lệnh có SL, mỗi lệnh có nến M1 tới 72 giờ sau khi đóng. Lệnh Buy tính theo giá BID, lệnh Sell theo giá ASK.
 - "SL gốc" là SL đầu tiên của lệnh, tức mốc −1R.
@@ -283,3 +283,58 @@ Với nhịp khoảng 7 lệnh mỗi tháng, sẽ có 100 lệnh vào khoảng g
    - Lợi nhuận kỳ vọng mỗi lệnh, với điều kiện mức sụt giảm không quá X R.
    - Phần lớn rủi ro thật nằm ở **khối lượng vào lệnh**, không chỉ ở cách quản lý lệnh.
 7. **Mức độ tuân thủ cũng là dữ liệu.** Ghi lại mỗi lần làm khác quy tắc để biết kết quả đến từ quy tắc hay từ phần làm khác.
+
+### C2. "Phương pháp cố định cho phép thử i.i.d." và "phá rule ở quản lý lệnh có bền vững 10–30 năm không?" (05/12/2026)
+
+**Ý của anh:** mỗi lệnh là một khoảnh khắc không lặp lại, nên phải cố định phương pháp để các lệnh thành phép thử i.i.d. Anh hay phá rule nhất ở giai đoạn ngay sau khi vào lệnh. Có 3 lệnh anh giữ khi đã âm gần 1R, trái với rule, mà vẫn thắng. Anh lo rằng phá rule không thể đem lại sự ổn định trong dài hạn.
+
+**Phản biện của em:**
+
+1. **Cố định phương pháp không tạo ra i.i.d.** Nó chỉ làm cho *cách chọn mẫu* giống nhau. Thị trường vẫn đổi trạng thái theo thời gian. Thứ thật sự cần là phân phối kết quả đủ ổn định trong từng giai đoạn. Vì vậy phải theo dõi phân phối theo thời gian, không mặc định là nó cố định.
+2. **"Mỗi lệnh là duy nhất" không mâu thuẫn với phương pháp.** Phương pháp là cách gom vô số tình huống khác nhau vào một số ít nhóm, chỉ dựa trên những đặc điểm mình cho là quan trọng. Câu hỏi đúng là: các đặc điểm mình chọn có thật sự quyết định kết quả không?
+3. **Phe "dùng kinh nghiệm" cũng đang dùng xác suất.** Kinh nghiệm là một bộ phân loại không viết ra giấy. Điểm yếu của nó là không đo được, dễ thay đổi theo cảm xúc, và không tách được kỹ năng với may mắn. Sách thì do người sống sót viết.
+4. **Theo văn bản thì giữ lệnh là mặc định, không phải phá rule.** Phần V chỉ cho đóng tay khi có đủ điều kiện: chưa từng đạt +0.1R, về −0.5R, có nến nhấn chìm, và nến H1 đóng phá đáy. Nếu lúc đó chưa có đủ các điều kiện này thì giữ là đúng rule. Ngược lại, phần lớn 15 lần cắt tay (thắng 14/15) có lẽ mới là làm khác rule. **Cần kiểm tra bằng nến:** 3 lệnh giữ đó có đủ điều kiện "gãy cấu trúc" không.
+5. **Con số "3/3 lần giữ đều thắng, 1/816" bị phóng đại.** Con số này tính từ 08/05, là mốc chọn sau khi đã thấy dữ liệu. Tính từ 01/05 (A3) thì có thêm khoảng 4 lệnh GBPUSD anh giữ qua −0.5R rồi chạm SL gốc. Thành tích giữ thật sự là khoảng 3 thắng / 4 thua đủ 1R. So với cắt ở −0.5R thì vẫn lời khoảng +8.45R − 2R ≈ **+6.5R**, nên vẫn là kỹ năng, nhưng không hoàn hảo. Ngoài ra, cả 4 lệnh thua đều là GBPUSD, mã nằm ngoài danh sách được phép.
+6. **Vấn đề không nằm ở "phá rule hay giữ rule".** Khi phán đoán của anh liên tục thắng rule ở một chỗ cụ thể, nghĩa là rule đang thiếu thông tin mà anh nhìn thấy. Cách xử lý là sửa rule, không phải tăng kỷ luật.
+7. **Ổn định nghĩa là quy trình ổn định, không phải hành động máy móc.** Có thể đặt một **điểm quyết định cố định** ở −0.5R: xem một danh sách kiểm tra cố định, chọn giữ hoặc cắt, và ghi lý do *trước khi* biết kết quả. Khi đó phán đoán trở thành một phần của phương pháp, đo được và kiểm tra lại được.
+8. **Ranh giới:** chỉ được phán đoán *trong mức rủi ro đã chấp nhận* (không nới SL, không vào thêm, không gồng quá SL gốc), và chỉ ở chỗ dữ liệu đã chứng minh phán đoán tốt hơn rule (quản lý lệnh sau khi vào). Ở khâu vào lệnh, journal cho thấy phán đoán thua: vào lệnh trước khi nến đóng (23/04) và vào lệnh liên tiếp vì cay cú (22/04). Ở khâu đó rule phải là tuyệt đối.
+9. **Cỡ mẫu:** mới có khoảng 7 lần quyết định giữ. Cần 15–20 lần có ghi chép thì mới so được với ngưỡng hòa vốn khoảng 15% ở A7b.
+
+### C3. Anh phản biện: tiêu chí phán đoán cũng do mình đặt ra. Nay đúng mai sai thì sao? Lần trước sai mình bỏ, lần sau làm y hệt lại đúng thì sao? (05/12/2026)
+
+**Em đồng ý:** mọi tiêu chí, kể cả rule viết tay, chỉ là giả thuyết. Không tiêu chí nào chắc chắn đúng ở từng lệnh, và có thể hết hiệu quả khi thị trường đổi trạng thái. Lập luận này đúng cho *cả phương pháp*, không riêng gì phán đoán. Nên em rút lại ý "sửa rule theo phán đoán ngay": 7 lần quyết định là chưa đủ để sửa.
+
+**Phản biện của em:**
+
+1. **Nỗi lo thứ hai của anh chính là lý do phải cố định tiêu chí.** Nếu kết quả lệnh sau không phụ thuộc lệnh trước, thì việc đổi cách làm theo kết quả lệnh vừa rồi không giúp đoán đúng lệnh sau. Lợi nhuận kỳ vọng khi đó chỉ là trung bình của hai cách, nên **luôn kém hơn hoặc bằng cách tốt hơn**. Đổi qua đổi lại chỉ thêm nhiễu và thêm hối tiếc.
+2. **Một kết quả gần như không chứa thông tin.** Giả sử tỉ lệ thắng thật của lần giữ là 43%:
+   - Thua 3 lần liên tiếp có xác suất 18.5%, thua 5 lần liên tiếp có xác suất 6%. Chuỗi sai là chuyện bình thường.
+   - Thua 1 lần chỉ làm tỉ số "tiêu chí tốt (43%) / tiêu chí xấu (15%)" giảm còn 0.67 lần. Nghĩa là gần như không đổi gì.
+3. **Cần bao nhiêu lần để phân biệt tiêu chí tốt (43%) với tiêu chí hòa vốn (15%)?** Với 20 lần quyết định giữ, đặt quy tắc từ trước: **thắng ≤ 4 lần thì bỏ tiêu chí**.
+   - Nếu tiêu chí thật sự tốt, xác suất bỏ nhầm là 2.9%.
+   - Nếu tiêu chí thật sự chỉ hòa vốn, xác suất giữ nhầm là 17%.
+4. **Muốn biết mình "làm y hệt" hay không thì phải ghi tiêu chí.** Nếu phán đoán không viết ra, trí nhớ sẽ tự sửa lại câu chuyện, nhớ lần sai rõ hơn lần đúng (ví dụ BTCUSD 12/06 so với 14 lần cắt đúng).
+5. **Đánh giá quyết định, không đánh giá kết quả.** Có 4 trường hợp: quyết định đúng tiêu chí và thắng; đúng tiêu chí nhưng thua (chấp nhận được); làm sai tiêu chí nhưng thắng (nguy hiểm nhất); làm sai tiêu chí và thua.
+6. **Cách làm cụ thể:** mỗi lệnh ghi song song *rule viết tay nói gì* và *anh làm gì, lý do gì*. Như vậy có sẵn phép so sánh mà không phải chọn bên nào trước. Chỉ xét lại ở các mốc đã hẹn trước (ví dụ mỗi 20 quyết định), không xét sau từng lệnh.
+7. **Rủi ro khi tiêu chí hết hiệu quả thì có giới hạn.** Mỗi lần giữ sai chỉ mất thêm khoảng 0.5R so với cắt ở −0.5R. 20 lần giữ sai liên tiếp, một kịch bản rất tệ, là khoảng 10R, tức khoảng 10% vốn với rủi ro 1% mỗi lệnh. Đau, nhưng không cháy tài khoản. Phải giữ nguyên tắc không bao giờ nới SL gốc.
+
+### C4. Kết luận: cố định phương pháp như thế nào? Quyết định của anh (05/12/2026)
+
+**Hai bên đồng ý:** phải cố định phương pháp. Ở C2 và C3, em không phản đối điều đó. Em chỉ bàn về *cố định cái gì*:
+- Phương pháp cố định có thể chứa một điểm quyết định cố định (danh sách kiểm tra + ghi lý do), hoặc hoàn toàn cơ học.
+- Cố định không phải là mãi mãi: đánh số phiên bản, giữ nguyên 30–50 lệnh, xét lại theo tiêu chí đặt từ trước.
+
+**Phát hiện chính, anh đồng ý:** thứ tạo ra +17.9R trong 7 tháng **không phải bộ quy tắc trong file Word**, mà là bộ quy tắc *cộng với* các lần anh cắt tay theo cảm nhận. Hiện có hai phương pháp chạy song song: một cái viết trên giấy, một cái anh thật sự làm.
+
+**Quyết định của anh:** quản lý lệnh **hoàn toàn theo quy tắc cơ học**, anh chỉ việc làm theo. Anh không muốn phán đoán theo từng lệnh nữa, vì về lâu dài sẽ rối trí và không chắc chắn chút nào.
+
+**Cái giá phải trả** (đã nói rõ với anh, không bàn lại):
+- Thực tế +17.9R. Quy tắc cơ học tốt nhất đã thử khoảng +10.5R (để yên SL/TP) hoặc +11.2R (dời hòa vốn ở +0.75R). Mất khoảng 7R trên 47 lệnh, nhưng lợi thế vẫn dương rõ ràng và không phụ thuộc tâm trạng.
+- **Phần V hiện tại có thể là bản yếu nhất để cố định:** dời hòa vốn khi chạm +0.5R chỉ được +6.5R, kém cả không dời (A5). Trước đây phần cắt tay bù lại cho chỗ này, nhưng khi làm máy móc thì không còn gì bù.
+
+**Việc tiếp theo (chưa làm):**
+- [ ] Mô phỏng **đúng nguyên văn Phần V** trong `backtest.py`: dời hòa vốn khi chạm +0.5R; thoát sớm do phá vỡ giả và do gãy cấu trúc (nến H1 dựng từ M1); đóng lệnh trước 22h thứ Sáu giờ VN. Tin đỏ chưa mô phỏng được vì chưa có lịch tin.
+  - Cần định nghĩa chặt để máy chạy được, và ghi rõ cho anh duyệt: "đỉnh/đáy gần nhất" tính bằng bao nhiêu nến; "nến nhấn chìm" so thân hay so cả râu.
+- [ ] Chạy song song các phương án: không dời hòa vốn; dời ở +0.75R; ở +0.5R chỉ dời SL lên −0.5R.
+- [ ] Chọn phương án **ổn định khi đổi thông số lân cận**, không chọn phương án đẹp nhất trên 47 lệnh.
+- [ ] Anh viết lại Phần V thành **v1**, đánh số phiên bản, gắn phiên bản vào từng lệnh, và giữ nguyên ít nhất 30–50 lệnh rồi mới xét lại.

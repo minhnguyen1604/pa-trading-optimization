@@ -81,7 +81,17 @@ Token gắn với hồ sơ người dùng, nên một token đọc được mọ
 
 ## Câu hỏi nghiên cứu (`QUESTIONS.md`)
 
-Người dùng muốn **lưu lại mọi câu hỏi phân tích của họ** (thực thi lệnh, dời SL, cắt sớm, cỡ mẫu, tư duy) vào `QUESTIONS.md` để đối chiếu với file rule execution họ để ở nhà. Mỗi khi trả lời một câu hỏi phân tích mới, hãy thêm vào đúng phần, ghi ngày và số liệu. Nếu dữ liệu thay đổi làm câu trả lời cũ sai, hãy cập nhật lại. Câu hỏi chưa tính thì để ở mục "đang mở".
+Người dùng muốn **lưu lại mọi câu hỏi phân tích của họ** (thực thi lệnh, dời SL, cắt sớm, cỡ mẫu, tư duy) vào `QUESTIONS.md` để đối chiếu với bộ quy tắc trong `tradingrules&journal/`. Mỗi khi trả lời một câu hỏi phân tích mới, hãy thêm vào đúng phần, ghi ngày và số liệu. Nếu dữ liệu thay đổi làm câu trả lời cũ sai, hãy cập nhật lại. Câu hỏi chưa tính thì để ở mục "đang mở".
+
+## Bộ quy tắc và journal (`tradingrules&journal/`)
+
+- `BỘ QUY TẮC GIAO DỊCH NGOẠI HỐI - CFD.docx` (04/11/2026) là **bản quy tắc mới nhất**: 3 setup, chỉ H1/H4, Phần V quản lý lệnh. `TRADING RULES AND JOURNAL.pptx` (08/09/2026): slide 2–9 là rule cũ, slide 10–70 là journal 16/02 → 08/09/2026. Đọc chữ bằng cách giải nén XML (`python -I -X utf8`), không cần thư viện.
+- Metadata của file Office có họ tên người dùng (`dc:creator`, `cp:lastModifiedBy`). Mỗi lần người dùng lưu lại file thì tên quay lại. **Trước khi commit, xóa trống 2 trường này trong `docProps/core.xml`** (repo public).
+
+## Quyết định 05/12/2026: quản lý lệnh hoàn toàn cơ học
+
+- Người dùng **quyết định quản lý lệnh hoàn toàn theo quy tắc, không phán đoán theo từng lệnh nữa** (lý do: về lâu dài rối trí, không chắc chắn). Đừng thuyết phục quay lại phán đoán tay. Cái giá (khoảng −7R trên 47 lệnh so với thực tế) đã được nói rõ, không cần nhắc lại.
+- Việc tiếp theo nằm ở `QUESTIONS.md` mục C4: mô phỏng nguyên văn Phần V trong `backtest.py` (dời hòa vốn khi chạm +0.5R, 2 kiểu thoát sớm trên nến H1 dựng từ M1, đóng trước 22h thứ Sáu giờ VN), so với các phương án thay thế, chọn phương án ổn định, rồi người dùng viết lại thành **v1** có số phiên bản. Chỗ nào Phần V còn mơ hồ ("đỉnh/đáy gần nhất", "nến nhấn chìm") thì chọn định nghĩa cụ thể và ghi rõ để người dùng duyệt.
 
 ## Kiểm tra sau khi sửa code
 
