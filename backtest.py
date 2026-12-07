@@ -278,7 +278,8 @@ def run(d: pd.DataFrame) -> dict | None:
 # - Khong gian R: "len" = co loi cho lenh (Sell da lat dau), nen 1 dinh nghia dung cho ca Buy lan Sell.
 # - Nen nhan chim nguoc chieu: nen di nguoc chieu lenh, than bao trum than nen truoc (>= / <=).
 #   engulf="strict": them dieu kien nen truoc phai cung chieu lenh (nhan chim kinh dien).
-# - Dinh/day (fractal, k nen): dinh H1 cao hon k nen truoc va khong thap hon k nen sau; xac nhan khi nen thu k sau dong.
+# - Dinh/day (fractal, k nen moi ben): dinh H1 cao hon k nen truoc va khong thap hon k nen sau; xac nhan khi nen thu k sau dong.
+#   k=1 = fractal 3 nen (xac nhan khi nen thu 3 dong), k=2 = fractal 5 nen (Bill Williams).
 # - Pha vo gia (chi khi SL chua o hoa von): nen "rau" co dinh >= +0.1R, vuot dinh gan nhat nhung dong cua
 #   khong vuot qua; nen H1 ke tiep la nhan chim nguoc chieu -> dong o gia dong nen do.
 #   fb_level="fractal": dinh gan nhat = fractal da xac nhan gan nhat; "runmax" = dinh cao nhat cac nen H1 truoc.
@@ -289,9 +290,10 @@ def run(d: pd.DataFrame) -> dict | None:
 # - Tin do: KHONG mo phong (chua co lich tin).
 ALLOWED = ("XAUUSD", "BTCUSD", "USDJPY")   # Phan VI
 # v1 (07/12/2026): hoa von +0.75R, TP 2.5R, dong toi thu Sau; cat gay cau truc xet tu luc vao lenh toi khi ve hoa von
-# (bo dieu kien "chua tung lai +0.1R"). Bo quy tac Phan VI "lenh thu 2 trong ngay chi khi lenh 1 da hoa von".
-V1_NAME = "v1: hòa vốn +0.75R, TP 2.5R, cắt gãy cấu trúc tới khi hòa vốn"
-V1 = {"be_at": 0.75, "tp": 2.5, "sb_peak": INF}
+# (bo dieu kien "chua tung lai +0.1R"), dinh/day = fractal 3 nen (k=1); da lai >= +0.3R ma nen H1 dong cua
+# <= entry (truoc khi ve hoa von) thi dong. Bo quy tac Phan VI "lenh thu 2 trong ngay chi khi lenh 1 da hoa von".
+V1_NAME = "v1: hòa vốn +0.75R, TP 2.5R, cắt gãy cấu trúc (fractal 3 nến), lãi ≥+0.3R rồi H1 đóng dưới entry thì đóng"
+V1 = {"be_at": 0.75, "tp": 2.5, "sb_peak": INF, "k": 1, "re_at": 0.3, "re_level": 0.0, "re_mode": "h1"}
 
 
 def _h1(p: Path_):
@@ -315,10 +317,13 @@ def _friday_cutoff(t0: np.datetime64) -> np.datetime64:
 
 def simulate_v(p: Path_, *, tp: float = 2.0, be_at: float | None = 0.5, be_lock: float = 0.0,
                false_break: bool = True, struct_break: bool = True, friday: bool = True, sl: float = -1.0,
-               k: int = 2, fb_level: str = "fractal", engulf: str = "body", sb_peak: float = 0.1) -> dict:
+               k: int = 2, fb_level: str = "fractal", engulf: str = "body", sb_peak: float = 0.1,
+               re_at: float | None = None, re_level: float = 0.0, re_mode: str = "h1") -> dict:
     """Phan V: TP co dinh, SL goc -1R, doi SL ve be_lock khi cham be_at (hieu luc tu nen M1 ke tiep),
     2 kieu thoat som tren H1 khi SL chua doi, dong truoc 22h thu Sau gio VN.
-    sb_peak: cat gay cau truc chi khi dinh tu luc vao lenh < sb_peak (Phan V: 0.1R; INF = toi khi doi SL)."""
+    sb_peak: cat gay cau truc chi khi dinh tu luc vao lenh < sb_peak (Phan V: 0.1R; INF = toi khi doi SL).
+    re_at: "lai roi quay ve entry thi dong" (chi khi SL chua ve hoa von): da lai >= re_at R ma gia quay ve <= re_level R.
+      re_mode="h1": dong khi nen H1 DONG CUA <= re_level (dong o gia dong nen); "touch": cham la dong (= dat SL o re_level)."""
     last, ho, hh, hl, hc = _h1(p)
     is_last = np.full(len(p.t), -1)
     is_last[last] = np.arange(len(last))
@@ -350,6 +355,8 @@ def simulate_v(p: Path_, *, tp: float = 2.0, be_at: float | None = 0.5, be_lock:
         peak, worst = max(peak, b), min(worst, w)
         if be_at is not None and peak >= be_at and not moved:
             s, moved = max(s, be_lock), True
+        if re_at is not None and re_mode == "touch" and peak >= re_at and not moved:
+            s = max(s, re_level)
         j = is_last[i]
         if j < 0:
             continue
@@ -373,6 +380,8 @@ def simulate_v(p: Path_, *, tp: float = 2.0, be_at: float | None = 0.5, be_lock:
                 return {"R": hc[j], "i": i, "why": "false_break", "amb": amb}
             level = sw_hi if fb_level == "fractal" else (hh[:j].max() if j > 0 else None)
             fb_pending = (level is not None and peak < 0.5 and hh[j] >= 0.1 and hh[j] > level and hc[j] <= level)
+        if re_at is not None and re_mode == "h1" and peak >= re_at and hc[j] <= re_level:
+            return {"R": hc[j], "i": i, "why": "back_to_entry", "amb": amb}
         if struct_break and peak < sb_peak and worst <= -0.5 and eng_seen and sw_lo is not None and hc[j] < sw_lo:
             return {"R": hc[j], "i": i, "why": "struct_break", "amb": amb}
     return {"R": p.c[-1], "i": len(p.t) - 1, "why": "open_end", "amb": amb}
@@ -401,7 +410,7 @@ def part5_variants() -> list[tuple[str, dict]]:
 
 def part5_sensitivity() -> list[tuple[str, dict]]:
     """Doi dinh nghia cac cho mo ho -> xem ket qua Phan V nhay bao nhieu."""
-    return [(f"k={k}, đỉnh={lv}, nhấn chìm={e}", {"k": k, "fb_level": lv, "engulf": e})
+    return [(f"fractal {2 * k + 1} nến, đỉnh={lv}, nhấn chìm={e}", {"k": k, "fb_level": lv, "engulf": e})
             for k in (1, 2, 3) for lv in ("fractal", "runmax") for e in ("body", "strict")]
 
 

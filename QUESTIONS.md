@@ -346,7 +346,7 @@ Chạy: `python backtest.py --part5`. 47 lệnh từ 01/05/2026 có nến M1; 36
 - TP cố định 2R, SL gốc 1R. Chạm +0.5R là dời SL về entry, có hiệu lực từ nến M1 kế tiếp.
 - Mọi kiểm tra thoát sớm xét trên nến H1 dựng từ M1, kể cả lệnh vào theo khung H4.
 - "Nến nhấn chìm ngược chiều": nến đi ngược chiều lệnh, thân bao trùm thân nến trước. Không so râu.
-- "Đỉnh/đáy gần nhất": fractal H1, cao (thấp) hơn 2 nến trước và không thấp (cao) hơn 2 nến sau.
+- "Đỉnh/đáy gần nhất": fractal 5 nến trên H1, cao (thấp) hơn 2 nến trước và không thấp (cao) hơn 2 nến sau. Xác nhận khi nến thứ 5 đóng cửa.
 - Phá vỡ giả: nến râu có đỉnh ≥ +0.1R và lợi nhuận chưa từng tới +0.5R; râu vượt đỉnh gần nhất nhưng giá đóng không vượt; nến H1 kế tiếp nhấn chìm ngược chiều → đóng ở giá đóng nến đó.
 - Gãy cấu trúc: chưa từng chạm +0.1R; đã bị đẩy tới ≤ −0.5R; đã có nến nhấn chìm ngược chiều; nến H1 đóng vượt đáy gần nhất hình thành sau khi vào lệnh → cắt.
 - Đóng lệnh lúc 22h thứ Sáu giờ VN (15:00 UTC). Tin đỏ không mô phỏng.
@@ -367,7 +367,7 @@ Chạy: `python backtest.py --part5`. 47 lệnh từ 01/05/2026 có nến M1; 36
 1. **Hai kiểu thoát sớm gần như không bao giờ xảy ra:** chỉ 1 lần trên 47 lệnh (USDJPY 09/10, cắt ở −0.67R thay vì −1R).
    - Gãy cấu trúc đòi hỏi lệnh **chưa từng chạm +0.1R**, nhưng hầu hết lệnh đều chạm +0.1R trước khi quay xuống. Chỉ 7/47 lệnh đủ điều kiện xét.
    - Phá vỡ giả cần đủ 3 điều kiện cùng lúc nên không lần nào xảy ra.
-   - Đổi định nghĩa (fractal 1, 2 hay 3 nến; đỉnh fractal hay đỉnh cao nhất; nhấn chìm so thân hay kiểu kinh điển) thì kết quả chỉ chạy trong khoảng 7.7–7.8R. Như vậy các chỗ mơ hồ **không ảnh hưởng** kết quả.
+   - Đổi định nghĩa (fractal 3, 5 hay 7 nến; đỉnh fractal hay đỉnh cao nhất; nhấn chìm so thân hay kiểu kinh điển) thì kết quả chỉ chạy trong khoảng 7.7–7.8R. Như vậy các chỗ mơ hồ **không ảnh hưởng** kết quả.
    - Thực chất, Phần V chạy cơ học = dời hòa vốn ở +0.5R + TP 2R + đóng tối thứ Sáu.
 2. **Đóng lệnh tối thứ Sáu có ích**: được thêm +1.8R, vì tránh gap cuối tuần. Nên giữ.
 3. **Mức +0.5R là chỗ yếu, đúng như A5.** Với mã được phép, dời hòa vốn ở bất kỳ mức nào từ +0.7R tới +1.1R đều ra 14.2–15.8R, cao hơn +0.5R (11.8R). Kết quả này **ổn định khi đổi thông số lân cận**:
@@ -492,8 +492,8 @@ Theo Phần V, trước khi chạm SL gốc chỉ được cắt khi có **đủ
 - XAUUSD thì quy tắc cắt không áp dụng ngay từ đầu, vì lệnh đã lãi +0.11R ở phút đầu tiên.
 
 **Kiểm tra độ chắc chắn:**
-- Bỏ điều kiện (a), và/hoặc xác định đỉnh bằng 1 nến (fractal) thay vì 2 nến: cả 3 lệnh **vẫn được giữ** và vẫn ăn TP.
-- Lệnh sát nút nhất là XAUUSD. Nếu bỏ điều kiện (a) và dùng fractal 1 nến, thì nến 19:00 ngày 14/05 (nến tăng nhấn chìm) đóng ở ≈4705.3. Đỉnh gần nhất lúc đó là ≈4705.8, tức là chỉ **thiếu khoảng 0.5 USD (0.01R)** là bị cắt.
+- Bỏ điều kiện (a), và/hoặc xác định đỉnh bằng fractal 3 nến thay vì 5 nến: cả 3 lệnh **vẫn được giữ** và vẫn ăn TP.
+- Lệnh sát nút nhất là XAUUSD. Nếu bỏ điều kiện (a) và dùng fractal 3 nến, thì nến 19:00 ngày 14/05 (nến tăng nhấn chìm) đóng ở ≈4705.3. Đỉnh gần nhất lúc đó là ≈4705.8, tức là chỉ **thiếu khoảng 0.5 USD (0.01R)** là bị cắt.
 
 **So với các lệnh thua.** Trong 36 lệnh, có 16 lệnh từng âm tới −0.5R. Bỏ điều kiện (a) thì quy tắc gãy cấu trúc:
 - Vẫn giữ cả 3 lệnh thắng.
@@ -507,7 +507,7 @@ Tổng trên 36 lệnh với bản đề xuất (hòa vốn +0.75R, TP 2.5R):
 | Không có | +19.9R | 8 | −6.4R |
 | Nguyên văn (có điều kiện a) | +20.2R | 7 | −6.05R |
 | Bỏ điều kiện (a) | +20.4R | 4 | −6.06R |
-| Bỏ điều kiện (a), fractal 1 nến | +21.4R | 3 | −5.3R |
+| Bỏ điều kiện (a), fractal 3 nến | +21.4R | 3 | −5.3R |
 
 - Như vậy dấu hiệu "nhấn chìm + đóng vượt đỉnh/đáy" **thật sự phân biệt được**: các lệnh gãy cấu trúc thì bị cắt, 3 lệnh thắng thì không bị cắt.
 - Điều kiện (a) làm quy tắc gần như không bao giờ được dùng. Bỏ (a) thì số lệnh mất trọn −1R giảm từ 7 xuống 3–4, còn tổng R tăng nhẹ.
@@ -516,9 +516,282 @@ Tổng trên 36 lệnh với bản đề xuất (hòa vốn +0.75R, TP 2.5R):
 **Quyết định của anh (07/12/2026): bỏ điều kiện "chưa từng lãi +0.1R".** Quy tắc gãy cấu trúc giờ được xét từ lúc vào lệnh cho tới khi SL đã về hòa vốn. Bản đề xuất cho v1 hiện là:
 - TP 2.5R, SL gốc 1R.
 - Chạm +0.75R thì dời SL về entry.
-- Trước khi về hòa vốn: có nến H1 nhấn chìm ngược chiều, và đã âm tới −0.5R, và có nến H1 đóng cửa vượt đỉnh/đáy gần nhất (fractal 2 nến) hình thành sau khi vào lệnh → cắt.
+- Trước khi về hòa vốn: có nến H1 nhấn chìm ngược chiều, và đã âm tới −0.5R, và có nến H1 đóng cửa vượt đỉnh/đáy gần nhất hình thành sau khi vào lệnh → cắt. Đỉnh/đáy xác định bằng **fractal 3 nến** (anh chốt 07/12/2026): nến giữa có râu cao/thấp nhất so với 1 nến trước và 1 nến sau, xác nhận khi nến thứ 3 đóng cửa.
 - Thoát phá vỡ giả: giữ như Phần V (gần như không xảy ra).
 - Đóng mọi lệnh trước 22h thứ Sáu giờ VN.
 - Không giới hạn "lệnh thứ 2 chỉ khi lệnh 1 đã hòa vốn".
-- Kết quả trên 36 lệnh mã được phép: **+20.4R** (Phần V nguyên văn: +11.8R). Chạy bằng `python backtest.py --part5`, dòng "v1: ...".
-- Chưa xong: anh viết lại thành văn bản v1 có số phiên bản. Nếu muốn dùng fractal 1 nến (+21.4R trên 36 lệnh) thì phải quyết trước khi chốt v1.
+- Kết quả trên 36 lệnh mã được phép: **+21.4R**, 3 lệnh mất trọn −1R, sụt giảm tối đa −5.3R (Phần V nguyên văn: +11.8R). Với fractal 5 nến thì được +20.4R. Chạy bằng `python backtest.py --part5`, dòng "v1: ...".
+- Chưa xong: anh viết lại thành văn bản v1 có số phiên bản. Đã chọn fractal 3 nến.
+
+### C8. Các lệnh anh cắt sớm có đúng với quy tắc v1 không? Tiết kiệm được bao nhiêu? (07/12/2026)
+
+- "Cắt sớm" = đóng tay dưới +0.3R, giống A4. Có 21 lệnh thuộc 3 mã được phép.
+- "Rule" = v1: hòa vốn +0.75R, TP 2.5R, cắt gãy cấu trúc (fractal 3 nến) tới khi hòa vốn, đóng tối thứ Sáu.
+- "Tiết kiệm" = R thực tế trừ R nếu làm đúng v1.
+
+| Nhóm | Số lệnh | Anh | v1 | Tiết kiệm |
+|---|---|---|---|---|
+| **Đúng rule**: v1 cũng đòi thoát (gãy cấu trúc, phá vỡ giả, thứ Sáu) cùng lúc hoặc trước anh | 7 | −1.89R | −1.33R | −0.55R |
+| Trái rule nhưng gần như không khác: SL/hòa vốn bị chạm trong vòng 1 giờ sau khi anh đóng | 4 | −0.47R | −1.00R | +0.53R |
+| Trái rule, nhưng v1 cũng cắt gãy cấu trúc sau đó: anh cắt sớm hơn từ 3 tới 49 giờ | 5 | +0.23R | −2.70R | +2.92R |
+| Trái rule, v1 giữ tới SL −1R | 2 | −0.02R | −2.00R | +1.98R |
+| Trái rule, v1 giữ về hòa vốn hoặc tới tối thứ Sáu | 3 | −0.28R | +0.41R | −0.69R |
+| **Tổng** | **21** | **−2.43R** | **−6.62R** | **+4.19R** |
+
+- **Đúng rule (7 lệnh):** XAUUSD 22/05, BTCUSD 12/06, USDJPY 16/07, XAUUSD 07/10, USDJPY 09/10 (cả 2 lệnh), BTCUSD 19/10.
+  - Ở 4 lệnh, rule đòi thoát **sớm hơn** anh 3–9 giờ: BTCUSD 12/06 (đóng thứ Sáu), USDJPY 16/07, USDJPY 09/10 (lệnh thứ 2), BTCUSD 19/10.
+- **Anh cắt sớm hơn rule, cùng hướng (5 lệnh):** BTCUSD 03/08, BTCUSD 10/08, USDJPY 05/10, USDJPY 12/10, XAUUSD 27/10.
+  - Cả 5 lệnh từng có lãi +0.06 tới +0.55R, rồi quay về quanh entry. Anh đóng ở khoảng 0R, còn v1 phải đợi gãy cấu trúc rồi mới cắt ở −0.4 tới −0.8R.
+- **Cắt trái rule mà đúng:** USDJPY 30/09 và XAUUSD 06/10. v1 giữ, và cả 2 lệnh chạm −1R.
+- **Cắt trái rule mà sai:** BTCUSD 12/08, BTCUSD 01/10 và USDJPY 16/10. v1 giữ tới tối thứ Sáu và đóng tốt hơn anh, tổng cộng 0.69R.
+- Riêng 12 lệnh **chốt lời tay** (≥ +0.3R): kém v1 tổng −1.06R. Chủ yếu vì anh chốt quanh 2R, trong khi v1 để TP 2.5R.
+- 4 lệnh đóng tay ở mã không được phép (GBPUSD, US100) không tính ở đây.
+
+**Kết luận:**
+- Chỉ 7/21 lần cắt sớm đúng với v1. 14 lần còn lại trái rule, nhưng tổng cộng tốt hơn v1 khoảng +4.7R.
+- Nhóm đáng chú ý là 5 lệnh từng có lãi rồi quay về entry: anh nhận ra sớm hơn rule nhiều giờ.
+- Câu hỏi mở: có viết được thành một quy tắc cơ học không? Ví dụ "đã lãi +x R, chưa tới hòa vốn, quay về entry thì đóng". Cần kiểm tra trên toàn bộ 36 lệnh, vì quy tắc này cũng sẽ đóng cả những lệnh sau đó thắng.
+
+**Quy ra tiền** (chỉ ước lượng trong câu trả lời, không đưa vào phân tích): Phần VI quy định rủi ro 1%/lệnh, nên 1R ≈ 100 USD với tài khoản 10k và ≈ 1,000 USD với tài khoản 100k. +4.2R ≈ 420 USD (10k) hoặc ≈ 4,200 USD (100k) trên mỗi tài khoản.
+
+#### C8b. Từng lệnh cắt sớm, đối chiếu với v1 (07/12/2026)
+
+Giờ VN. "Chênh" = R thực tế − R theo v1 (dương = anh cắt tốt hơn rule). Nến H1 ghi theo giờ mở nến.
+
+**Nhóm 1: đúng rule, hoặc thực chất giống rule (4 lệnh)**
+
+| Lệnh | Anh đóng | Theo v1 | Chênh | Đánh giá |
+|---|---|---|---|---|
+| XAUUSD Sell 07/10 21:36 | 08/10 08:03, −0.53R | Cắt gãy cấu trúc lúc 09:00, −0.56R | +0.04 | Đúng rule: đã âm −0.5R, có nến tăng nhấn chìm (nến 03:00), có nến H1 đóng trên đỉnh fractal. Anh cắt sớm hơn rule 1 giờ. Giá sau đó chạm −1R. |
+| USDJPY Sell 09/10 01:09 | 06:57, −0.47R | Cắt gãy cấu trúc lúc 07:00, −0.47R | 0.00 | Đúng rule, trùng giờ. |
+| BTCUSD Sell 30/06 21:07 | 01/07 08:39, +0.07R | Đã chạm +0.75R lúc 08:13 → SL về entry, bị quét 09:31 | +0.07 | Sau khi về hòa vốn, rule không cho đóng tay. Nhưng kết quả gần như nhau. |
+| BTCUSD Buy 21/10 07:04 | 22/10 09:19, +0.03R | Về hòa vốn lúc 21:43 ngày 21/10, SL entry bị quét 09:19 | +0.03 | Thực chất là SL hòa vốn bị chạm, đúng rule. |
+
+**Nhóm 2: rule bảo thoát, nhưng anh thoát muộn hơn (5 lệnh)**
+
+| Lệnh | Anh đóng | Theo v1 | Chênh | Chỗ không đúng rule |
+|---|---|---|---|---|
+| XAUUSD Sell 22/05 18:30 (thứ Sáu) | 23:02, −0.16R | Đóng lúc 22:00 thứ Sáu, +0.23R | −0.39 | Đóng muộn 1 giờ so với mốc 22h thứ Sáu. |
+| BTCUSD Buy 12/06 17:38 (thứ Sáu) | 01:17 thứ Bảy, +0.03R | Đóng lúc 22:00 thứ Sáu, +0.16R | −0.13 | Vào lệnh lúc 17:38 thứ Sáu, giữ qua mốc 22h thêm 3 giờ. |
+| USDJPY Buy 16/07 22:51 | 17/07 21:58, −0.05R | Cắt gãy cấu trúc lúc 14:00 ngày 17/07, −0.31R | +0.26 | Đủ điều kiện cắt lúc 14:00 (đã âm −0.57R, có nến giảm nhấn chìm, nến H1 đóng dưới đáy fractal), anh giữ thêm 8 giờ rồi đóng trước 22h thứ Sáu. Lần này giữ lại có lợi. |
+| USDJPY Sell 09/10 01:11 | 10:15, −0.32R | Cắt gãy cấu trúc lúc 07:00, −0.39R | +0.07 | Đủ điều kiện cắt lúc 07:00 (cùng lúc với lệnh kia), anh giữ thêm 3 giờ. |
+| BTCUSD Buy 19/10 09:52 | 20/10 00:15, −0.39R | Phá vỡ giả: thoát lúc 15:00, +0.01R | −0.40 | Khi đang lãi, có nến râu vượt đỉnh fractal nhưng không đóng cửa trên đỉnh, nến H1 kế tiếp giảm nhấn chìm → rule thoát lúc 15:00 ở hòa vốn. Anh giữ thêm 9 giờ. |
+
+**Nhóm 3: rule bảo giữ, anh cắt trái rule (12 lệnh)**
+
+*3a. Chưa âm tới −0.5R, nên chưa có điều kiện nào để cắt*
+
+| Lệnh | Anh đóng | Lúc đóng: lãi cao nhất / âm sâu nhất | Theo v1 | Chênh |
+|---|---|---|---|---|
+| BTCUSD Sell 03/08 06:06 | 20:52, +0.11R | +0.55 / −0.11 | Cắt gãy cấu trúc 05/08 02:00, −0.47R | **+0.57** |
+| BTCUSD Buy 10/08 08:22 | 16:32, +0.08R | +0.31 / −0.11 | Cắt gãy cấu trúc 23:00, −0.60R (giá chạm −1R ngày 11/08) | **+0.67** |
+| BTCUSD Sell 12/08 23:55 | 14/08 02:06, +0.05R | +0.34 / −0.26 | Đóng thứ Sáu 14/08 22:00, +0.46R | −0.41 |
+| USDJPY Sell 30/09 11:15 | 21:08, +0.04R | +0.36 / −0.43 | Chạm SL −1R lúc 07:09 ngày 01/10 | **+1.04** |
+| BTCUSD Buy 01/10 11:25 | đóng ngay trong phút vào lệnh, 0.00R | — | Đóng thứ Sáu, +0.02R | −0.02 (lệnh này dữ liệu TP lỗi, có thể là vào nhầm) |
+| USDJPY Buy 05/10 19:53 | 20:12 (sau 19 phút), +0.01R | +0.06 / −0.07 | Cắt gãy cấu trúc 06/10 19:00, −0.38R | **+0.39** |
+| XAUUSD Sell 06/10 09:04 | 14:00, −0.06R | +0.49 / −0.21 | Chạm SL −1R lúc 19:08 | **+0.94** |
+| USDJPY Buy 12/10 14:53 | 13/10 07:08, +0.01R | +0.24 / −0.05 | Cắt gãy cấu trúc 15/10 08:00, −0.45R | **+0.46** |
+| USDJPY Sell 16/10 11:00 (thứ Sáu) | 15:03, −0.33R | +0.15 / −0.33 | Đóng 22:00 thứ Sáu, −0.07R | −0.26 |
+| XAUUSD Sell 27/10 14:58 | 16:36 (sau 1.6 giờ), +0.02R | +0.27 / −0.14 | Cắt gãy cấu trúc 20:00, −0.80R (giá chạm −1R ngay lúc đó) | **+0.83** |
+
+*3b. Đã âm quá −0.5R nhưng không có nến nhấn chìm*
+
+| Lệnh | Anh đóng | Lúc đóng | Theo v1 | Chênh |
+|---|---|---|---|---|
+| USDJPY Buy 15/10 01:14 | 06:49, −0.77R | chưa từng lãi, âm sâu −0.80R, 5 nến H1 không có nến giảm nhấn chìm | Chạm SL −1R lúc 07:12 (23 phút sau) | +0.23 |
+
+*3c. Đã về hòa vốn (chạm +0.75R), rule không cho đóng tay*
+
+| Lệnh | Anh đóng | Theo v1 | Chênh |
+|---|---|---|---|
+| USDJPY Buy 19/11 10:15 | 20/11 07:36, +0.20R | Về hòa vốn lúc 15:14 ngày 19/11, SL entry bị quét 07:45 ngày 20/11 | +0.20 |
+
+**Tổng kết:**
+- **Nhóm 1 (4 lệnh):** đúng rule, chênh +0.14R.
+- **Nhóm 2 (5 lệnh):** rule đòi thoát nhưng anh thoát muộn, chênh −0.59R.
+  - 2 lệnh là quên đóng trước 22h thứ Sáu.
+  - 1 lệnh bỏ qua tín hiệu phá vỡ giả.
+  - 2 lệnh bỏ qua tín hiệu gãy cấu trúc.
+- **Nhóm 3 (12 lệnh):** cắt khi rule chưa có tín hiệu, chênh +4.64R. Đúng 9 lần, sai 3 lần.
+  - Điểm chung của 9 lần đúng: lệnh **chưa âm tới −0.5R**, thường đã lãi một chút (+0.06 tới +0.55R) rồi quay về quanh entry. Riêng USDJPY 15/10 thì đã âm −0.8R và chưa từng lãi.
+  - Đây là chỗ v1 chưa có quy tắc tương ứng.
+
+### C9. Thêm quy tắc "đã lãi rồi quay về entry thì đóng" vào v1 có tốt hơn không? (07/12/2026)
+
+Quy tắc chỉ áp dụng trước khi SL về hòa vốn (chưa chạm +0.75R): lệnh **đã lãi ≥ +x R** rồi quay về mức y thì đóng. Thử hai cách đóng:
+- **H1:** đóng khi một nến H1 **đóng cửa** ≤ y, ở giá đóng nến.
+- **Chạm:** giá chạm y là đóng, tương đương dời SL lên y khi lãi +x R.
+
+Hàm `simulate_v(..., re_at=x, re_level=y, re_mode="h1"|"touch")`. Chạy trên 36 lệnh, v1 gốc: +21.4R, 3 lệnh mất trọn −1R, sụt giảm tối đa −5.3R, PF 3.7.
+
+**Đóng theo nến H1, tổng R:**
+
+| Đã lãi ≥ | đóng cửa ≤ entry | ≤ −0.1R | ≤ −0.2R |
+|---|---|---|---|
+| +0.1R | 17.5 | 16.1 | 15.1 |
+| +0.2R | 19.8 | 19.5 | 21.1 |
+| **+0.3R** | **21.3** | **21.2** | **23.6** |
+| +0.4R | 20.0 | 19.7 | 22.4 |
+| +0.5R | 19.1 | 18.9 | 21.6 |
+
+- Kiểu **chạm** kém hơn ở mọi ô (13.7–21.2R), vì bị râu nến quét.
+- Ở hàng +0.3R: số lệnh mất trọn −1R giảm từ 3 xuống **1**, sụt giảm tối đa từ −5.3R còn **−3.1 tới −3.6R**, PF 4.8–5.4.
+
+**Theo từng lệnh (đã lãi ≥ +0.3R, H1 đóng cửa ≤ entry):**
+- Cứu được 5 lệnh: USDJPY 30/09 (+0.95R), XAUUSD 06/10 (+0.97R), BTCUSD 10/08 (+0.56R), USDJPY 12/10 (+0.25R), BTCUSD 03/08 (+0.17R). Hai lệnh đầu lẽ ra mất trọn −1R.
+- Cắt nhầm 2 lệnh: **XAUUSD 26/05** (lẽ ra lên TP 2.5R, mất 2.53R) và BTCUSD 12/08 (−0.47R).
+- Nếu ngưỡng là ≤ −0.2R thì XAUUSD 26/05 không bị cắt, vì nến H1 chỉ đóng hơi dưới entry. Đó là lý do ô này được +23.6R. **Ô này cao chỉ nhờ đúng 1 lệnh.**
+- Hạ ngưỡng xuống +0.2R thì cắt nhầm thêm USDJPY 30/11 (lẽ ra lên TP 2.5R).
+
+**Kết luận:**
+- Quy tắc này **không làm tổng R tăng chắc chắn**. Mỗi lệnh thắng bị cắt nhầm mất khoảng 2.5R, nên phải cắt đúng 3–5 lệnh thua mới bù được 1 lần cắt nhầm.
+- Quy tắc này **giảm rõ rủi ro**: ít lệnh mất trọn −1R hơn, sụt giảm tối đa giảm khoảng 40%. Đây đúng là phần anh từng làm bằng tay (C8b, nhóm 3a).
+- Nếu thêm vào v1, ứng viên ổn định là: **đã lãi ≥ +0.3R, nến H1 đóng cửa dưới entry thì đóng**. Tổng R bằng v1 (+21.3R), sụt giảm −3.1R. Mức ≤ −0.2R cho tổng cao hơn nhưng dựa vào 1 lệnh.
+- Mẫu nhỏ, nên đây vẫn là lựa chọn về khẩu vị rủi ro, chưa phải bằng chứng là có lợi thế.
+
+**Quyết định của anh (07/12/2026): thêm quy tắc này vào v1.**
+
+**Bản v1 hiện tại** (`V1` trong `backtest.py`):
+1. SL gốc 1R, TP 2.5R, đặt ngay khi vào lệnh.
+2. Giá chạm +0.75R → dời SL về entry. Từ lúc này không đóng tay nữa.
+3. Trước khi về hòa vốn, có 3 trường hợp đóng sớm (xét trên nến H1):
+   - **Quay về entry:** lệnh đã lãi ≥ +0.3R, sau đó có nến H1 đóng cửa ≤ entry → đóng ở giá đóng nến.
+   - **Gãy cấu trúc:** cần đủ 3 điều kiện:
+     - lệnh đã âm tới −0.5R;
+     - đã có nến H1 nhấn chìm ngược chiều;
+     - có nến H1 đóng cửa vượt đỉnh/đáy gần nhất hình thành sau khi vào lệnh, xác định bằng fractal 3 nến (nến giữa có râu cao/thấp nhất so với 1 nến trước và 1 nến sau, xác nhận khi nến thứ 3 đóng cửa).
+
+     Khi đủ 3 điều kiện → cắt.
+   - **Phá vỡ giả:** lệnh đang lãi +0.1R tới dưới +0.5R; một nến H1 có râu vượt đỉnh gần nhất (cũng là fractal 3 nến) nhưng đóng cửa không vượt qua; nến H1 kế tiếp nhấn chìm ngược chiều → đóng.
+4. Đóng mọi lệnh trước 22h thứ Sáu giờ VN.
+5. Chỉ giao dịch XAUUSD, BTCUSD, USDJPY. Không giới hạn "lệnh thứ 2 chỉ khi lệnh 1 đã hòa vốn".
+
+**Kết quả trên 36 lệnh:**
+- Tổng **+21.3R** (0.59R/lệnh).
+- Thắng / hòa / thua: 39 / 28 / 33%.
+- PF 5.4.
+- Chỉ **1 lệnh** mất trọn −1R.
+- Sụt giảm tối đa **−3.1R**.
+- Cách lệnh đóng: SL 15 (phần lớn là SL đã về entry), TP 9, quay về entry 9, gãy cấu trúc 7, thứ Sáu 6, phá vỡ giả 1.
+
+### C10. Test lại toàn bộ với v1 (07/12/2026)
+
+Chạy v1 đúng như cuối mục C9 trên 36 lệnh mã được phép, từ 14/05 tới 30/11/2026. Điểm vào và SL ban đầu là của anh.
+
+| | **v1** | Thực tế anh | Phần V nguyên văn | v1 trên 47 lệnh (có cả GBPUSD, US100) |
+|---|---|---|---|---|
+| Tổng R | **+21.3R** | +21.3R | +11.8R | +17.5R |
+| R/lệnh (khoảng tin cậy 90%) | **0.59** (0.27–0.92) | 0.59 (0.32–0.86) | 0.33 (0.04–0.62) | 0.37 (0.11–0.65) |
+| Thắng / hòa / thua | 39 / 28 / 33% | 50 / 28 / 22% | 39 / 28 / 33% | 30 / 34 / 36% |
+| Lãi TB / lỗ TB | +1.87R / −0.41R | +1.34R / −0.38R | +1.44R / −0.70R | +1.87R / −0.51R |
+| PF | 5.4 | 8.0 | 2.4 | 3.0 |
+| Sụt giảm tối đa | −3.1R | −2.9R | −6.05R | −4.0R |
+| Chuỗi thua dài nhất | 6 | 4 | 8 | 6 |
+| Số lệnh mất trọn −1R | 1 | 0 | 7 | 4 |
+
+**Theo mã:**
+- USDJPY +11.1R (15 lệnh).
+- BTCUSD +6.7R (12 lệnh).
+- XAUUSD +3.5R (9 lệnh). Riêng XAUUSD kém thực tế (+6.3R), vì 3 lệnh:
+  - 26/05 bị quy tắc "quay về entry" cắt mất 1 lệnh lẽ ra lên TP.
+  - 27/10 cắt gãy cấu trúc ở −0.8R.
+  - 13/07 bị gap tin CPI, giải thích ở dưới.
+- GBPUSD và US100 dưới v1 lỗ −3.8R. Điều này khẳng định chỉ nên giao dịch 3 mã được phép.
+
+**Theo tháng:**
+
+| Tháng | 05 | 06 | 07 | 08 | 09 | 10 | 11 |
+|---|---|---|---|---|---|---|---|
+| R | +2.7 | +5.2 | +6.3 | +4.7 | −0.1 | −1.4 | +4.0 |
+
+Tháng 10 có 13 lệnh, nhiều gấp 2–4 lần các tháng khác, nhưng vẫn lỗ nhẹ.
+
+**Lệnh đóng vì lý do gì:**
+- 9 lệnh chạm TP 2.5R mang về **+22.5R**. 27 lệnh còn lại cộng lại chỉ khoảng −1.2R:
+  - quay về entry 8 lệnh, −0.7R;
+  - gãy cấu trúc 6 lệnh, −2.9R;
+  - SL (phần lớn ở entry) 6 lệnh, −1.3R;
+  - đóng thứ Sáu 6 lệnh, +3.8R;
+  - phá vỡ giả 1 lệnh, 0R.
+- Hệ thống sống nhờ khoảng 1/4 số lệnh chạy được tới TP 2.5R. Các lệnh còn lại gần như hòa.
+- Thời gian giữ lệnh trung vị: 22 giờ.
+
+**Độ nhạy:** mỗi lần chỉ đổi 1 thông số, giữ nguyên phần còn lại.
+
+| Thông số | Kết quả |
+|---|---|
+| Hòa vốn ở | +0.5R: 19.1 · +0.6R: 18.8 · **+0.75R: 21.3** · +0.9R: 21.3 · +1R: 21.3 |
+| TP | 2R: 16.8 · 2.25R: 19.1 · **2.5R: 21.3** · 2.75R: 20.8 · 3R: 22.8 |
+| "Quay về entry" khi đã lãi ≥ | không có: 21.4 (sụt giảm −5.3, 3 lệnh −1R) · 0.2: 19.8 · 0.25: 22.0 · **0.3: 21.3** · 0.35: 21.2 · 0.4: 20.0 |
+| Mức đóng của "quay về entry" | +0.1R: 22.2 · +0.05R: 21.8 · **entry: 21.3** · −0.1R: 21.2 · −0.2R: 23.5 |
+| Fractal | **3 nến: 21.3** · 5 nến: 20.4 |
+| Đóng tối thứ Sáu | **có: 21.3** · không: 19.8 |
+| Cắt gãy cấu trúc | **có: 21.3** · không: 20.0 (5 lệnh −1R, sụt giảm −4.6) |
+| Phá vỡ giả | **có: 21.3** · không: 20.8 |
+
+- v1 nằm trong vùng ổn định: đổi một thông số sang mức lân cận thì kết quả chỉ dao động khoảng ±2R.
+- Thông số nhạy nhất là **TP**: TP 2R chỉ được 16.8R. Kết quả của v1 dựa vào việc các lệnh đã chạm 2R thường chạy tiếp tới 2.5R (C6: 10/10 lệnh trong mẫu). Đây là con số quan trọng nhất cần theo dõi khi chạy v1.
+- Bỏ "cắt gãy cấu trúc" hay bỏ "quay về entry" thì tổng R không giảm nhiều, nhưng số lệnh mất trọn −1R và mức sụt giảm tăng rõ. Hai quy tắc này chủ yếu để **giảm rủi ro**.
+
+**Lưu ý:**
+- **XAUUSD 13/07:** SL đã ở entry, nhưng lúc 19:30 ngày 14/07 (giờ ra tin CPI Mỹ) giá gap gần 50 USD trong 1 phút, nên lệnh đóng ở −0.33R thay vì 0R. Phần V có quy tắc tin đỏ: SL đã ở entry thì giữ, nên trường hợp này vẫn đúng rule. Đây là rủi ro trượt giá thật khi có tin.
+- Tin đỏ chưa được mô phỏng. Các lệnh chưa về hòa vốn mà gặp tin đỏ có thể sẽ đóng khác.
+- Các thông số được chọn trên chính 36 lệnh này, nên kết quả khi chạy thật sẽ thấp hơn. Khoảng tin cậy 90% là 0.27–0.92R/lệnh, nghĩa là lợi thế dương khá chắc, nhưng mức lợi thế còn rộng.
+
+**Kiểm tra lại nhóm "đóng tối thứ Sáu" (anh hỏi, 07/12/2026):** 6 lệnh, tổng +3.76R. Đây là R của các lệnh tại lúc đóng 22h thứ Sáu, không phải phần lời do quy tắc tạo thêm. Nếu không đóng tối thứ Sáu, 6 lệnh này được +2.24R, nên quy tắc đóng thứ Sáu đóng góp **+1.5R**.
+
+| Lệnh | Đóng 22h thứ Sáu | Anh thực tế | Nếu không đóng thứ Sáu |
+|---|---|---|---|
+| XAUUSD Sell 22/05 | 4500.92 → +0.23R | −0.16R (đóng 23:02 thứ Sáu) | quay về entry lúc 22:59, −0.16R |
+| BTCUSD Buy 12/06 | 63970.9 → +0.16R | +0.03R (đóng 01:17 thứ Bảy) | quay về entry lúc 22:59, −0.09R |
+| BTCUSD Buy 02/07 12:02 | 62142.8 → +0.63R | +0.56R (đóng 21:09 thứ Sáu) | +0.51R (hết dữ liệu) |
+| BTCUSD Buy 02/07 14:17 | 62142.8 → +1.25R | +1.15R (đóng 21:09 thứ Sáu) | +1.08R (hết dữ liệu) |
+| BTCUSD Buy 01/10 | +0.02R | 0.00R | +0.01R |
+| USDJPY Buy 11/11 | 159.824 → +1.46R | +1.81R (đóng 13:20 thứ Sáu) | +0.88R (hết dữ liệu) |
+
+- **Lỗi dữ liệu:** BTCUSD 01/10 có SL ban đầu = 0, nên 1R bị tính bằng cả giá BTC (83,764) và R của lệnh này vô nghĩa. Lệnh này đã được ghi nhận là có dữ liệu lỗi (A4). Nó đóng góp khoảng 0R nên tổng gần như không đổi, nhưng đúng ra phải loại ra. Khi đó còn 35 lệnh, v1 được +21.29R.
+
+### C11. Kiểm tra lại toàn bộ trước khi áp dụng thật (07/12/2026)
+
+**1. Tính lại độc lập.** Một agent viết lại v1 từ đầu, chỉ dựa trên mô tả quy tắc, không đọc `backtest.py`. So với `backtest.py`:
+- 36/36 lệnh có cùng R (lệch tối đa 0.00005R), cùng lý do đóng và cùng phút đóng.
+- Tổng, sụt giảm tối đa và số lệnh −1R đều trùng.
+- Code mô phỏng đúng với quy tắc đã viết.
+
+**2. Dữ liệu từng lệnh** (49 lệnh từ 01/05):
+- SL ban đầu khớp với lần đặt SL đầu tiên trong lịch sử ở mọi lệnh. SL đều nằm đúng phía.
+- Giá vào nằm trong nến M1 lúc vào lệnh, phía khớp lệnh (ASK cho lệnh Buy, BID cho lệnh Sell). Riêng USDJPY 05/10 lệch 0.2 pip, do trượt giá nhỏ.
+- Giờ journal so với UTC lệch +3 giờ (mùa hè) và +2 giờ (từ tháng 11), đúng với giờ server.
+- Nến đủ từ trước giờ vào lệnh tới 72 giờ sau giờ đóng thật. Riêng USDJPY 30/11 chỉ có 47.6 giờ, nhưng v1 đã chạm TP trong khoảng đó.
+- Khoảng trống dữ liệu chỉ là giờ nghỉ hằng ngày của vàng (76 phút) và giờ bảo trì BTC cuối tuần. Không có lệnh nào đóng ngay sau một khoảng trống.
+- Giá đóng của mọi lệnh v1 đều nằm trong nến M1 tương ứng.
+- **Đã sửa:** 3 lệnh BTCUSD vào nhầm và đóng sau 4–37 giây, **không đặt SL** (SL = 0): 12/06 17:37, 23/06 19:01, 01/10 11:25. Hai lệnh đầu đã bị loại từ trước. Lệnh 01/10 lọt vào phân tích với 1R = cả giá BTC. `analyze.load()` nay loại mọi lệnh có SL = 0.
+  - Từ giờ: **35 lệnh** mã được phép (46 lệnh tất cả). Phát lại cách quản lý thật: 18.08R so với thực tế 17.93R.
+
+**3. Soi tay bằng giá thật:**
+- XAUUSD Sell 26/05: giá chạm +0.3R (4495.7) lúc 01:00. Nến H1 05:00 đóng 4511.38, trên entry 4510.65 → đóng ở −0.015R. Đúng.
+- XAUUSD Sell 27/10: đã âm tới −0.5R (4013.9). Nến 16:00 tăng nhấn chìm nến 15:00. Đỉnh fractal 3 nến 4016.55 (nến 17:00). Nến 19:00 đóng 4023.52, trên đỉnh đó → cắt ở −0.80R. Đúng.
+- USDJPY Buy 30/11: chạm +0.3R lúc 12:00 ngày 01/12; nến 14:00 có râu xuống 159.606 nhưng đóng 159.750, trên entry, nên không đóng. Chạm +0.75R lúc 22:00 → SL về entry. TP 160.924 lúc 15:08 ngày 02/12. Đúng.
+
+**4. Kiểm tra nhìn trước tương lai (look-ahead):**
+- Mọi quyết định trên H1 chỉ dùng các nến đã đóng.
+- Fractal chỉ được xác nhận khi nến thứ 3 đóng.
+- Dời SL về entry có hiệu lực từ phút kế tiếp.
+- Nếu một phút chạm cả SL lẫn TP thì tính là SL.
+- Lệnh Buy đóng theo giá BID, lệnh Sell theo giá ASK, nên spread đã được trừ.
+
+**Kết quả v1 sau khi sửa (35 lệnh):**
+- Tổng **+21.29R**, trung bình 0.61R/lệnh, khoảng tin cậy 90% là 0.28–0.94R/lệnh.
+- Thắng / hòa / thua: 40 / 26 / 34%.
+- PF 5.4.
+- Sụt giảm tối đa −3.2R.
+- 1 lệnh mất trọn −1R.
+- Thực tế anh tự quản lý trên cùng 35 lệnh: +21.29R.
+
+**Rủi ro khi áp dụng thật (số liệu đúng, nhưng kết quả thật có thể kém hơn):**
+1. **Thông số được chọn trên chính 35 lệnh này.** Kết quả thật gần như chắc chắn thấp hơn +21R. Mốc hợp lý để kỳ vọng là khoảng 0.3R/lệnh, ứng với cận dưới của khoảng tin cậy.
+2. **TP 2.5R là thông số nhạy nhất.** Với TP 2R thì chỉ được 16.8R. Cần ghi lại cho từng lệnh: đã chạm 2R thì có chạy tiếp tới 2.5R không.
+3. **Phải hành động đúng lúc nến H1 đóng.** 15 quyết định đóng sớm, trong đó 3 lần rơi vào ban đêm giờ VN (02:00, 06:00, 06:00). Không theo dõi được thì phải đặt cảnh báo giá, hoặc chấp nhận kết quả sẽ khác.
+4. **Tin đỏ chưa mô phỏng.** Ví dụ CPI ngày 14/07: SL đã ở entry vẫn trượt tới −0.33R.
+5. **Trượt giá và spread lúc biến động mạnh** có thể lớn hơn dữ liệu nến.
+6. Có 3 cặp lệnh vào gần như cùng lúc (BTCUSD 02/07, USDJPY 20/07, USDJPY 09/10), nên mẫu thực chất nhỏ hơn 35 lệnh độc lập.

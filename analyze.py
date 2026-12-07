@@ -25,7 +25,8 @@ def load(start: str | None = DEFAULT_START) -> pd.DataFrame:
     u = pd.read_excel(XLSX, sheet_name="unique_trades")
     u["sign"] = np.where(u["orderType"] == "buy", 1, -1)
     risk_px = u["sign"] * (u["openPrice"] - u["initial_sl"])               # rui ro ban dau theo gia
-    u["risk_px"] = risk_px.where(risk_px > 0)
+    # SL = 0 nghia la khong dat SL (3 lenh BTCUSD vao nham, dong sau vai giay) -> khong tinh duoc R, loai ra
+    u["risk_px"] = risk_px.where((risk_px > 0) & (u["initial_sl"] > 0))
     u["R"] = u["sign"] * (u["closePrice"] - u["openPrice"]) / u["risk_px"]
     u["mfe_R"] = u["sign"] * (u["mfe_price"] - u["openPrice"]) / u["risk_px"]
     u["mae_R"] = u["sign"] * (u["mae_price"] - u["openPrice"]) / u["risk_px"]
