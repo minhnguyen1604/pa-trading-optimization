@@ -450,7 +450,7 @@ Giữ nguyên điểm vào, chạy Phần V với nhiều mức hòa vốn và T
 - Nếu thêm quy tắc cắt cứng ở −0.5R: nhóm này còn −7.0R, tổng 32 lệnh còn +10.6R (thay vì +15.0R).
 - Nhưng kết quả này phụ thuộc vào đúng 2 lệnh thắng. Bỏ 2 lệnh đó thì giữ lệnh được −7.6R, cắt cứng được −6.0R, tức là kết luận đảo chiều (giống A7b).
 
-**Quyết định của anh (07/12/2026): bỏ quy tắc "lệnh thứ 2 trong ngày chỉ được vào khi lệnh thứ nhất đã về hòa vốn" (Phần VI).** Tính lại đủ 36 lệnh:
+**Quyết định của anh (07/12/2026): bỏ quy tắc "lệnh thứ 2 trong ngày chỉ được vào khi lệnh thứ nhất đã về hòa vốn" (Phần VI).** Cùng ngày anh **bỏ luôn giới hạn tối đa 2 lệnh/ngày**, nên v1 không còn giới hạn số lệnh trong ngày. Trong dữ liệu chưa ngày nào anh vào quá 2 lệnh, nên các kết quả dưới đây không đổi. Tính lại đủ 36 lệnh:
 
 | Phương án | 36 lệnh | Thắng / hòa / thua | PF | Sụt giảm tối đa |
 |---|---|---|---|---|
