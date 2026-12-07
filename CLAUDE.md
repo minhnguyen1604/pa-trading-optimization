@@ -91,7 +91,8 @@ Người dùng muốn **lưu lại mọi câu hỏi phân tích của họ** (th
 ## Quyết định 05/12/2026: quản lý lệnh hoàn toàn cơ học
 
 - Người dùng **quyết định quản lý lệnh hoàn toàn theo quy tắc, không phán đoán theo từng lệnh nữa** (lý do: về lâu dài rối trí, không chắc chắn). Đừng thuyết phục quay lại phán đoán tay. Cái giá (khoảng −7R trên 47 lệnh so với thực tế) đã được nói rõ, không cần nhắc lại.
-- Việc tiếp theo nằm ở `QUESTIONS.md` mục C4: mô phỏng nguyên văn Phần V trong `backtest.py` (dời hòa vốn khi chạm +0.5R, 2 kiểu thoát sớm trên nến H1 dựng từ M1, đóng trước 22h thứ Sáu giờ VN), so với các phương án thay thế, chọn phương án ổn định, rồi người dùng viết lại thành **v1** có số phiên bản. Chỗ nào Phần V còn mơ hồ ("đỉnh/đáy gần nhất", "nến nhấn chìm") thì chọn định nghĩa cụ thể và ghi rõ để người dùng duyệt.
+- 07/12/2026: người dùng **bỏ quy tắc Phần VI "lệnh thứ 2 trong ngày chỉ khi lệnh 1 đã hòa vốn"**. Tính v1 trên đủ 36 lệnh mã được phép, không lọc theo ngày. Cùng ngày người dùng **bỏ điều kiện "chưa từng lãi +0.1R"** của gãy cấu trúc. Bản đề xuất v1 là `V1` trong `backtest.py`: hòa vốn +0.75R, TP 2.5R, đóng tối thứ Sáu, cắt gãy cấu trúc tới khi hòa vốn (+20.4R trên 36 lệnh, QUESTIONS.md C6–C7). Người dùng không muốn báo kết quả theo kiểu chia đôi mẫu (nửa đầu/nửa sau).
+- Đã mô phỏng Phần V (07/12/2026, `python backtest.py --part5`, hàm `simulate_v`; kết quả ở `QUESTIONS.md` C5). Định nghĩa các chỗ mơ hồ ghi ở đầu khối Phần V trong `backtest.py` và trong C5. 2 kiểu thoát sớm gần như không bao giờ xảy ra; đổi định nghĩa không đổi kết quả. Với mã được phép, dời hòa vốn ở +0.7–1.1R ổn định hơn +0.5R. Việc tiếp theo: người dùng viết lại thành **v1** có số phiên bản. Kiểm chứng engine mới: tắt thoát sớm và đóng thứ Sáu thì `simulate_v` phải cho đúng kết quả của `simulate` (TP 2R, cùng mức hòa vốn).
 
 ## Kiểm tra sau khi sửa code
 

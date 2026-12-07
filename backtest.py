@@ -269,12 +269,215 @@ def run(d: pd.DataFrame) -> dict | None:
                        for i, (r, m) in enumerate(zip(d.itertuples(), mx))]}
 
 
+# --------------------------------------------------------------------------- #
+# Phan V (bo quy tac 04/11/2026) mo phong nguyen van, va cac phuong an thay the
+# --------------------------------------------------------------------------- #
+# Dinh nghia cu the (Phan V con mo ho, cac dinh nghia nay de nguoi dung duyet):
+# - Moi kiem tra thoat som xet tren nen H1 dung tu M1 (moc gio tron UTC = moc gio tron cua server).
+#   Lenh vao giua gio -> nen H1 dau tien chi gom cac phut sau khi vao lenh.
+# - Khong gian R: "len" = co loi cho lenh (Sell da lat dau), nen 1 dinh nghia dung cho ca Buy lan Sell.
+# - Nen nhan chim nguoc chieu: nen di nguoc chieu lenh, than bao trum than nen truoc (>= / <=).
+#   engulf="strict": them dieu kien nen truoc phai cung chieu lenh (nhan chim kinh dien).
+# - Dinh/day (fractal, k nen): dinh H1 cao hon k nen truoc va khong thap hon k nen sau; xac nhan khi nen thu k sau dong.
+# - Pha vo gia (chi khi SL chua o hoa von): nen "rau" co dinh >= +0.1R, vuot dinh gan nhat nhung dong cua
+#   khong vuot qua; nen H1 ke tiep la nhan chim nguoc chieu -> dong o gia dong nen do.
+#   fb_level="fractal": dinh gan nhat = fractal da xac nhan gan nhat; "runmax" = dinh cao nhat cac nen H1 truoc.
+#   Chi co 1 gio nen truoc khi vao lenh, nen dinh hinh thanh TRUOC khi vao lenh gan nhu khong thay duoc.
+# - Gay cau truc (chi khi SL chua o hoa von): tu luc vao lenh chua cham +0.1R, da bi day toi <= -0.5R,
+#   da co nen nhan chim nguoc chieu, va nen H1 dong cua vuot day gan nhat hinh thanh sau khi vao lenh -> cat.
+# - Dong moi lenh truoc 22h thu Sau gio VN (= 15:00 UTC thu Sau) -> dong o gia mo nen M1 dau tien tu 15:00 UTC.
+# - Tin do: KHONG mo phong (chua co lich tin).
+ALLOWED = ("XAUUSD", "BTCUSD", "USDJPY")   # Phan VI
+# v1 (07/12/2026): hoa von +0.75R, TP 2.5R, dong toi thu Sau; cat gay cau truc xet tu luc vao lenh toi khi ve hoa von
+# (bo dieu kien "chua tung lai +0.1R"). Bo quy tac Phan VI "lenh thu 2 trong ngay chi khi lenh 1 da hoa von".
+V1_NAME = "v1: hòa vốn +0.75R, TP 2.5R, cắt gãy cấu trúc tới khi hòa vốn"
+V1 = {"be_at": 0.75, "tp": 2.5, "sb_peak": INF}
+
+
+def _h1(p: Path_):
+    """Gom M1 -> H1. Tra ve (chi so M1 cuoi moi nen H1, o, h, l, c) trong khong gian R."""
+    hr = p.t.astype("datetime64[h]")
+    last = np.nonzero(np.r_[hr[1:] != hr[:-1], True])[0]
+    first = np.r_[0, last[:-1] + 1]
+    h = np.array([p.best[a:b + 1].max() for a, b in zip(first, last)])
+    l = np.array([p.worst[a:b + 1].min() for a, b in zip(first, last)])
+    return last, p.o[first], h, l, p.c[last]
+
+
+def _friday_cutoff(t0: np.datetime64) -> np.datetime64:
+    """Moc 15:00 UTC thu Sau dau tien sau t0 (= 22h thu Sau gio VN)."""
+    ts = pd.Timestamp(t0)
+    c = (ts.normalize() + pd.Timedelta(days=(4 - ts.weekday()) % 7) + pd.Timedelta(hours=15))
+    if c <= ts:
+        c += pd.Timedelta(days=7)
+    return c.to_datetime64()
+
+
+def simulate_v(p: Path_, *, tp: float = 2.0, be_at: float | None = 0.5, be_lock: float = 0.0,
+               false_break: bool = True, struct_break: bool = True, friday: bool = True, sl: float = -1.0,
+               k: int = 2, fb_level: str = "fractal", engulf: str = "body", sb_peak: float = 0.1) -> dict:
+    """Phan V: TP co dinh, SL goc -1R, doi SL ve be_lock khi cham be_at (hieu luc tu nen M1 ke tiep),
+    2 kieu thoat som tren H1 khi SL chua doi, dong truoc 22h thu Sau gio VN.
+    sb_peak: cat gay cau truc chi khi dinh tu luc vao lenh < sb_peak (Phan V: 0.1R; INF = toi khi doi SL)."""
+    last, ho, hh, hl, hc = _h1(p)
+    is_last = np.full(len(p.t), -1)
+    is_last[last] = np.arange(len(last))
+    cutoff = _friday_cutoff(p.t[0]) if friday else None
+    s, peak, worst, moved = sl, -INF, INF, False
+    eng_seen, fb_pending = False, False
+    sw_hi, sw_lo = None, None              # dinh / day fractal da xac nhan gan nhat (R)
+    amb = False
+
+    def against_engulf(j):                 # nen j nhan chim nguoc chieu nen j-1
+        if j < 1 or not (hc[j] < ho[j]):
+            return False
+        if engulf == "strict" and not (hc[j - 1] > ho[j - 1]):
+            return False
+        return ho[j] >= max(ho[j - 1], hc[j - 1]) and hc[j] <= min(ho[j - 1], hc[j - 1])
+
+    for i in range(len(p.t)):
+        if cutoff is not None and p.t[i] >= cutoff:
+            return {"R": p.o[i], "i": i, "why": "friday", "amb": amb}
+        o, b, w = p.o[i], p.best[i], p.worst[i]
+        if o <= s:
+            return {"R": o, "i": i, "why": "sl", "amb": amb}
+        if o >= tp:
+            return {"R": o, "i": i, "why": "tp", "amb": amb}
+        if w <= s:
+            return {"R": s, "i": i, "why": "sl", "amb": amb or b >= tp}
+        if b >= tp:
+            return {"R": tp, "i": i, "why": "tp", "amb": amb}
+        peak, worst = max(peak, b), min(worst, w)
+        if be_at is not None and peak >= be_at and not moved:
+            s, moved = max(s, be_lock), True
+        j = is_last[i]
+        if j < 0:
+            continue
+        # ---- dong nen H1 thu j ----
+        # cap nhat dinh/day fractal: nen j-k vua duoc xac nhan
+        m = j - k
+        if m >= 0:
+            left_h, right_h = hh[max(0, m - k):m], hh[m + 1:j + 1]
+            left_l, right_l = hl[max(0, m - k):m], hl[m + 1:j + 1]
+            if m >= k and (left_h < hh[m]).all() and (right_h <= hh[m]).all():
+                sw_hi = hh[m]
+            if m >= k and (left_l > hl[m]).all() and (right_l >= hl[m]).all():
+                sw_lo = hl[m]
+        eng = against_engulf(j)
+        eng_seen = eng_seen or eng
+        if moved:
+            fb_pending = False
+            continue
+        if false_break:
+            if fb_pending and eng:
+                return {"R": hc[j], "i": i, "why": "false_break", "amb": amb}
+            level = sw_hi if fb_level == "fractal" else (hh[:j].max() if j > 0 else None)
+            fb_pending = (level is not None and peak < 0.5 and hh[j] >= 0.1 and hh[j] > level and hc[j] <= level)
+        if struct_break and peak < sb_peak and worst <= -0.5 and eng_seen and sw_lo is not None and hc[j] < sw_lo:
+            return {"R": hc[j], "i": i, "why": "struct_break", "amb": amb}
+    return {"R": p.c[-1], "i": len(p.t) - 1, "why": "open_end", "amb": amb}
+
+
+def part5_variants() -> list[tuple[str, dict]]:
+    return [
+        ("Phần V nguyên văn", {}),
+        ("Phần V, bỏ 2 kiểu thoát sớm", {"false_break": False, "struct_break": False}),
+        ("Phần V, chỉ cắt gãy cấu trúc", {"false_break": False}),
+        ("Phần V, chỉ thoát phá vỡ giả", {"struct_break": False}),
+        ("Phần V, không đóng tối thứ Sáu", {"friday": False}),
+        ("Phần V, cắt gãy cấu trúc kể cả đã chạm +0.1R", {"sb_peak": 0.5}),
+        ("Không dời hòa vốn (giữ thoát sớm)", {"be_at": None}),
+        ("Hòa vốn ở +0.75R", {"be_at": 0.75}),
+        ("Hòa vốn ở +1R", {"be_at": 1.0}),
+        ("Ở +0.5R dời SL lên −0.5R", {"be_lock": -0.5}),
+        ("Ở +0.75R dời SL lên −0.5R", {"be_at": 0.75, "be_lock": -0.5}),
+        ("Không dời, không thoát sớm (chỉ TP 2R / SL)", {"be_at": None, "false_break": False,
+                                                          "struct_break": False}),
+        ("Hòa vốn +0.75R, TP 2.5R", {"be_at": 0.75, "tp": 2.5}),
+        # Ban de xuat cho v1 (nguoi dung chot 07/12/2026): bo dieu kien "chua tung lai +0.1R" cua gay cau truc
+        (V1_NAME, V1),
+    ]
+
+
+def part5_sensitivity() -> list[tuple[str, dict]]:
+    """Doi dinh nghia cac cho mo ho -> xem ket qua Phan V nhay bao nhieu."""
+    return [(f"k={k}, đỉnh={lv}, nhấn chìm={e}", {"k": k, "fb_level": lv, "engulf": e})
+            for k in (1, 2, 3) for lv in ("fractal", "runmax") for e in ("body", "strict")]
+
+
+def run_part5(d: pd.DataFrame) -> dict | None:
+    d = d.dropna(subset=["R", "risk_px"]).reset_index(drop=True)
+    paths = {r.trade_id: load_path(r) for r in d.itertuples()}
+    d = d[d["trade_id"].map(lambda k: paths[k] is not None)].reset_index(drop=True)
+    if d.empty:
+        return None
+    rng = np.random.default_rng(7)
+    act = d["R"].to_numpy()
+    allowed = d["symbol"].isin(ALLOWED).to_numpy()
+
+    def apply(prm):
+        res = [simulate_v(paths[r.trade_id], **prm) for r in d.itertuples()]
+        return np.array([x["R"] for x in res], float), [x["why"] for x in res]
+
+    base, base_why = apply({})
+    out, per = [], {}
+    for name, prm in part5_variants():
+        R, why = apply(prm)
+        per[name] = (R, why)
+        diff = R - base
+        bs = rng.choice(diff, (5000, len(diff))).mean(1)
+        top = int(np.argmax(np.abs(diff)))
+        out.append({"name": name, **_stats(R),
+                    "allowed_R": round(float(R[allowed].sum()), 2),
+                    "vs_part5": round(float(diff.sum()), 2),
+                    "vs_part5_wo_top": round(float(diff.sum() - diff[top]), 2),
+                    "p_better": round(float((bs > 0).mean()), 3) if np.abs(diff).sum() > 0 else None,
+                    "exits": pd.Series(why).value_counts().to_dict()})
+    sens = []
+    for name, prm in part5_sensitivity():
+        R, why = apply(prm)
+        sens.append({"name": name, "total_R": round(float(R.sum()), 2),
+                     "allowed_R": round(float(R[allowed].sum()), 2),
+                     "false_break": why.count("false_break"), "struct_break": why.count("struct_break")})
+    # tung lenh bi thoat som: neu khong thoat som thi ra sao
+    noearly, _ = per["Phần V, bỏ 2 kiểu thoát sớm"]
+    early = [{"date": str(r.open_vn)[:16], "symbol": r.symbol, "side": r.orderType, "why": base_why[i],
+              "R_part5": round(float(base[i]), 2), "R_no_early": round(float(noearly[i]), 2),
+              "R_actual": round(float(r.R), 2)}
+             for i, r in enumerate(d.itertuples()) if base_why[i] in ("false_break", "struct_break")]
+    return {"n": int(len(d)), "n_allowed": int(allowed.sum()), "actual_R": round(float(act.sum()), 2),
+            "actual_allowed_R": round(float(act[allowed].sum()), 2), "variants": out,
+            "sensitivity": sens, "early_exits": early,
+            "trades": [{"date": str(r.open_vn)[:16], "symbol": r.symbol, "side": r.orderType,
+                        "R_actual": round(float(r.R), 2), "R_part5": round(float(base[i]), 2), "why": base_why[i]}
+                       for i, r in enumerate(d.itertuples())]}
+
+
 if __name__ == "__main__":
     import sys
 
     import analyze
 
     sys.stdout.reconfigure(encoding="utf-8")
+    pd.set_option("display.width", 240)
+    pd.set_option("display.max_colwidth", 60)
+    if "--part5" in sys.argv:
+        r5 = run_part5(analyze.load())
+        print(f"== Phan V: {r5['n']} lenh ({r5['n_allowed']} lenh ma duoc phep). "
+              f"Thuc te: {r5['actual_R']}R (ma duoc phep {r5['actual_allowed_R']}R)")
+        v = pd.DataFrame(r5["variants"])
+        print(v[["name", "total_R", "avg_R", "win_rate", "be_rate", "loss_rate", "max_dd_R", "allowed_R",
+                 "vs_part5", "vs_part5_wo_top", "p_better"]].to_string(index=False))
+        print("\n== Cach thoat:")
+        for x in r5["variants"]:
+            print(f"  {x['name']}: {x['exits']}")
+        print("\n== Do nhay theo dinh nghia (Phan V nguyen van):")
+        print(pd.DataFrame(r5["sensitivity"]).to_string(index=False))
+        print("\n== Lenh bi thoat som theo Phan V:")
+        print(pd.DataFrame(r5["early_exits"]).to_string(index=False))
+        print("\n== Tung lenh:")
+        print(pd.DataFrame(r5["trades"]).to_string(index=False))
+        sys.exit()
 
     res = run(analyze.load())
     pd.set_option("display.width", 220)

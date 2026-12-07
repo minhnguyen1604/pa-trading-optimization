@@ -248,3 +248,4 @@ Giữ nguyên **điểm vào và SL ban đầu thật** của từng lệnh, ch�
 - Bắt đầu từ nến **sau** phút vào lệnh. Nếu trong cùng một nến chạm cả SL lẫn TP, tính là chạm SL. Dời SL chỉ có hiệu lực từ nến kế tiếp.
 - Kiểm chứng: phát lại đúng lịch sử dời SL/TP và giờ đóng tay thật thì ra **+18.1R**, so với thực tế **+17.9R** (46/47 lệnh lệch dưới 0.1R).
 - Chạy riêng `python backtest.py` để in bảng kết quả ra màn hình.
+- `python backtest.py --part5`: mô phỏng nguyên văn Phần V của bộ quy tắc (dời hòa vốn, 2 kiểu thoát sớm trên H1, đóng tối thứ Sáu) và các phương án thay thế.
