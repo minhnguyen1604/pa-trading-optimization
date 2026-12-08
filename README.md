@@ -249,3 +249,5 @@ Giữ nguyên **điểm vào và SL ban đầu thật** của từng lệnh, ch�
 - Kiểm chứng: phát lại đúng lịch sử dời SL/TP và giờ đóng tay thật thì ra **+18.1R**, so với thực tế **+17.9R** (46/47 lệnh lệch dưới 0.1R).
 - Chạy riêng `python backtest.py` để in bảng kết quả ra màn hình.
 - `python backtest.py --part5`: mô phỏng nguyên văn Phần V của bộ quy tắc (dời hòa vốn, 2 kiểu thoát sớm trên H1, đóng tối thứ Sáu) và các phương án thay thế.
+- `python evaluate.py`: đánh giá toàn diện bộ quy tắc v1 (thống kê, Monte Carlo, FTMO, độ bền, overfit, vào lệnh ngẫu nhiên, thực thi) → `output/v1_evaluation.json`. Báo cáo: `BAO_CAO_V1.md`.
+- `python entry_sheet.py`: tạo bảng chấm tiêu chí vào lệnh `tradingrules&journal/tieu_chi_vao_lenh_v1.xlsx` (Phần I–IV, mỗi tiêu chí 1 cột). Không ghi đè nếu file đã có.

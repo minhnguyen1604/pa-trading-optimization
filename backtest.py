@@ -318,12 +318,14 @@ def _friday_cutoff(t0: np.datetime64) -> np.datetime64:
 def simulate_v(p: Path_, *, tp: float = 2.0, be_at: float | None = 0.5, be_lock: float = 0.0,
                false_break: bool = True, struct_break: bool = True, friday: bool = True, sl: float = -1.0,
                k: int = 2, fb_level: str = "fractal", engulf: str = "body", sb_peak: float = 0.1,
-               re_at: float | None = None, re_level: float = 0.0, re_mode: str = "h1") -> dict:
+               re_at: float | None = None, re_level: float = 0.0, re_mode: str = "h1",
+               skip_vn_hours: frozenset | None = None) -> dict:
     """Phan V: TP co dinh, SL goc -1R, doi SL ve be_lock khi cham be_at (hieu luc tu nen M1 ke tiep),
     2 kieu thoat som tren H1 khi SL chua doi, dong truoc 22h thu Sau gio VN.
     sb_peak: cat gay cau truc chi khi dinh tu luc vao lenh < sb_peak (Phan V: 0.1R; INF = toi khi doi SL).
     re_at: "lai roi quay ve entry thi dong" (chi khi SL chua ve hoa von): da lai >= re_at R ma gia quay ve <= re_level R.
-      re_mode="h1": dong khi nen H1 DONG CUA <= re_level (dong o gia dong nen); "touch": cham la dong (= dat SL o re_level)."""
+      re_mode="h1": dong khi nen H1 DONG CUA <= re_level (dong o gia dong nen); "touch": cham la dong (= dat SL o re_level).
+    skip_vn_hours: gio VN (0-23) cua thoi diem dong nen H1 ma nguoi giao dich dang ngu -> khong xet thoat som o nen do."""
     last, ho, hh, hl, hc = _h1(p)
     is_last = np.full(len(p.t), -1)
     is_last[last] = np.arange(len(last))
@@ -374,6 +376,9 @@ def simulate_v(p: Path_, *, tp: float = 2.0, be_at: float | None = 0.5, be_lock:
         eng_seen = eng_seen or eng
         if moved:
             fb_pending = False
+            continue
+        # dang ngu: bo qua quyet dinh o nen H1 dong cua vao cac gio VN nay (gio dong nen = phut cuoi + 1 phut, UTC+7)
+        if skip_vn_hours is not None and (int(p.t[i].astype("datetime64[h]").astype(int)) + 8) % 24 in skip_vn_hours:
             continue
         if false_break:
             if fb_pending and eng:

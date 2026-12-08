@@ -795,3 +795,57 @@ Tháng 10 có 13 lệnh, nhiều gấp 2–4 lần các tháng khác, nhưng v�
 4. **Tin đỏ chưa mô phỏng.** Ví dụ CPI ngày 14/07: SL đã ở entry vẫn trượt tới −0.33R.
 5. **Trượt giá và spread lúc biến động mạnh** có thể lớn hơn dữ liệu nến.
 6. Có 3 cặp lệnh vào gần như cùng lúc (BTCUSD 02/07, USDJPY 20/07, USDJPY 09/10), nên mẫu thực chất nhỏ hơn 35 lệnh độc lập.
+
+### C12. Đánh giá v1 bằng mọi phương pháp. Vì sao chỉ có 35 lệnh? (07/12/2026)
+
+Báo cáo đầy đủ: [BAO_CAO_V1.md](BAO_CAO_V1.md). Chạy lại: `python evaluate.py`.
+
+- **35 lệnh** = 49 lệnh vào từ 01/05 (dữ liệu tới 30/11), bỏ 11 lệnh GBPUSD/US100 (mã không được phép), bỏ 3 lệnh BTCUSD không đặt SL.
+- **Lãi thật:** +21.29R, 0.61R/lệnh, t = 2.96 (p = 0.003), khoảng tin cậy 95% 0.23–1.02R/lệnh.
+- **Lãi đến từ biên độ, không đến từ tỷ lệ thắng:** 14 thắng vs 12 thua (không khác biệt có ý nghĩa). 9 lệnh chạm TP được +22.5R, 26 lệnh còn lại cộng lại −1.2R.
+- **Lợi thế nằm ở điểm vào:** vào ngẫu nhiên với cùng SL và cùng cách quản lý v1 chỉ được 0.07R/lệnh (chiều ngẫu nhiên) hoặc 0.23R/lệnh (đúng chiều, sai thời điểm). Cả 200 lần thử đều không đạt 21.29R.
+- **Overfit nhẹ:** cả 108 biến thể quanh v1 đều lãi (ở giữa +17.7R). Kiểm định chéo cho 0.44–0.56R/lệnh. → **Kỳ vọng thực tế khoảng 0.45–0.55R/lệnh.**
+- **Rủi ro:**
+  - thua đến theo cụm (runs test p = 0.047): đợt sụt giảm −3.16R gồm 9 lệnh liên tiếp không thắng từ 30/09 đến 16/10;
+  - với kịch bản 0.3R/lệnh: sụt giảm 95% là −7.2R trên 35 lệnh và −9.9R trên 100 lệnh.
+- **Thực thi:** trễ ≤ 30 phút, ngủ 0h–6h và trượt SL đều chỉ mất 0.1–0.6R. Gộp tất cả các yếu tố bi quan còn +18.9R. Chi phí phải tới 0.61R/lệnh thì v1 mới hết lãi.
+- **FTMO** (1R = 1%): đạt +10R trước khi mất −10R gần 100%, trung vị 16 lệnh. Với kịch bản 0.3R/lệnh: 99.4%, trung vị 30 lệnh.
+- **Bỏ TP** cho +31R, nhưng do 2 lệnh BTCUSD, trong đó có 1 lệnh hết dữ liệu khi vẫn đang mở. **TP 3R** hơn 1.5R nhưng dựa trên rất ít lệnh. Giữ TP 2.5R.
+
+Câu hỏi đang mở (từ C12):
+- [ ] Lệnh Sell yếu hơn rõ rệt: 17 lệnh, 0.28R/lệnh, so với Buy 18 lệnh, 0.92R/lệnh. Do thị trường giai đoạn này hay do setup?
+- [ ] Vào lệnh lúc 0h–6h giờ VN: 3 lệnh, −1.86R, cả 3 đều nằm trong đợt sụt giảm tháng 10. Có nên tránh giờ này?
+- [ ] Tháng 10 có 12 lệnh (nhiều nhất), tổng −1.4R. Vào nhiều lệnh có phải dấu hiệu thị trường không hợp setup?
+
+### C13. So v1 với cách anh quản lý thật, từng lệnh (08/12/2026)
+
+Chi tiết: [BAO_CAO_V1.md](BAO_CAO_V1.md) mục 14.
+
+- **Tổng bằng nhau (+21.29R)** nhưng chỉ 9/35 lệnh giống nhau: v1 hơn ở 13 lệnh (+7.03R), anh hơn ở 13 lệnh (+6.77R). Về thống kê hai cách như nhau (xác suất v1 tốt hơn 49%).
+- **v1 hơn +5.7R nhờ thông số mới:** TP 2.5R thay cho chốt quanh 2R (+3.28R, 7 lệnh); dời hòa vốn ở +0.75R thay cho +0.5R (USDJPY 30/11, +2.46R).
+- **Anh hơn +5.7R nhờ phán đoán:**
+  - trước hòa vốn anh cắt quanh entry, còn v1 chờ nến H1 đóng (−1.78R, 9 lệnh);
+  - v1 thoát "quay về entry" đúng lệnh XAUUSD 26/05 về sau chạm TP (−2.15R);
+  - anh chốt lời nhỏ trước khi v1 bị quét ở hòa vốn (−1.54R, 3 lệnh, trong đó 13/07 trượt vì CPI).
+- **Rủi ro:**
+  - anh: sụt giảm −2.86R, không lệnh nào mất đủ 1R, tỷ lệ thắng 51%;
+  - v1: sụt giảm −3.16R, 1 lệnh −1R, tỷ lệ thắng 40% nhưng lệnh thắng lớn hơn (1.87R so với 1.34R).
+- Thử cho v1 thoát ngay khi giá chạm entry (thay vì chờ nến H1 đóng): còn 19.5R, kém hơn.
+
+Câu hỏi đang mở (từ C13):
+- [ ] Có quy tắc cơ học nào cho giai đoạn trước hòa vốn tốt bằng anh cắt tay (anh hơn v1 trung bình 0.2R/lệnh)? Ví dụ: thoát khi giá chạm entry sau N giờ, hoặc dùng nến M15. Thử trên lệnh mới, không tối ưu tiếp trên 35 lệnh cũ.
+
+### C14. Có đẩy TP xa hơn 2.5R, hoặc rút ngắn SL được không? (08/12/2026)
+
+Chi tiết: [BAO_CAO_V1.md](BAO_CAO_V1.md) mục 15. Cách tính: SL mới = f × SL gốc; 1R mới vẫn là 1% tài khoản; các ngưỡng v1 tính theo R mới.
+
+- **Lệnh chạm TP 2.5R còn chạy tiếp bao xa:** 8/9 lệnh lên được ≥ 3R, 4/9 lên ≥ 3.5R, chỉ 2/9 lên ≥ 4R (cả 2 đều BTCUSD).
+- **TP 3R / 3.5R / 5R:** +22.8 / +23.5 / +24.0R, so với v1 +21.3R. Xác suất tốt hơn v1 chỉ 70–76%. Lợi thế của TP 3R phụ thuộc đúng 1 lệnh (USDJPY 29/06 lên 2.63R rồi quay về entry). Kiểm định chéo chọn TP: +21.03R, **không hơn v1**. → Giữ TP 2.5R, theo dõi TP 3R trên lệnh mới.
+- **Rút SL:** 3 lệnh thắng lớn từng âm −0.77 / −0.84 / −0.90R (cộng lại +7.5R).
+  - SL ≤ 80% gốc: chỉ còn +6.8 đến +18R, lệnh mất đủ 1R tăng lên 3–7 lệnh.
+  - SL 90% trông tốt hơn (+23.3R), nhưng XAUUSD 14/05 sống sót chỉ nhờ 0.0003R (0.017 USD). Ở SL 89.9% tổng tụt xuống 19.6R. Đây là ảo giác.
+  - → **Không rút ngắn SL.**
+- `python evaluate.py` mục `sl_tp.tp_runup` tự đo lệnh chạm 2.5R có lên tiếp 3R không, nên anh không cần ghi chép thêm.
+
+Câu hỏi đang mở (từ C14):
+- [ ] Sau 30–50 lệnh mới: lệnh chạm 2.5R có còn ~8/9 lần lên được 3R không? Nếu có thì xét đổi TP lên 3R.

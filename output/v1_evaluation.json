@@ -1,0 +1,2746 @@
+{
+ "n_trades": 35,
+ "period": [
+  "2026-05-14",
+  "2026-11-30"
+ ],
+ "trades_per_month": 5.0,
+ "R_per_month": 3.04,
+ "metrics": {
+  "n": 35,
+  "total_R": 21.29,
+  "avg_R": 0.608,
+  "median_R": 0.0,
+  "std_R": 1.22,
+  "win_rate": 0.4,
+  "be_rate": 0.257,
+  "loss_rate": 0.343,
+  "avg_win_R": 1.87,
+  "avg_loss_R": -0.41,
+  "payoff": 4.62,
+  "profit_factor": 5.39,
+  "sqn": 2.96,
+  "max_dd_R": -3.16,
+  "recovery_factor": 6.74,
+  "longest_loss_streak": 6,
+  "longest_no_win_streak": 12,
+  "longest_underwater_trades": 13,
+  "full_losses": 1,
+  "worst_R": -1.0,
+  "best_R": 2.5,
+  "skew": 0.73,
+  "top1_share": 0.117,
+  "top3_share": 0.352,
+  "top5_share": 0.587
+ },
+ "significance": {
+  "t_stat": 2.96,
+  "p_ttest": 0.0028,
+  "p_wilcoxon": 0.0676,
+  "p_sign": 0.4225,
+  "wins_vs_losses": [
+   14,
+   12
+  ],
+  "boot_ci90": [
+   0.283,
+   0.945
+  ],
+  "boot_ci95": [
+   0.225,
+   1.015
+  ],
+  "p_mean_le_0": 0.0004,
+  "trades_needed": {
+   "0.6": 12,
+   "0.4": 26,
+   "0.3": 45,
+   "0.2": 101
+  }
+ },
+ "runs": {
+  "runs": 9,
+  "expected": 13.92,
+  "z": -1.98,
+  "p": 0.047,
+  "lag1_autocorr": -0.15
+ },
+ "monte_carlo": {
+  "shuffle_dd": {
+   "p50": -1.64,
+   "p90": -2.42,
+   "p95": -2.7,
+   "p99": -3.24
+  },
+  "shuffle_loss_streak": {
+   "p50": 3.0,
+   "p90": 4.0,
+   "p95": 5.0,
+   "p99": 6.0
+  },
+  "resample_35": {
+   "total_p5": 9.99,
+   "total_p50": 21.12,
+   "total_p95": 33.12,
+   "p_total_le_0": 0.0003,
+   "dd_p50": -1.61,
+   "dd_p95": -3.22,
+   "dd_p99": -4.29,
+   "p_dd_le_-10": 0.0
+  },
+  "resample_100": {
+   "total_p5": 41.53,
+   "total_p50": 60.4,
+   "total_p95": 80.89,
+   "p_total_le_0": 0.0,
+   "dd_p50": -2.32,
+   "dd_p95": -4.05,
+   "dd_p99": -5.1,
+   "p_dd_le_-10": 0.0
+  }
+ },
+ "ftmo": {
+  "phase1_+10R": {
+   "p_reach": 1.0,
+   "trades_median": 16.0,
+   "trades_p90": 29.0
+  },
+  "phase2_+5R": {
+   "p_reach": 1.0,
+   "trades_median": 9.0,
+   "trades_p90": 18.0
+  },
+  "funded_p_hit_-10R": {
+   "50": 0.0,
+   "100": 0.0,
+   "200": 0.0
+  }
+ },
+ "ftmo_if_0.3R": {
+  "phase1_+10R": {
+   "p_reach": 0.9944,
+   "trades_median": 30.0,
+   "trades_p90": 66.0
+  },
+  "phase2_+5R": {
+   "p_reach": 0.9949,
+   "trades_median": 14.0,
+   "trades_p90": 40.0
+  },
+  "funded_p_hit_-10R": {
+   "50": 0.0042,
+   "100": 0.0053,
+   "200": 0.0061
+  }
+ },
+ "monte_carlo_if_0.3R": {
+  "shuffle_dd": {
+   "p50": -3.58,
+   "p90": -5.3,
+   "p95": -5.89,
+   "p99": -7.17
+  },
+  "shuffle_loss_streak": {
+   "p50": 6.0,
+   "p90": 9.0,
+   "p95": 10.0,
+   "p99": 13.0
+  },
+  "resample_35": {
+   "total_p5": -0.8,
+   "total_p50": 10.43,
+   "total_p95": 22.8,
+   "p_total_le_0": 0.0638,
+   "dd_p50": -3.54,
+   "dd_p95": -7.2,
+   "dd_p99": -9.34,
+   "p_dd_le_-10": 0.0052
+  },
+  "resample_100": {
+   "total_p5": 10.61,
+   "total_p50": 29.62,
+   "total_p95": 49.84,
+   "p_total_le_0": 0.0062,
+   "dd_p50": -5.42,
+   "dd_p95": -9.92,
+   "dd_p99": -12.46,
+   "p_dd_le_-10": 0.0488
+  }
+ },
+ "leave_top_out": {
+  "1": 18.79,
+  "2": 16.29,
+  "3": 13.79,
+  "5": 8.79
+ },
+ "breakdown": {
+  "symbol": [
+   {
+    "group": "BTCUSD",
+    "n": 11,
+    "total_R": 6.72,
+    "avg_R": 0.61,
+    "win_rate": 0.45
+   },
+   {
+    "group": "USDJPY",
+    "n": 15,
+    "total_R": 11.08,
+    "avg_R": 0.739,
+    "win_rate": 0.4
+   },
+   {
+    "group": "XAUUSD",
+    "n": 9,
+    "total_R": 3.49,
+    "avg_R": 0.388,
+    "win_rate": 0.33
+   }
+  ],
+  "dir": [
+   {
+    "group": "Buy",
+    "n": 18,
+    "total_R": 16.58,
+    "avg_R": 0.921,
+    "win_rate": 0.56
+   },
+   {
+    "group": "Sell",
+    "n": 17,
+    "total_R": 4.71,
+    "avg_R": 0.277,
+    "win_rate": 0.24
+   }
+  ],
+  "month": [
+   {
+    "group": "2026-05",
+    "n": 3,
+    "total_R": 2.72,
+    "avg_R": 0.907,
+    "win_rate": 0.67
+   },
+   {
+    "group": "2026-06",
+    "n": 4,
+    "total_R": 5.16,
+    "avg_R": 1.29,
+    "win_rate": 0.75
+   },
+   {
+    "group": "2026-07",
+    "n": 6,
+    "total_R": 6.25,
+    "avg_R": 1.041,
+    "win_rate": 0.67
+   },
+   {
+    "group": "2026-08",
+    "n": 5,
+    "total_R": 4.66,
+    "avg_R": 0.931,
+    "win_rate": 0.4
+   },
+   {
+    "group": "2026-09",
+    "n": 2,
+    "total_R": -0.05,
+    "avg_R": -0.026,
+    "win_rate": 0.0
+   },
+   {
+    "group": "2026-10",
+    "n": 12,
+    "total_R": -1.4,
+    "avg_R": -0.117,
+    "win_rate": 0.08
+   },
+   {
+    "group": "2026-11",
+    "n": 3,
+    "total_R": 3.96,
+    "avg_R": 1.319,
+    "win_rate": 0.67
+   }
+  ],
+  "weekday": [
+   {
+    "group": "T2",
+    "n": 11,
+    "total_R": 11.27,
+    "avg_R": 1.024,
+    "win_rate": 0.45
+   },
+   {
+    "group": "T3",
+    "n": 5,
+    "total_R": 1.65,
+    "avg_R": 0.33,
+    "win_rate": 0.2
+   },
+   {
+    "group": "T4",
+    "n": 8,
+    "total_R": 5.83,
+    "avg_R": 0.729,
+    "win_rate": 0.38
+   },
+   {
+    "group": "T5",
+    "n": 6,
+    "total_R": 3.08,
+    "avg_R": 0.513,
+    "win_rate": 0.5
+   },
+   {
+    "group": "T6",
+    "n": 5,
+    "total_R": -0.54,
+    "avg_R": -0.108,
+    "win_rate": 0.4
+   }
+  ],
+  "session": [
+   {
+    "group": "0-6h",
+    "n": 3,
+    "total_R": -1.86,
+    "avg_R": -0.621,
+    "win_rate": 0.0
+   },
+   {
+    "group": "14-19h",
+    "n": 7,
+    "total_R": 5.64,
+    "avg_R": 0.806,
+    "win_rate": 0.71
+   },
+   {
+    "group": "19-24h",
+    "n": 11,
+    "total_R": 8.73,
+    "avg_R": 0.794,
+    "win_rate": 0.36
+   },
+   {
+    "group": "6-14h",
+    "n": 14,
+    "total_R": 8.78,
+    "avg_R": 0.627,
+    "win_rate": 0.36
+   }
+  ],
+  "exits": [
+   {
+    "why": "back_to_entry",
+    "n": 8,
+    "total_R": -0.72,
+    "avg_R": -0.09
+   },
+   {
+    "why": "false_break",
+    "n": 1,
+    "total_R": 0.01,
+    "avg_R": 0.012
+   },
+   {
+    "why": "friday",
+    "n": 5,
+    "total_R": 3.74,
+    "avg_R": 0.748
+   },
+   {
+    "why": "sl",
+    "n": 6,
+    "total_R": -1.33,
+    "avg_R": -0.221
+   },
+   {
+    "why": "struct_break",
+    "n": 6,
+    "total_R": -2.92,
+    "avg_R": -0.486
+   },
+   {
+    "why": "tp",
+    "n": 9,
+    "total_R": 22.5,
+    "avg_R": 2.5
+   }
+  ]
+ },
+ "one_at_a_time": [
+  {
+   "param": "be_at",
+   "value": "0.5",
+   "is_v1": false,
+   "total_R": 19.1,
+   "avg_R": 0.546,
+   "max_dd_R": -3.16,
+   "full_losses": 1
+  },
+  {
+   "param": "be_at",
+   "value": "0.6",
+   "is_v1": false,
+   "total_R": 18.79,
+   "avg_R": 0.537,
+   "max_dd_R": -3.16,
+   "full_losses": 1
+  },
+  {
+   "param": "be_at",
+   "value": "0.75",
+   "is_v1": true,
+   "total_R": 21.29,
+   "avg_R": 0.608,
+   "max_dd_R": -3.16,
+   "full_losses": 1
+  },
+  {
+   "param": "be_at",
+   "value": "0.9",
+   "is_v1": false,
+   "total_R": 21.25,
+   "avg_R": 0.607,
+   "max_dd_R": -3.16,
+   "full_losses": 1
+  },
+  {
+   "param": "be_at",
+   "value": "1.0",
+   "is_v1": false,
+   "total_R": 21.27,
+   "avg_R": 0.608,
+   "max_dd_R": -3.21,
+   "full_losses": 1
+  },
+  {
+   "param": "be_at",
+   "value": "1.25",
+   "is_v1": false,
+   "total_R": 21.13,
+   "avg_R": 0.604,
+   "max_dd_R": -3.21,
+   "full_losses": 1
+  },
+  {
+   "param": "be_at",
+   "value": "None",
+   "is_v1": false,
+   "total_R": 21.13,
+   "avg_R": 0.604,
+   "max_dd_R": -3.21,
+   "full_losses": 1
+  },
+  {
+   "param": "tp",
+   "value": "1.5",
+   "is_v1": false,
+   "total_R": 12.33,
+   "avg_R": 0.352,
+   "max_dd_R": -3.16,
+   "full_losses": 1
+  },
+  {
+   "param": "tp",
+   "value": "2.0",
+   "is_v1": false,
+   "total_R": 16.79,
+   "avg_R": 0.48,
+   "max_dd_R": -3.16,
+   "full_losses": 1
+  },
+  {
+   "param": "tp",
+   "value": "2.25",
+   "is_v1": false,
+   "total_R": 19.04,
+   "avg_R": 0.544,
+   "max_dd_R": -3.16,
+   "full_losses": 1
+  },
+  {
+   "param": "tp",
+   "value": "2.5",
+   "is_v1": true,
+   "total_R": 21.29,
+   "avg_R": 0.608,
+   "max_dd_R": -3.16,
+   "full_losses": 1
+  },
+  {
+   "param": "tp",
+   "value": "2.75",
+   "is_v1": false,
+   "total_R": 20.79,
+   "avg_R": 0.594,
+   "max_dd_R": -3.16,
+   "full_losses": 1
+  },
+  {
+   "param": "tp",
+   "value": "3.0",
+   "is_v1": false,
+   "total_R": 22.79,
+   "avg_R": 0.651,
+   "max_dd_R": -3.16,
+   "full_losses": 1
+  },
+  {
+   "param": "tp",
+   "value": "3.5",
+   "is_v1": false,
+   "total_R": 23.45,
+   "avg_R": 0.67,
+   "max_dd_R": -3.16,
+   "full_losses": 1
+  },
+  {
+   "param": "tp",
+   "value": "inf",
+   "is_v1": false,
+   "total_R": 31.13,
+   "avg_R": 0.889,
+   "max_dd_R": -3.16,
+   "full_losses": 1
+  },
+  {
+   "param": "re_at",
+   "value": "None",
+   "is_v1": false,
+   "total_R": 21.39,
+   "avg_R": 0.611,
+   "max_dd_R": -5.32,
+   "full_losses": 3
+  },
+  {
+   "param": "re_at",
+   "value": "0.2",
+   "is_v1": false,
+   "total_R": 19.78,
+   "avg_R": 0.565,
+   "max_dd_R": -3.09,
+   "full_losses": 1
+  },
+  {
+   "param": "re_at",
+   "value": "0.25",
+   "is_v1": false,
+   "total_R": 21.94,
+   "avg_R": 0.627,
+   "max_dd_R": -3.16,
+   "full_losses": 1
+  },
+  {
+   "param": "re_at",
+   "value": "0.3",
+   "is_v1": true,
+   "total_R": 21.29,
+   "avg_R": 0.608,
+   "max_dd_R": -3.16,
+   "full_losses": 1
+  },
+  {
+   "param": "re_at",
+   "value": "0.35",
+   "is_v1": false,
+   "total_R": 21.2,
+   "avg_R": 0.606,
+   "max_dd_R": -3.16,
+   "full_losses": 1
+  },
+  {
+   "param": "re_at",
+   "value": "0.4",
+   "is_v1": false,
+   "total_R": 20.01,
+   "avg_R": 0.572,
+   "max_dd_R": -4.35,
+   "full_losses": 2
+  },
+  {
+   "param": "re_at",
+   "value": "0.5",
+   "is_v1": false,
+   "total_R": 19.04,
+   "avg_R": 0.544,
+   "max_dd_R": -5.32,
+   "full_losses": 3
+  },
+  {
+   "param": "k",
+   "value": "1",
+   "is_v1": true,
+   "total_R": 21.29,
+   "avg_R": 0.608,
+   "max_dd_R": -3.16,
+   "full_losses": 1
+  },
+  {
+   "param": "k",
+   "value": "2",
+   "is_v1": false,
+   "total_R": 20.33,
+   "avg_R": 0.581,
+   "max_dd_R": -3.91,
+   "full_losses": 2
+  },
+  {
+   "param": "k",
+   "value": "3",
+   "is_v1": false,
+   "total_R": 20.33,
+   "avg_R": 0.581,
+   "max_dd_R": -3.91,
+   "full_losses": 2
+  },
+  {
+   "param": "struct_break",
+   "value": "True",
+   "is_v1": true,
+   "total_R": 21.29,
+   "avg_R": 0.608,
+   "max_dd_R": -3.16,
+   "full_losses": 1
+  },
+  {
+   "param": "struct_break",
+   "value": "False",
+   "is_v1": false,
+   "total_R": 19.94,
+   "avg_R": 0.57,
+   "max_dd_R": -4.58,
+   "full_losses": 5
+  },
+  {
+   "param": "false_break",
+   "value": "True",
+   "is_v1": true,
+   "total_R": 21.29,
+   "avg_R": 0.608,
+   "max_dd_R": -3.16,
+   "full_losses": 1
+  },
+  {
+   "param": "false_break",
+   "value": "False",
+   "is_v1": false,
+   "total_R": 20.78,
+   "avg_R": 0.594,
+   "max_dd_R": -3.66,
+   "full_losses": 1
+  },
+  {
+   "param": "friday",
+   "value": "True",
+   "is_v1": true,
+   "total_R": 21.29,
+   "avg_R": 0.608,
+   "max_dd_R": -3.16,
+   "full_losses": 1
+  },
+  {
+   "param": "friday",
+   "value": "False",
+   "is_v1": false,
+   "total_R": 19.78,
+   "avg_R": 0.565,
+   "max_dd_R": -3.16,
+   "full_losses": 1
+  }
+ ],
+ "be_tp_grid": [
+  {
+   "be_at": 0.5,
+   "tp": 2.0,
+   "total_R": 15.1
+  },
+  {
+   "be_at": 0.5,
+   "tp": 2.25,
+   "total_R": 17.1
+  },
+  {
+   "be_at": 0.5,
+   "tp": 2.5,
+   "total_R": 19.1
+  },
+  {
+   "be_at": 0.5,
+   "tp": 2.75,
+   "total_R": 18.35
+  },
+  {
+   "be_at": 0.5,
+   "tp": 3.0,
+   "total_R": 20.1
+  },
+  {
+   "be_at": 0.75,
+   "tp": 2.0,
+   "total_R": 16.79
+  },
+  {
+   "be_at": 0.75,
+   "tp": 2.25,
+   "total_R": 19.04
+  },
+  {
+   "be_at": 0.75,
+   "tp": 2.5,
+   "total_R": 21.29
+  },
+  {
+   "be_at": 0.75,
+   "tp": 2.75,
+   "total_R": 20.79
+  },
+  {
+   "be_at": 0.75,
+   "tp": 3.0,
+   "total_R": 22.79
+  },
+  {
+   "be_at": 1.0,
+   "tp": 2.0,
+   "total_R": 16.77
+  },
+  {
+   "be_at": 1.0,
+   "tp": 2.25,
+   "total_R": 19.02
+  },
+  {
+   "be_at": 1.0,
+   "tp": 2.5,
+   "total_R": 21.27
+  },
+  {
+   "be_at": 1.0,
+   "tp": 2.75,
+   "total_R": 20.77
+  },
+  {
+   "be_at": 1.0,
+   "tp": 3.0,
+   "total_R": 22.77
+  },
+  {
+   "be_at": 1.25,
+   "tp": 2.0,
+   "total_R": 16.63
+  },
+  {
+   "be_at": 1.25,
+   "tp": 2.25,
+   "total_R": 18.88
+  },
+  {
+   "be_at": 1.25,
+   "tp": 2.5,
+   "total_R": 21.13
+  },
+  {
+   "be_at": 1.25,
+   "tp": 2.75,
+   "total_R": 20.63
+  },
+  {
+   "be_at": 1.25,
+   "tp": 3.0,
+   "total_R": 22.63
+  }
+ ],
+ "ablation": [
+  {
+   "name": "bỏ dời hòa vốn",
+   "total_R": 21.13,
+   "contribution_R": 0.16,
+   "max_dd_R": -3.21,
+   "full_losses": 1
+  },
+  {
+   "name": "bỏ TP (giữ tới khi thoát cách khác)",
+   "total_R": 31.13,
+   "contribution_R": -9.84,
+   "max_dd_R": -3.16,
+   "full_losses": 1
+  },
+  {
+   "name": "bỏ thoát quay về entry",
+   "total_R": 21.39,
+   "contribution_R": -0.1,
+   "max_dd_R": -5.32,
+   "full_losses": 3
+  },
+  {
+   "name": "bỏ cắt gãy cấu trúc",
+   "total_R": 19.94,
+   "contribution_R": 1.34,
+   "max_dd_R": -4.58,
+   "full_losses": 5
+  },
+  {
+   "name": "bỏ thoát phá vỡ giả",
+   "total_R": 20.78,
+   "contribution_R": 0.51,
+   "max_dd_R": -3.66,
+   "full_losses": 1
+  },
+  {
+   "name": "bỏ đóng tối thứ Sáu",
+   "total_R": 19.78,
+   "contribution_R": 1.51,
+   "max_dd_R": -3.16,
+   "full_losses": 1
+  },
+  {
+   "name": "bỏ cả 3 kiểu thoát sớm",
+   "total_R": 19.89,
+   "contribution_R": 1.4,
+   "max_dd_R": -6.4,
+   "full_losses": 8
+  }
+ ],
+ "overfit": {
+  "n_configs": 108,
+  "v1_total": 21.29,
+  "best_total": 22.79,
+  "best_cfg": {
+   "be_at": "0.75",
+   "tp": "3.0",
+   "re_at": "0.3",
+   "k": "1",
+   "struct_break": "True"
+  },
+  "median_total": 17.66,
+  "p10_total": 13.13,
+  "worst_total": 11.43,
+  "v1_rank": 11,
+  "share_configs_positive": 1.0,
+  "cv_month_total": 15.45,
+  "cv_month_avg": 0.441,
+  "cv_month_picks": {
+   "2026-05": {
+    "be_at": "0.75",
+    "tp": "3.0",
+    "re_at": "0.3",
+    "k": "1",
+    "struct_break": "True"
+   },
+   "2026-06": {
+    "be_at": "1.0",
+    "tp": "3.0",
+    "re_at": "0.3",
+    "k": "1",
+    "struct_break": "True"
+   },
+   "2026-07": {
+    "be_at": "0.75",
+    "tp": "3.0",
+    "re_at": "0.3",
+    "k": "1",
+    "struct_break": "True"
+   },
+   "2026-08": {
+    "be_at": "1.0",
+    "tp": "2.5",
+    "re_at": "None",
+    "k": "1",
+    "struct_break": "True"
+   },
+   "2026-09": {
+    "be_at": "1.0",
+    "tp": "3.0",
+    "re_at": "0.3",
+    "k": "1",
+    "struct_break": "True"
+   },
+   "2026-10": {
+    "be_at": "1.0",
+    "tp": "2.5",
+    "re_at": "None",
+    "k": "1",
+    "struct_break": "False"
+   },
+   "2026-11": {
+    "be_at": "0.5",
+    "tp": "3.0",
+    "re_at": "0.3",
+    "k": "1",
+    "struct_break": "True"
+   }
+  },
+  "cv_trade_total": 19.7,
+  "cv_trade_avg": 0.563,
+  "oob_avg": 0.5,
+  "oob_p10": 0.114
+ },
+ "execution": [
+  {
+   "name": "v1 (lý tưởng)",
+   "total_R": 21.29,
+   "avg_R": 0.608
+  },
+  {
+   "name": "thoát sớm/thứ Sáu trễ 1 phút",
+   "total_R": 21.15,
+   "avg_R": 0.604
+  },
+  {
+   "name": "thoát sớm/thứ Sáu trễ 5 phút",
+   "total_R": 20.72,
+   "avg_R": 0.592
+  },
+  {
+   "name": "thoát sớm/thứ Sáu trễ 15 phút",
+   "total_R": 21.16,
+   "avg_R": 0.605
+  },
+  {
+   "name": "thoát sớm/thứ Sáu trễ 30 phút",
+   "total_R": 20.86,
+   "avg_R": 0.596
+  },
+  {
+   "name": "ngủ 0h-6h (bỏ quyết định đêm)",
+   "total_R": 20.93,
+   "avg_R": 0.598,
+   "changed": 3
+  },
+  {
+   "name": "ngủ 23h-6h",
+   "total_R": 20.93,
+   "avg_R": 0.598,
+   "changed": 3
+  },
+  {
+   "name": "chi phí 0.02R/lệnh",
+   "total_R": 20.59,
+   "avg_R": 0.588
+  },
+  {
+   "name": "chi phí 0.05R/lệnh",
+   "total_R": 19.54,
+   "avg_R": 0.558
+  },
+  {
+   "name": "chi phí 0.1R/lệnh",
+   "total_R": 17.79,
+   "avg_R": 0.508
+  },
+  {
+   "name": "trượt SL 0.1R, trượt BE 0.05R",
+   "total_R": 20.99,
+   "avg_R": 0.6
+  },
+  {
+   "name": "gộp bi quan: ngủ đêm + trễ 5 phút + trượt SL + chi phí 0.03R",
+   "total_R": 18.9,
+   "avg_R": 0.54,
+   "max_dd_R": -4.23
+  }
+ ],
+ "concurrency": {
+  "max_open_same_time": 2,
+  "max_dd_by_exit_order": -3.16,
+  "worst_day_R": -1.2,
+  "best_day_R": 5.0,
+  "days_traded": 29,
+  "hold_h_median": 21.5,
+  "hold_h_p90": 58.2,
+  "hold_h_max": 67.3
+ },
+ "compare": [
+  {
+   "name": "Thực tế (anh quản lý tay)",
+   "total_R": 21.29,
+   "avg_R": 0.608,
+   "max_dd_R": -2.86,
+   "full_losses": 0,
+   "v1_minus_R": -0.0,
+   "p_v1_better": 0.501
+  },
+  {
+   "name": "Phần V nguyên văn (bản 04/11)",
+   "total_R": 11.76,
+   "avg_R": 0.336,
+   "max_dd_R": -6.07,
+   "full_losses": 7,
+   "v1_minus_R": 9.53,
+   "p_v1_better": 1.0
+  },
+  {
+   "name": "Hòa vốn +0.75R, TP 2.5R, không thoát sớm",
+   "total_R": 19.89,
+   "avg_R": 0.568,
+   "max_dd_R": -6.4,
+   "full_losses": 8,
+   "v1_minus_R": 1.4,
+   "p_v1_better": 0.688
+  },
+  {
+   "name": "Chỉ SL 1R / TP 2.5R, không quản lý",
+   "total_R": 16.75,
+   "avg_R": 0.478,
+   "max_dd_R": -8.56,
+   "full_losses": 12,
+   "v1_minus_R": 4.54,
+   "p_v1_better": 0.85
+  },
+  {
+   "name": "Chỉ SL 1R / TP 2R, không quản lý",
+   "total_R": 12.78,
+   "avg_R": 0.365,
+   "max_dd_R": -8.56,
+   "full_losses": 12,
+   "v1_minus_R": 8.51,
+   "p_v1_better": 0.968
+  }
+ ],
+ "random_entries": {
+  "same_dir": {
+   "avg_R": 0.226,
+   "total_p50": 7.94,
+   "total_p95": 15.79,
+   "total_max": 19.49,
+   "p_value": 0.0,
+   "win_rate": 0.322,
+   "full_loss_rate": 0.124
+  },
+  "rand_dir": {
+   "avg_R": 0.072,
+   "total_p50": 2.03,
+   "total_p95": 10.45,
+   "total_max": 14.77,
+   "p_value": 0.0,
+   "win_rate": 0.269,
+   "full_loss_rate": 0.133
+  }
+ },
+ "vs_actual": {
+  "metrics_actual": {
+   "n": 35,
+   "total_R": 21.29,
+   "avg_R": 0.608,
+   "median_R": 0.07,
+   "std_R": 1.02,
+   "win_rate": 0.514,
+   "be_rate": 0.257,
+   "loss_rate": 0.229,
+   "avg_win_R": 1.34,
+   "avg_loss_R": -0.38,
+   "payoff": 3.54,
+   "profit_factor": 7.97,
+   "sqn": 3.53,
+   "max_dd_R": -2.86,
+   "recovery_factor": 7.45,
+   "longest_loss_streak": 4,
+   "longest_no_win_streak": 11,
+   "longest_underwater_trades": 11,
+   "full_losses": 0,
+   "worst_R": -0.77,
+   "best_R": 2.78,
+   "skew": 0.71,
+   "top1_share": 0.131,
+   "top3_share": 0.332,
+   "top5_share": 0.528
+  },
+  "metrics_v1": {
+   "n": 35,
+   "total_R": 21.29,
+   "avg_R": 0.608,
+   "median_R": 0.0,
+   "std_R": 1.22,
+   "win_rate": 0.4,
+   "be_rate": 0.257,
+   "loss_rate": 0.343,
+   "avg_win_R": 1.87,
+   "avg_loss_R": -0.41,
+   "payoff": 4.62,
+   "profit_factor": 5.39,
+   "sqn": 2.96,
+   "max_dd_R": -3.16,
+   "recovery_factor": 6.74,
+   "longest_loss_streak": 6,
+   "longest_no_win_streak": 12,
+   "longest_underwater_trades": 13,
+   "full_losses": 1,
+   "worst_R": -1.0,
+   "best_R": 2.5,
+   "skew": 0.73,
+   "top1_share": 0.117,
+   "top3_share": 0.352,
+   "top5_share": 0.587
+  },
+  "total_diff": -0.0,
+  "same": 9,
+  "v1_better": 13,
+  "actual_better": 13,
+  "v1_better_sum": 7.03,
+  "actual_better_sum": 6.77,
+  "p_v1_better": 0.5,
+  "diff_ci90": [
+   -6.25,
+   6.55
+  ],
+  "corr": 0.837,
+  "hold_h_median": {
+   "actual": 16.2,
+   "v1": 21.5
+  },
+  "hold_h_total": {
+   "actual": 714.0,
+   "v1": 866.0
+  },
+  "max_lead_v1": 0.83,
+  "max_lead_actual": 2.46,
+  "groups": [
+   {
+    "cause": "Giống nhau (lệch ≤ 0.1R)",
+    "n": 9,
+    "actual_R": -0.62,
+    "v1_R": -0.88,
+    "v1_minus_actual": -0.26,
+    "v1_better": 0,
+    "actual_better": 0
+   },
+   {
+    "cause": "Anh chốt quanh 2R, v1 chạy tới TP 2.5R",
+    "n": 7,
+    "actual_R": 14.22,
+    "v1_R": 17.5,
+    "v1_minus_actual": 3.28,
+    "v1_better": 7,
+    "actual_better": 0
+   },
+   {
+    "cause": "Anh giữ quá 2.5R",
+    "n": 1,
+    "actual_R": 2.78,
+    "v1_R": 2.5,
+    "v1_minus_actual": -0.28,
+    "v1_better": 0,
+    "actual_better": 1
+   },
+   {
+    "cause": "Anh dời hòa vốn sớm rồi bị quét, v1 giữ tới TP",
+    "n": 1,
+    "actual_R": 0.04,
+    "v1_R": 2.5,
+    "v1_minus_actual": 2.46,
+    "v1_better": 1,
+    "actual_better": 0
+   },
+   {
+    "cause": "v1 bị quét ở hòa vốn, anh chốt lời tay trước đó",
+    "n": 3,
+    "actual_R": 1.21,
+    "v1_R": -0.33,
+    "v1_minus_actual": -1.54,
+    "v1_better": 0,
+    "actual_better": 3
+   },
+   {
+    "cause": "v1 thoát sớm, anh giữ và lệnh chạm TP",
+    "n": 1,
+    "actual_R": 2.14,
+    "v1_R": -0.01,
+    "v1_minus_actual": -2.15,
+    "v1_better": 0,
+    "actual_better": 1
+   },
+   {
+    "cause": "v1 đóng tối thứ Sáu, anh đóng lúc khác",
+    "n": 4,
+    "actual_R": 2.83,
+    "v1_R": 3.1,
+    "v1_minus_actual": 0.27,
+    "v1_better": 3,
+    "actual_better": 1
+   },
+   {
+    "cause": "Trước hòa vốn: anh cắt tay, v1 cắt theo quy tắc",
+    "n": 9,
+    "actual_R": -1.31,
+    "v1_R": -3.09,
+    "v1_minus_actual": -1.78,
+    "v1_better": 2,
+    "actual_better": 7
+   }
+  ],
+  "monthly": [
+   {
+    "month": "2026-05",
+    "n": 3,
+    "actual_R": 4.05,
+    "v1_R": 2.72
+   },
+   {
+    "month": "2026-06",
+    "n": 4,
+    "actual_R": 4.23,
+    "v1_R": 5.16
+   },
+   {
+    "month": "2026-07",
+    "n": 6,
+    "actual_R": 6.1,
+    "v1_R": 6.25
+   },
+   {
+    "month": "2026-08",
+    "n": 5,
+    "actual_R": 4.16,
+    "v1_R": 4.66
+   },
+   {
+    "month": "2026-09",
+    "n": 2,
+    "actual_R": 0.72,
+    "v1_R": -0.05
+   },
+   {
+    "month": "2026-10",
+    "n": 12,
+    "actual_R": -0.01,
+    "v1_R": -1.4
+   },
+   {
+    "month": "2026-11",
+    "n": 3,
+    "actual_R": 2.05,
+    "v1_R": 3.96
+   }
+  ],
+  "trades": [
+   {
+    "date": "2026-05-14 10:59",
+    "symbol": "XAUUSD",
+    "dir": "Sell",
+    "actual_R": 2.07,
+    "actual_exit": "tp",
+    "actual_h": 25.5,
+    "v1_R": 2.5,
+    "v1_why": "tp",
+    "v1_h": 28.5,
+    "diff": 0.43,
+    "cause": "Anh chốt quanh 2R, v1 chạy tới TP 2.5R"
+   },
+   {
+    "date": "2026-05-22 18:30",
+    "symbol": "XAUUSD",
+    "dir": "Sell",
+    "actual_R": -0.16,
+    "actual_exit": "manual",
+    "actual_h": 4.5,
+    "v1_R": 0.23,
+    "v1_why": "friday",
+    "v1_h": 3.5,
+    "diff": 0.39,
+    "cause": "v1 đóng tối thứ Sáu, anh đóng lúc khác"
+   },
+   {
+    "date": "2026-05-26 19:12",
+    "symbol": "XAUUSD",
+    "dir": "Sell",
+    "actual_R": 2.14,
+    "actual_exit": "tp",
+    "actual_h": 25.3,
+    "v1_R": -0.01,
+    "v1_why": "back_to_entry",
+    "v1_h": 10.8,
+    "diff": -2.15,
+    "cause": "v1 thoát sớm, anh giữ và lệnh chạm TP"
+   },
+   {
+    "date": "2026-06-01 09:03",
+    "symbol": "BTCUSD",
+    "dir": "Sell",
+    "actual_R": 2.1,
+    "actual_exit": "manual",
+    "actual_h": 11.9,
+    "v1_R": 2.5,
+    "v1_why": "tp",
+    "v1_h": 13.4,
+    "diff": 0.4,
+    "cause": "Anh chốt quanh 2R, v1 chạy tới TP 2.5R"
+   },
+   {
+    "date": "2026-06-12 17:38",
+    "symbol": "BTCUSD",
+    "dir": "Buy",
+    "actual_R": 0.03,
+    "actual_exit": "manual",
+    "actual_h": 7.6,
+    "v1_R": 0.16,
+    "v1_why": "friday",
+    "v1_h": 4.3,
+    "diff": 0.13,
+    "cause": "v1 đóng tối thứ Sáu, anh đóng lúc khác"
+   },
+   {
+    "date": "2026-06-29 17:00",
+    "symbol": "USDJPY",
+    "dir": "Buy",
+    "actual_R": 2.02,
+    "actual_exit": "manual",
+    "actual_h": 29.7,
+    "v1_R": 2.5,
+    "v1_why": "tp",
+    "v1_h": 41.2,
+    "diff": 0.48,
+    "cause": "Anh chốt quanh 2R, v1 chạy tới TP 2.5R"
+   },
+   {
+    "date": "2026-06-30 21:07",
+    "symbol": "BTCUSD",
+    "dir": "Sell",
+    "actual_R": 0.07,
+    "actual_exit": "manual",
+    "actual_h": 11.5,
+    "v1_R": 0.0,
+    "v1_why": "sl",
+    "v1_h": 12.4,
+    "diff": -0.07,
+    "cause": "Giống nhau (lệch ≤ 0.1R)"
+   },
+   {
+    "date": "2026-07-02 12:02",
+    "symbol": "BTCUSD",
+    "dir": "Buy",
+    "actual_R": 0.56,
+    "actual_exit": "manual",
+    "actual_h": 33.1,
+    "v1_R": 0.63,
+    "v1_why": "friday",
+    "v1_h": 34.0,
+    "diff": 0.07,
+    "cause": "Giống nhau (lệch ≤ 0.1R)"
+   },
+   {
+    "date": "2026-07-02 14:17",
+    "symbol": "BTCUSD",
+    "dir": "Buy",
+    "actual_R": 1.15,
+    "actual_exit": "manual",
+    "actual_h": 30.9,
+    "v1_R": 1.25,
+    "v1_why": "friday",
+    "v1_h": 31.7,
+    "diff": 0.1,
+    "cause": "v1 đóng tối thứ Sáu, anh đóng lúc khác"
+   },
+   {
+    "date": "2026-07-13 11:08",
+    "symbol": "XAUUSD",
+    "dir": "Sell",
+    "actual_R": 0.34,
+    "actual_exit": "manual",
+    "actual_h": 31.7,
+    "v1_R": -0.33,
+    "v1_why": "sl",
+    "v1_h": 32.4,
+    "diff": -0.67,
+    "cause": "v1 bị quét ở hòa vốn, anh chốt lời tay trước đó"
+   },
+   {
+    "date": "2026-07-16 22:51",
+    "symbol": "USDJPY",
+    "dir": "Buy",
+    "actual_R": -0.05,
+    "actual_exit": "manual",
+    "actual_h": 23.1,
+    "v1_R": -0.31,
+    "v1_why": "struct_break",
+    "v1_h": 15.1,
+    "diff": -0.26,
+    "cause": "Trước hòa vốn: anh cắt tay, v1 cắt theo quy tắc"
+   },
+   {
+    "date": "2026-07-20 23:21",
+    "symbol": "USDJPY",
+    "dir": "Buy",
+    "actual_R": 2.03,
+    "actual_exit": "manual",
+    "actual_h": 64.2,
+    "v1_R": 2.5,
+    "v1_why": "tp",
+    "v1_h": 67.3,
+    "diff": 0.47,
+    "cause": "Anh chốt quanh 2R, v1 chạy tới TP 2.5R"
+   },
+   {
+    "date": "2026-07-20 23:26",
+    "symbol": "USDJPY",
+    "dir": "Buy",
+    "actual_R": 2.06,
+    "actual_exit": "manual",
+    "actual_h": 64.1,
+    "v1_R": 2.5,
+    "v1_why": "tp",
+    "v1_h": 67.2,
+    "diff": 0.44,
+    "cause": "Anh chốt quanh 2R, v1 chạy tới TP 2.5R"
+   },
+   {
+    "date": "2026-08-03 06:06",
+    "symbol": "BTCUSD",
+    "dir": "Sell",
+    "actual_R": 0.11,
+    "actual_exit": "manual",
+    "actual_h": 14.8,
+    "v1_R": -0.29,
+    "v1_why": "back_to_entry",
+    "v1_h": 15.9,
+    "diff": -0.4,
+    "cause": "Trước hòa vốn: anh cắt tay, v1 cắt theo quy tắc"
+   },
+   {
+    "date": "2026-08-05 09:05",
+    "symbol": "XAUUSD",
+    "dir": "Buy",
+    "actual_R": 1.78,
+    "actual_exit": "manual",
+    "actual_h": 16.2,
+    "v1_R": 2.5,
+    "v1_why": "tp",
+    "v1_h": 57.0,
+    "diff": 0.72,
+    "cause": "Anh chốt quanh 2R, v1 chạy tới TP 2.5R"
+   },
+   {
+    "date": "2026-08-10 08:22",
+    "symbol": "BTCUSD",
+    "dir": "Buy",
+    "actual_R": 0.08,
+    "actual_exit": "manual",
+    "actual_h": 8.2,
+    "v1_R": -0.04,
+    "v1_why": "back_to_entry",
+    "v1_h": 2.6,
+    "diff": -0.12,
+    "cause": "Trước hòa vốn: anh cắt tay, v1 cắt theo quy tắc"
+   },
+   {
+    "date": "2026-08-12 23:55",
+    "symbol": "BTCUSD",
+    "dir": "Sell",
+    "actual_R": 0.05,
+    "actual_exit": "manual",
+    "actual_h": 26.2,
+    "v1_R": -0.01,
+    "v1_why": "back_to_entry",
+    "v1_h": 30.1,
+    "diff": -0.06,
+    "cause": "Giống nhau (lệch ≤ 0.1R)"
+   },
+   {
+    "date": "2026-08-18 23:12",
+    "symbol": "BTCUSD",
+    "dir": "Buy",
+    "actual_R": 2.15,
+    "actual_exit": "manual",
+    "actual_h": 23.2,
+    "v1_R": 2.5,
+    "v1_why": "tp",
+    "v1_h": 23.2,
+    "diff": 0.35,
+    "cause": "Anh chốt quanh 2R, v1 chạy tới TP 2.5R"
+   },
+   {
+    "date": "2026-09-23 20:02",
+    "symbol": "XAUUSD",
+    "dir": "Sell",
+    "actual_R": 0.67,
+    "actual_exit": "manual",
+    "actual_h": 19.4,
+    "v1_R": 0.0,
+    "v1_why": "sl",
+    "v1_h": 45.2,
+    "diff": -0.67,
+    "cause": "v1 bị quét ở hòa vốn, anh chốt lời tay trước đó"
+   },
+   {
+    "date": "2026-09-30 11:15",
+    "symbol": "USDJPY",
+    "dir": "Sell",
+    "actual_R": 0.04,
+    "actual_exit": "manual",
+    "actual_h": 9.9,
+    "v1_R": -0.05,
+    "v1_why": "back_to_entry",
+    "v1_h": 4.7,
+    "diff": -0.1,
+    "cause": "Giống nhau (lệch ≤ 0.1R)"
+   },
+   {
+    "date": "2026-10-05 19:53",
+    "symbol": "USDJPY",
+    "dir": "Buy",
+    "actual_R": 0.01,
+    "actual_exit": "manual",
+    "actual_h": 0.3,
+    "v1_R": -0.38,
+    "v1_why": "struct_break",
+    "v1_h": 23.1,
+    "diff": -0.39,
+    "cause": "Trước hòa vốn: anh cắt tay, v1 cắt theo quy tắc"
+   },
+   {
+    "date": "2026-10-06 09:04",
+    "symbol": "XAUUSD",
+    "dir": "Sell",
+    "actual_R": -0.06,
+    "actual_exit": "manual",
+    "actual_h": 4.9,
+    "v1_R": -0.03,
+    "v1_why": "back_to_entry",
+    "v1_h": 0.9,
+    "diff": 0.03,
+    "cause": "Giống nhau (lệch ≤ 0.1R)"
+   },
+   {
+    "date": "2026-10-07 21:36",
+    "symbol": "XAUUSD",
+    "dir": "Sell",
+    "actual_R": -0.53,
+    "actual_exit": "manual",
+    "actual_h": 10.4,
+    "v1_R": -0.56,
+    "v1_why": "struct_break",
+    "v1_h": 11.4,
+    "diff": -0.04,
+    "cause": "Giống nhau (lệch ≤ 0.1R)"
+   },
+   {
+    "date": "2026-10-09 01:09",
+    "symbol": "USDJPY",
+    "dir": "Sell",
+    "actual_R": -0.47,
+    "actual_exit": "manual",
+    "actual_h": 5.8,
+    "v1_R": -0.47,
+    "v1_why": "struct_break",
+    "v1_h": 5.8,
+    "diff": 0.0,
+    "cause": "Giống nhau (lệch ≤ 0.1R)"
+   },
+   {
+    "date": "2026-10-09 01:11",
+    "symbol": "USDJPY",
+    "dir": "Sell",
+    "actual_R": -0.32,
+    "actual_exit": "manual",
+    "actual_h": 9.1,
+    "v1_R": -0.39,
+    "v1_why": "struct_break",
+    "v1_h": 5.8,
+    "diff": -0.08,
+    "cause": "Giống nhau (lệch ≤ 0.1R)"
+   },
+   {
+    "date": "2026-10-12 14:53",
+    "symbol": "USDJPY",
+    "dir": "Buy",
+    "actual_R": 0.01,
+    "actual_exit": "manual",
+    "actual_h": 16.2,
+    "v1_R": -0.2,
+    "v1_why": "back_to_entry",
+    "v1_h": 59.1,
+    "diff": -0.22,
+    "cause": "Trước hòa vốn: anh cắt tay, v1 cắt theo quy tắc"
+   },
+   {
+    "date": "2026-10-15 01:14",
+    "symbol": "USDJPY",
+    "dir": "Buy",
+    "actual_R": -0.77,
+    "actual_exit": "manual",
+    "actual_h": 5.6,
+    "v1_R": -1.0,
+    "v1_why": "sl",
+    "v1_h": 6.0,
+    "diff": -0.23,
+    "cause": "Trước hòa vốn: anh cắt tay, v1 cắt theo quy tắc"
+   },
+   {
+    "date": "2026-10-16 11:00",
+    "symbol": "USDJPY",
+    "dir": "Sell",
+    "actual_R": -0.33,
+    "actual_exit": "manual",
+    "actual_h": 4.0,
+    "v1_R": -0.07,
+    "v1_why": "back_to_entry",
+    "v1_h": 11.0,
+    "diff": 0.26,
+    "cause": "Trước hòa vốn: anh cắt tay, v1 cắt theo quy tắc"
+   },
+   {
+    "date": "2026-10-19 09:52",
+    "symbol": "BTCUSD",
+    "dir": "Buy",
+    "actual_R": -0.39,
+    "actual_exit": "manual",
+    "actual_h": 14.4,
+    "v1_R": 0.01,
+    "v1_why": "false_break",
+    "v1_h": 5.1,
+    "diff": 0.41,
+    "cause": "Trước hòa vốn: anh cắt tay, v1 cắt theo quy tắc"
+   },
+   {
+    "date": "2026-10-21 07:04",
+    "symbol": "BTCUSD",
+    "dir": "Buy",
+    "actual_R": 0.03,
+    "actual_exit": "manual",
+    "actual_h": 26.2,
+    "v1_R": 0.0,
+    "v1_why": "sl",
+    "v1_h": 26.2,
+    "diff": -0.03,
+    "cause": "Giống nhau (lệch ≤ 0.1R)"
+   },
+   {
+    "date": "2026-10-21 20:06",
+    "symbol": "USDJPY",
+    "dir": "Sell",
+    "actual_R": 2.78,
+    "actual_exit": "manual",
+    "actual_h": 34.7,
+    "v1_R": 2.5,
+    "v1_why": "tp",
+    "v1_h": 33.5,
+    "diff": -0.28,
+    "cause": "Anh giữ quá 2.5R"
+   },
+   {
+    "date": "2026-10-27 14:58",
+    "symbol": "XAUUSD",
+    "dir": "Sell",
+    "actual_R": 0.02,
+    "actual_exit": "manual",
+    "actual_h": 1.6,
+    "v1_R": -0.8,
+    "v1_why": "struct_break",
+    "v1_h": 5.0,
+    "diff": -0.83,
+    "cause": "Trước hòa vốn: anh cắt tay, v1 cắt theo quy tắc"
+   },
+   {
+    "date": "2026-11-11 07:27",
+    "symbol": "USDJPY",
+    "dir": "Buy",
+    "actual_R": 1.81,
+    "actual_exit": "manual",
+    "actual_h": 53.9,
+    "v1_R": 1.46,
+    "v1_why": "friday",
+    "v1_h": 62.5,
+    "diff": -0.35,
+    "cause": "v1 đóng tối thứ Sáu, anh đóng lúc khác"
+   },
+   {
+    "date": "2026-11-19 10:15",
+    "symbol": "USDJPY",
+    "dir": "Buy",
+    "actual_R": 0.2,
+    "actual_exit": "manual",
+    "actual_h": 21.3,
+    "v1_R": 0.0,
+    "v1_why": "sl",
+    "v1_h": 21.5,
+    "diff": -0.2,
+    "cause": "v1 bị quét ở hòa vốn, anh chốt lời tay trước đó"
+   },
+   {
+    "date": "2026-11-30 14:29",
+    "symbol": "USDJPY",
+    "dir": "Buy",
+    "actual_R": 0.04,
+    "actual_exit": "sl",
+    "actual_h": 24.3,
+    "v1_R": 2.5,
+    "v1_why": "tp",
+    "v1_h": 48.6,
+    "diff": 2.46,
+    "cause": "Anh dời hòa vốn sớm rồi bị quét, v1 giữ tới TP"
+   }
+  ]
+ },
+ "sl_tp": {
+  "tp_runup": [
+   {
+    "trade": "14/05 10:59 XAUUSD",
+    "peak_R": 3.31,
+    "exit_no_tp": "friday",
+    "R_no_tp": 2.27
+   },
+   {
+    "trade": "01/06 09:03 BTCUSD",
+    "peak_R": 13.39,
+    "exit_no_tp": "open_end",
+    "R_no_tp": 10.65
+   },
+   {
+    "trade": "29/06 17:00 USDJPY",
+    "peak_R": 2.63,
+    "exit_no_tp": "sl",
+    "R_no_tp": 0.0
+   },
+   {
+    "trade": "20/07 23:21 USDJPY",
+    "peak_R": 3.34,
+    "exit_no_tp": "friday",
+    "R_no_tp": 2.81
+   },
+   {
+    "trade": "20/07 23:26 USDJPY",
+    "peak_R": 3.39,
+    "exit_no_tp": "friday",
+    "R_no_tp": 2.85
+   },
+   {
+    "trade": "05/08 09:05 XAUUSD",
+    "peak_R": 3.07,
+    "exit_no_tp": "friday",
+    "R_no_tp": 2.73
+   },
+   {
+    "trade": "18/08 23:12 BTCUSD",
+    "peak_R": 7.55,
+    "exit_no_tp": "friday",
+    "R_no_tp": 6.45
+   },
+   {
+    "trade": "21/10 20:06 USDJPY",
+    "peak_R": 3.63,
+    "exit_no_tp": "friday",
+    "R_no_tp": 2.24
+   },
+   {
+    "trade": "30/11 14:29 USDJPY",
+    "peak_R": 3.6,
+    "exit_no_tp": "open_end",
+    "R_no_tp": 2.34
+   }
+  ],
+  "winner_mae": [
+   {
+    "trade": "14/05 10:59 XAUUSD",
+    "mae_R": -0.9
+   },
+   {
+    "trade": "01/06 09:03 BTCUSD",
+    "mae_R": -0.767
+   },
+   {
+    "trade": "29/06 17:00 USDJPY",
+    "mae_R": -0.222
+   },
+   {
+    "trade": "20/07 23:21 USDJPY",
+    "mae_R": -0.305
+   },
+   {
+    "trade": "20/07 23:26 USDJPY",
+    "mae_R": -0.314
+   },
+   {
+    "trade": "05/08 09:05 XAUUSD",
+    "mae_R": -0.034
+   },
+   {
+    "trade": "18/08 23:12 BTCUSD",
+    "mae_R": -0.305
+   },
+   {
+    "trade": "21/10 20:06 USDJPY",
+    "mae_R": -0.837
+   },
+   {
+    "trade": "30/11 14:29 USDJPY",
+    "mae_R": -0.44
+   }
+  ],
+  "grid": [
+   {
+    "sl": 1.0,
+    "tp": 2.0,
+    "total_R": 16.79,
+    "avg_R": 0.48,
+    "win_rate": 0.4,
+    "tp_hits": 9,
+    "full_losses": 1,
+    "max_dd_R": -3.16,
+    "open_end": 0,
+    "p_better_than_v1": 0.0
+   },
+   {
+    "sl": 1.0,
+    "tp": 2.5,
+    "total_R": 21.29,
+    "avg_R": 0.608,
+    "win_rate": 0.4,
+    "tp_hits": 9,
+    "full_losses": 1,
+    "max_dd_R": -3.16,
+    "open_end": 0,
+    "p_better_than_v1": 0.0
+   },
+   {
+    "sl": 1.0,
+    "tp": 3.0,
+    "total_R": 22.79,
+    "avg_R": 0.651,
+    "win_rate": 0.37,
+    "tp_hits": 8,
+    "full_losses": 1,
+    "max_dd_R": -3.16,
+    "open_end": 0,
+    "p_better_than_v1": 0.699
+   },
+   {
+    "sl": 1.0,
+    "tp": 3.5,
+    "total_R": 23.45,
+    "avg_R": 0.67,
+    "win_rate": 0.37,
+    "tp_hits": 4,
+    "full_losses": 1,
+    "max_dd_R": -3.16,
+    "open_end": 0,
+    "p_better_than_v1": 0.763
+   },
+   {
+    "sl": 1.0,
+    "tp": 4.0,
+    "total_R": 22.03,
+    "avg_R": 0.629,
+    "win_rate": 0.37,
+    "tp_hits": 2,
+    "full_losses": 1,
+    "max_dd_R": -3.16,
+    "open_end": 1,
+    "p_better_than_v1": 0.6
+   },
+   {
+    "sl": 1.0,
+    "tp": 5.0,
+    "total_R": 24.03,
+    "avg_R": 0.687,
+    "win_rate": 0.37,
+    "tp_hits": 2,
+    "full_losses": 1,
+    "max_dd_R": -3.16,
+    "open_end": 1,
+    "p_better_than_v1": 0.742
+   },
+   {
+    "sl": 1.0,
+    "tp": "giữ giá (2.50)",
+    "total_R": 21.29,
+    "avg_R": 0.608,
+    "win_rate": 0.4,
+    "tp_hits": 9,
+    "full_losses": 1,
+    "max_dd_R": -3.16,
+    "open_end": 0,
+    "p_better_than_v1": 0.0
+   },
+   {
+    "sl": 0.9,
+    "tp": 2.0,
+    "total_R": 16.72,
+    "avg_R": 0.478,
+    "win_rate": 0.4,
+    "tp_hits": 10,
+    "full_losses": 2,
+    "max_dd_R": -3.72,
+    "open_end": 0,
+    "p_better_than_v1": 0.001
+   },
+   {
+    "sl": 0.9,
+    "tp": 2.5,
+    "total_R": 20.84,
+    "avg_R": 0.595,
+    "win_rate": 0.4,
+    "tp_hits": 9,
+    "full_losses": 2,
+    "max_dd_R": -3.72,
+    "open_end": 0,
+    "p_better_than_v1": 0.152
+   },
+   {
+    "sl": 0.9,
+    "tp": 3.0,
+    "total_R": 22.34,
+    "avg_R": 0.638,
+    "win_rate": 0.37,
+    "tp_hits": 8,
+    "full_losses": 2,
+    "max_dd_R": -3.72,
+    "open_end": 0,
+    "p_better_than_v1": 0.678
+   },
+   {
+    "sl": 0.9,
+    "tp": 3.5,
+    "total_R": 25.86,
+    "avg_R": 0.739,
+    "win_rate": 0.37,
+    "tp_hits": 7,
+    "full_losses": 2,
+    "max_dd_R": -3.72,
+    "open_end": 0,
+    "p_better_than_v1": 0.893
+   },
+   {
+    "sl": 0.9,
+    "tp": 4.0,
+    "total_R": 26.18,
+    "avg_R": 0.748,
+    "win_rate": 0.37,
+    "tp_hits": 4,
+    "full_losses": 2,
+    "max_dd_R": -3.72,
+    "open_end": 0,
+    "p_better_than_v1": 0.894
+   },
+   {
+    "sl": 0.9,
+    "tp": 5.0,
+    "total_R": 25.27,
+    "avg_R": 0.722,
+    "win_rate": 0.37,
+    "tp_hits": 2,
+    "full_losses": 2,
+    "max_dd_R": -3.72,
+    "open_end": 1,
+    "p_better_than_v1": 0.82
+   },
+   {
+    "sl": 0.9,
+    "tp": "giữ giá (2.78)",
+    "total_R": 23.34,
+    "avg_R": 0.667,
+    "win_rate": 0.4,
+    "tp_hits": 9,
+    "full_losses": 2,
+    "max_dd_R": -3.72,
+    "open_end": 0,
+    "p_better_than_v1": 0.989
+   },
+   {
+    "sl": 0.8,
+    "tp": 2.0,
+    "total_R": 9.67,
+    "avg_R": 0.276,
+    "win_rate": 0.31,
+    "tp_hits": 7,
+    "full_losses": 3,
+    "max_dd_R": -4.83,
+    "open_end": 0,
+    "p_better_than_v1": 0.003
+   },
+   {
+    "sl": 0.8,
+    "tp": 2.5,
+    "total_R": 12.49,
+    "avg_R": 0.357,
+    "win_rate": 0.31,
+    "tp_hits": 6,
+    "full_losses": 3,
+    "max_dd_R": -4.83,
+    "open_end": 0,
+    "p_better_than_v1": 0.036
+   },
+   {
+    "sl": 0.8,
+    "tp": 3.0,
+    "total_R": 15.49,
+    "avg_R": 0.443,
+    "win_rate": 0.31,
+    "tp_hits": 6,
+    "full_losses": 3,
+    "max_dd_R": -4.83,
+    "open_end": 0,
+    "p_better_than_v1": 0.158
+   },
+   {
+    "sl": 0.8,
+    "tp": 3.5,
+    "total_R": 14.99,
+    "avg_R": 0.428,
+    "win_rate": 0.29,
+    "tp_hits": 5,
+    "full_losses": 3,
+    "max_dd_R": -4.83,
+    "open_end": 0,
+    "p_better_than_v1": 0.165
+   },
+   {
+    "sl": 0.8,
+    "tp": 4.0,
+    "total_R": 16.9,
+    "avg_R": 0.483,
+    "win_rate": 0.29,
+    "tp_hits": 4,
+    "full_losses": 3,
+    "max_dd_R": -4.83,
+    "open_end": 0,
+    "p_better_than_v1": 0.271
+   },
+   {
+    "sl": 0.8,
+    "tp": 5.0,
+    "total_R": 17.98,
+    "avg_R": 0.514,
+    "win_rate": 0.29,
+    "tp_hits": 2,
+    "full_losses": 3,
+    "max_dd_R": -4.83,
+    "open_end": 0,
+    "p_better_than_v1": 0.334
+   },
+   {
+    "sl": 0.8,
+    "tp": "giữ giá (3.12)",
+    "total_R": 16.24,
+    "avg_R": 0.464,
+    "win_rate": 0.31,
+    "tp_hits": 6,
+    "full_losses": 3,
+    "max_dd_R": -4.83,
+    "open_end": 0,
+    "p_better_than_v1": 0.198
+   },
+   {
+    "sl": 0.75,
+    "tp": 2.0,
+    "total_R": 7.03,
+    "avg_R": 0.201,
+    "win_rate": 0.29,
+    "tp_hits": 6,
+    "full_losses": 4,
+    "max_dd_R": -4.55,
+    "open_end": 0,
+    "p_better_than_v1": 0.002
+   },
+   {
+    "sl": 0.75,
+    "tp": 2.5,
+    "total_R": 10.03,
+    "avg_R": 0.287,
+    "win_rate": 0.29,
+    "tp_hits": 6,
+    "full_losses": 4,
+    "max_dd_R": -4.55,
+    "open_end": 0,
+    "p_better_than_v1": 0.027
+   },
+   {
+    "sl": 0.75,
+    "tp": 3.0,
+    "total_R": 11.97,
+    "avg_R": 0.342,
+    "win_rate": 0.29,
+    "tp_hits": 5,
+    "full_losses": 4,
+    "max_dd_R": -4.55,
+    "open_end": 0,
+    "p_better_than_v1": 0.064
+   },
+   {
+    "sl": 0.75,
+    "tp": 3.5,
+    "total_R": 14.47,
+    "avg_R": 0.414,
+    "win_rate": 0.29,
+    "tp_hits": 5,
+    "full_losses": 4,
+    "max_dd_R": -4.55,
+    "open_end": 0,
+    "p_better_than_v1": 0.159
+   },
+   {
+    "sl": 0.75,
+    "tp": 4.0,
+    "total_R": 12.97,
+    "avg_R": 0.371,
+    "win_rate": 0.26,
+    "tp_hits": 4,
+    "full_losses": 4,
+    "max_dd_R": -4.55,
+    "open_end": 0,
+    "p_better_than_v1": 0.131
+   },
+   {
+    "sl": 0.75,
+    "tp": 5.0,
+    "total_R": 13.16,
+    "avg_R": 0.376,
+    "win_rate": 0.26,
+    "tp_hits": 1,
+    "full_losses": 4,
+    "max_dd_R": -4.55,
+    "open_end": 0,
+    "p_better_than_v1": 0.143
+   },
+   {
+    "sl": 0.75,
+    "tp": "giữ giá (3.33)",
+    "total_R": 13.64,
+    "avg_R": 0.39,
+    "win_rate": 0.29,
+    "tp_hits": 5,
+    "full_losses": 4,
+    "max_dd_R": -4.55,
+    "open_end": 0,
+    "p_better_than_v1": 0.127
+   },
+   {
+    "sl": 0.7,
+    "tp": 2.0,
+    "total_R": 7.34,
+    "avg_R": 0.21,
+    "win_rate": 0.29,
+    "tp_hits": 6,
+    "full_losses": 5,
+    "max_dd_R": -5.19,
+    "open_end": 0,
+    "p_better_than_v1": 0.004
+   },
+   {
+    "sl": 0.7,
+    "tp": 2.5,
+    "total_R": 10.34,
+    "avg_R": 0.295,
+    "win_rate": 0.29,
+    "tp_hits": 6,
+    "full_losses": 5,
+    "max_dd_R": -5.19,
+    "open_end": 0,
+    "p_better_than_v1": 0.034
+   },
+   {
+    "sl": 0.7,
+    "tp": 3.0,
+    "total_R": 12.42,
+    "avg_R": 0.355,
+    "win_rate": 0.29,
+    "tp_hits": 5,
+    "full_losses": 5,
+    "max_dd_R": -5.19,
+    "open_end": 0,
+    "p_better_than_v1": 0.08
+   },
+   {
+    "sl": 0.7,
+    "tp": 3.5,
+    "total_R": 14.92,
+    "avg_R": 0.426,
+    "win_rate": 0.29,
+    "tp_hits": 5,
+    "full_losses": 5,
+    "max_dd_R": -5.19,
+    "open_end": 0,
+    "p_better_than_v1": 0.185
+   },
+   {
+    "sl": 0.7,
+    "tp": 4.0,
+    "total_R": 13.42,
+    "avg_R": 0.383,
+    "win_rate": 0.26,
+    "tp_hits": 4,
+    "full_losses": 5,
+    "max_dd_R": -5.19,
+    "open_end": 0,
+    "p_better_than_v1": 0.156
+   },
+   {
+    "sl": 0.7,
+    "tp": 5.0,
+    "total_R": 14.41,
+    "avg_R": 0.412,
+    "win_rate": 0.26,
+    "tp_hits": 1,
+    "full_losses": 5,
+    "max_dd_R": -5.19,
+    "open_end": 0,
+    "p_better_than_v1": 0.195
+   },
+   {
+    "sl": 0.7,
+    "tp": "giữ giá (3.57)",
+    "total_R": 15.28,
+    "avg_R": 0.436,
+    "win_rate": 0.29,
+    "tp_hits": 5,
+    "full_losses": 5,
+    "max_dd_R": -5.19,
+    "open_end": 0,
+    "p_better_than_v1": 0.202
+   },
+   {
+    "sl": 0.6,
+    "tp": 2.0,
+    "total_R": 6.66,
+    "avg_R": 0.19,
+    "win_rate": 0.29,
+    "tp_hits": 7,
+    "full_losses": 6,
+    "max_dd_R": -5.72,
+    "open_end": 0,
+    "p_better_than_v1": 0.004
+   },
+   {
+    "sl": 0.6,
+    "tp": 2.5,
+    "total_R": 9.75,
+    "avg_R": 0.278,
+    "win_rate": 0.29,
+    "tp_hits": 6,
+    "full_losses": 6,
+    "max_dd_R": -5.72,
+    "open_end": 0,
+    "p_better_than_v1": 0.027
+   },
+   {
+    "sl": 0.6,
+    "tp": 3.0,
+    "total_R": 12.75,
+    "avg_R": 0.364,
+    "win_rate": 0.29,
+    "tp_hits": 6,
+    "full_losses": 6,
+    "max_dd_R": -5.72,
+    "open_end": 0,
+    "p_better_than_v1": 0.1
+   },
+   {
+    "sl": 0.6,
+    "tp": 3.5,
+    "total_R": 14.67,
+    "avg_R": 0.419,
+    "win_rate": 0.29,
+    "tp_hits": 5,
+    "full_losses": 6,
+    "max_dd_R": -5.72,
+    "open_end": 0,
+    "p_better_than_v1": 0.175
+   },
+   {
+    "sl": 0.6,
+    "tp": 4.0,
+    "total_R": 17.17,
+    "avg_R": 0.491,
+    "win_rate": 0.29,
+    "tp_hits": 5,
+    "full_losses": 6,
+    "max_dd_R": -5.72,
+    "open_end": 0,
+    "p_better_than_v1": 0.302
+   },
+   {
+    "sl": 0.6,
+    "tp": 5.0,
+    "total_R": 17.17,
+    "avg_R": 0.491,
+    "win_rate": 0.26,
+    "tp_hits": 4,
+    "full_losses": 6,
+    "max_dd_R": -5.72,
+    "open_end": 0,
+    "p_better_than_v1": 0.32
+   },
+   {
+    "sl": 0.6,
+    "tp": "giữ giá (4.17)",
+    "total_R": 18.01,
+    "avg_R": 0.514,
+    "win_rate": 0.29,
+    "tp_hits": 5,
+    "full_losses": 6,
+    "max_dd_R": -5.72,
+    "open_end": 0,
+    "p_better_than_v1": 0.355
+   },
+   {
+    "sl": 0.5,
+    "tp": 2.0,
+    "total_R": 5.75,
+    "avg_R": 0.164,
+    "win_rate": 0.29,
+    "tp_hits": 7,
+    "full_losses": 7,
+    "max_dd_R": -7.42,
+    "open_end": 0,
+    "p_better_than_v1": 0.012
+   },
+   {
+    "sl": 0.5,
+    "tp": 2.5,
+    "total_R": 6.75,
+    "avg_R": 0.193,
+    "win_rate": 0.26,
+    "tp_hits": 6,
+    "full_losses": 7,
+    "max_dd_R": -7.42,
+    "open_end": 0,
+    "p_better_than_v1": 0.011
+   },
+   {
+    "sl": 0.5,
+    "tp": 3.0,
+    "total_R": 9.26,
+    "avg_R": 0.265,
+    "win_rate": 0.26,
+    "tp_hits": 5,
+    "full_losses": 7,
+    "max_dd_R": -7.42,
+    "open_end": 0,
+    "p_better_than_v1": 0.048
+   },
+   {
+    "sl": 0.5,
+    "tp": 3.5,
+    "total_R": 11.76,
+    "avg_R": 0.336,
+    "win_rate": 0.26,
+    "tp_hits": 5,
+    "full_losses": 7,
+    "max_dd_R": -7.42,
+    "open_end": 0,
+    "p_better_than_v1": 0.114
+   },
+   {
+    "sl": 0.5,
+    "tp": 4.0,
+    "total_R": 13.17,
+    "avg_R": 0.376,
+    "win_rate": 0.26,
+    "tp_hits": 4,
+    "full_losses": 7,
+    "max_dd_R": -7.42,
+    "open_end": 0,
+    "p_better_than_v1": 0.163
+   },
+   {
+    "sl": 0.5,
+    "tp": 5.0,
+    "total_R": 17.17,
+    "avg_R": 0.491,
+    "win_rate": 0.26,
+    "tp_hits": 4,
+    "full_losses": 7,
+    "max_dd_R": -7.42,
+    "open_end": 0,
+    "p_better_than_v1": 0.324
+   },
+   {
+    "sl": 0.5,
+    "tp": "giữ giá (5.00)",
+    "total_R": 17.17,
+    "avg_R": 0.491,
+    "win_rate": 0.26,
+    "tp_hits": 4,
+    "full_losses": 7,
+    "max_dd_R": -7.42,
+    "open_end": 0,
+    "p_better_than_v1": 0.332
+   }
+  ],
+  "cliff": [
+   {
+    "sl": 1.0,
+    "tp_2.5": 21.29,
+    "tp_same_price": 21.29,
+    "tp_3.5": 23.45
+   },
+   {
+    "sl": 0.95,
+    "tp_2.5": 20.83,
+    "tp_same_price": 22.02,
+    "tp_3.5": 24.6
+   },
+   {
+    "sl": 0.92,
+    "tp_2.5": 20.84,
+    "tp_same_price": 22.8,
+    "tp_3.5": 25.81
+   },
+   {
+    "sl": 0.9,
+    "tp_2.5": 20.84,
+    "tp_same_price": 23.34,
+    "tp_3.5": 25.86
+   },
+   {
+    "sl": 0.899,
+    "tp_2.5": 17.33,
+    "tp_same_price": 19.58,
+    "tp_3.5": 21.37
+   },
+   {
+    "sl": 0.89,
+    "tp_2.5": 17.33,
+    "tp_same_price": 19.8,
+    "tp_3.5": 21.39
+   },
+   {
+    "sl": 0.88,
+    "tp_2.5": 18.14,
+    "tp_same_price": 20.87,
+    "tp_3.5": 22.24
+   },
+   {
+    "sl": 0.85,
+    "tp_2.5": 18.56,
+    "tp_same_price": 22.09,
+    "tp_3.5": 23.06
+   },
+   {
+    "sl": 0.83,
+    "tp_2.5": 14.97,
+    "tp_same_price": 18.56,
+    "tp_3.5": 18.47
+   },
+   {
+    "sl": 0.8,
+    "tp_2.5": 12.49,
+    "tp_same_price": 16.24,
+    "tp_3.5": 14.99
+   }
+  ],
+  "cv_month": {
+   "tp_only": 21.03,
+   "sl_only": 23.34,
+   "all": 22.27
+  }
+ },
+ "trades": [
+  {
+   "date": "2026-05-14 10:59",
+   "symbol": "XAUUSD",
+   "dir": "Sell",
+   "R_v1": 2.5,
+   "why": "tp",
+   "hold_h": 28.5,
+   "R_actual": 2.07
+  },
+  {
+   "date": "2026-05-22 18:30",
+   "symbol": "XAUUSD",
+   "dir": "Sell",
+   "R_v1": 0.23,
+   "why": "friday",
+   "hold_h": 3.5,
+   "R_actual": -0.16
+  },
+  {
+   "date": "2026-05-26 19:12",
+   "symbol": "XAUUSD",
+   "dir": "Sell",
+   "R_v1": -0.01,
+   "why": "back_to_entry",
+   "hold_h": 10.8,
+   "R_actual": 2.14
+  },
+  {
+   "date": "2026-06-01 09:03",
+   "symbol": "BTCUSD",
+   "dir": "Sell",
+   "R_v1": 2.5,
+   "why": "tp",
+   "hold_h": 13.4,
+   "R_actual": 2.1
+  },
+  {
+   "date": "2026-06-12 17:38",
+   "symbol": "BTCUSD",
+   "dir": "Buy",
+   "R_v1": 0.16,
+   "why": "friday",
+   "hold_h": 4.3,
+   "R_actual": 0.03
+  },
+  {
+   "date": "2026-06-29 17:00",
+   "symbol": "USDJPY",
+   "dir": "Buy",
+   "R_v1": 2.5,
+   "why": "tp",
+   "hold_h": 41.2,
+   "R_actual": 2.02
+  },
+  {
+   "date": "2026-06-30 21:07",
+   "symbol": "BTCUSD",
+   "dir": "Sell",
+   "R_v1": 0.0,
+   "why": "sl",
+   "hold_h": 12.4,
+   "R_actual": 0.07
+  },
+  {
+   "date": "2026-07-02 12:02",
+   "symbol": "BTCUSD",
+   "dir": "Buy",
+   "R_v1": 0.63,
+   "why": "friday",
+   "hold_h": 34.0,
+   "R_actual": 0.56
+  },
+  {
+   "date": "2026-07-02 14:17",
+   "symbol": "BTCUSD",
+   "dir": "Buy",
+   "R_v1": 1.25,
+   "why": "friday",
+   "hold_h": 31.7,
+   "R_actual": 1.15
+  },
+  {
+   "date": "2026-07-13 11:08",
+   "symbol": "XAUUSD",
+   "dir": "Sell",
+   "R_v1": -0.33,
+   "why": "sl",
+   "hold_h": 32.4,
+   "R_actual": 0.34
+  },
+  {
+   "date": "2026-07-16 22:51",
+   "symbol": "USDJPY",
+   "dir": "Buy",
+   "R_v1": -0.31,
+   "why": "struct_break",
+   "hold_h": 15.1,
+   "R_actual": -0.05
+  },
+  {
+   "date": "2026-07-20 23:21",
+   "symbol": "USDJPY",
+   "dir": "Buy",
+   "R_v1": 2.5,
+   "why": "tp",
+   "hold_h": 67.3,
+   "R_actual": 2.03
+  },
+  {
+   "date": "2026-07-20 23:26",
+   "symbol": "USDJPY",
+   "dir": "Buy",
+   "R_v1": 2.5,
+   "why": "tp",
+   "hold_h": 67.2,
+   "R_actual": 2.06
+  },
+  {
+   "date": "2026-08-03 06:06",
+   "symbol": "BTCUSD",
+   "dir": "Sell",
+   "R_v1": -0.29,
+   "why": "back_to_entry",
+   "hold_h": 15.9,
+   "R_actual": 0.11
+  },
+  {
+   "date": "2026-08-05 09:05",
+   "symbol": "XAUUSD",
+   "dir": "Buy",
+   "R_v1": 2.5,
+   "why": "tp",
+   "hold_h": 57.0,
+   "R_actual": 1.78
+  },
+  {
+   "date": "2026-08-10 08:22",
+   "symbol": "BTCUSD",
+   "dir": "Buy",
+   "R_v1": -0.04,
+   "why": "back_to_entry",
+   "hold_h": 2.6,
+   "R_actual": 0.08
+  },
+  {
+   "date": "2026-08-12 23:55",
+   "symbol": "BTCUSD",
+   "dir": "Sell",
+   "R_v1": -0.01,
+   "why": "back_to_entry",
+   "hold_h": 30.1,
+   "R_actual": 0.05
+  },
+  {
+   "date": "2026-08-18 23:12",
+   "symbol": "BTCUSD",
+   "dir": "Buy",
+   "R_v1": 2.5,
+   "why": "tp",
+   "hold_h": 23.2,
+   "R_actual": 2.15
+  },
+  {
+   "date": "2026-09-23 20:02",
+   "symbol": "XAUUSD",
+   "dir": "Sell",
+   "R_v1": 0.0,
+   "why": "sl",
+   "hold_h": 45.2,
+   "R_actual": 0.67
+  },
+  {
+   "date": "2026-09-30 11:15",
+   "symbol": "USDJPY",
+   "dir": "Sell",
+   "R_v1": -0.05,
+   "why": "back_to_entry",
+   "hold_h": 4.7,
+   "R_actual": 0.04
+  },
+  {
+   "date": "2026-10-05 19:53",
+   "symbol": "USDJPY",
+   "dir": "Buy",
+   "R_v1": -0.38,
+   "why": "struct_break",
+   "hold_h": 23.1,
+   "R_actual": 0.01
+  },
+  {
+   "date": "2026-10-06 09:04",
+   "symbol": "XAUUSD",
+   "dir": "Sell",
+   "R_v1": -0.03,
+   "why": "back_to_entry",
+   "hold_h": 0.9,
+   "R_actual": -0.06
+  },
+  {
+   "date": "2026-10-07 21:36",
+   "symbol": "XAUUSD",
+   "dir": "Sell",
+   "R_v1": -0.56,
+   "why": "struct_break",
+   "hold_h": 11.4,
+   "R_actual": -0.53
+  },
+  {
+   "date": "2026-10-09 01:09",
+   "symbol": "USDJPY",
+   "dir": "Sell",
+   "R_v1": -0.47,
+   "why": "struct_break",
+   "hold_h": 5.8,
+   "R_actual": -0.47
+  },
+  {
+   "date": "2026-10-09 01:11",
+   "symbol": "USDJPY",
+   "dir": "Sell",
+   "R_v1": -0.39,
+   "why": "struct_break",
+   "hold_h": 5.8,
+   "R_actual": -0.32
+  },
+  {
+   "date": "2026-10-12 14:53",
+   "symbol": "USDJPY",
+   "dir": "Buy",
+   "R_v1": -0.2,
+   "why": "back_to_entry",
+   "hold_h": 59.1,
+   "R_actual": 0.01
+  },
+  {
+   "date": "2026-10-15 01:14",
+   "symbol": "USDJPY",
+   "dir": "Buy",
+   "R_v1": -1.0,
+   "why": "sl",
+   "hold_h": 6.0,
+   "R_actual": -0.77
+  },
+  {
+   "date": "2026-10-16 11:00",
+   "symbol": "USDJPY",
+   "dir": "Sell",
+   "R_v1": -0.07,
+   "why": "back_to_entry",
+   "hold_h": 11.0,
+   "R_actual": -0.33
+  },
+  {
+   "date": "2026-10-19 09:52",
+   "symbol": "BTCUSD",
+   "dir": "Buy",
+   "R_v1": 0.01,
+   "why": "false_break",
+   "hold_h": 5.1,
+   "R_actual": -0.39
+  },
+  {
+   "date": "2026-10-21 07:04",
+   "symbol": "BTCUSD",
+   "dir": "Buy",
+   "R_v1": 0.0,
+   "why": "sl",
+   "hold_h": 26.2,
+   "R_actual": 0.03
+  },
+  {
+   "date": "2026-10-21 20:06",
+   "symbol": "USDJPY",
+   "dir": "Sell",
+   "R_v1": 2.5,
+   "why": "tp",
+   "hold_h": 33.5,
+   "R_actual": 2.78
+  },
+  {
+   "date": "2026-10-27 14:58",
+   "symbol": "XAUUSD",
+   "dir": "Sell",
+   "R_v1": -0.8,
+   "why": "struct_break",
+   "hold_h": 5.0,
+   "R_actual": 0.02
+  },
+  {
+   "date": "2026-11-11 07:27",
+   "symbol": "USDJPY",
+   "dir": "Buy",
+   "R_v1": 1.46,
+   "why": "friday",
+   "hold_h": 62.5,
+   "R_actual": 1.81
+  },
+  {
+   "date": "2026-11-19 10:15",
+   "symbol": "USDJPY",
+   "dir": "Buy",
+   "R_v1": 0.0,
+   "why": "sl",
+   "hold_h": 21.5,
+   "R_actual": 0.2
+  },
+  {
+   "date": "2026-11-30 14:29",
+   "symbol": "USDJPY",
+   "dir": "Buy",
+   "R_v1": 2.5,
+   "why": "tp",
+   "hold_h": 48.6,
+   "R_actual": 0.04
+  }
+ ]
+}

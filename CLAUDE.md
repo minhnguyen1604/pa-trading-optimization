@@ -79,6 +79,16 @@ Token gắn với hồ sơ người dùng, nên một token đọc được mọ
 - Kết luận hiện tại (12/2026, nến 72 giờ): không quy tắc cơ học nào vượt cách người dùng quản lý bằng tay. Đóng tay đóng góp khoảng +10.4R (cắt sớm đúng 14/15 lệnh có kết quả rõ). Từ 08/05/2026 không lệnh nào lỗ đủ 1R. Người dùng có quy tắc dời SL về entry khi lãi +0.5R; chỉ 3 lần bị quét ở hòa vốn, 2 lần sau đó giá chạy tới TP (ví dụ USDJPY 30/11). Mẫu còn quá nhỏ để đổi quy tắc.
 - Khi thử quy tắc chồng lên cách quản lý thật (phát lại `sltp_changes`): chỉ ép đóng ở giờ đóng thật với lệnh `exit_type == manual`. Ép cả lệnh thoát bằng SL/TP sẽ che mất tác động của việc đổi SL (lỗi này từng làm em kết luận sai rằng hoãn dời hòa vốn không có tác dụng). Ước lượng cũ bằng MAE/MFE (dời hòa vốn ở +0.5R → +20R) **sai** và đã bị bỏ. Đừng dùng MAE/MFE để mô phỏng nữa.
 
+## Đánh giá v1 (`evaluate.py`, `BAO_CAO_V1.md`)
+
+- Phạm vi (08/12/2026): quản lý lệnh **tạm chốt theo v1**, không tối ưu tiếp. Cùng ngày người dùng bắt đầu **đánh giá tiêu chí vào lệnh** (Phần I–IV), chỉ trên 35 lệnh XAUUSD/BTCUSD/USDJPY (đã bỏ GBPUSD, US100).
+- `python entry_sheet.py` tạo `tradingrules&journal/tieu_chi_vao_lenh_v1.xlsx`: mỗi lệnh 1 dòng, 70 cột. Cột vàng người dùng điền từ biểu đồ, cột xám em điền từ dữ liệu, cột trắng là công thức tự chấm Đạt/Trượt. Sheet "Kết quả" (ẩn) có R thực tế và R theo v1. **Không chạy `--force` khi file đã có dữ liệu người dùng điền.** Định nghĩa cột (kèm câu chữ quy tắc) nằm trong `COLS` của script. Công thức đã kiểm bằng Excel COM trên máy (không có LibreOffice): 910/910 ô khớp với bản Python. Excel trên máy không có TEXTJOIN, nên đừng dùng hàm Excel 365.
+- Việc tiếp theo: người dùng điền thử 5 lệnh. Cần tải nến H1/H4/D1 (`python ftmo.py candles --htf ...`, cần token) rồi viết `--update` để điền giá đóng nến phá vỡ và các cột EMA25 (dương = EMA nằm phía sau theo hướng lệnh). EMA khung lớn hơn khung mô hình tính theo giá hiện tại của nến đang chạy.
+
+- `python evaluate.py` chạy mọi phép đánh giá v1 (thống kê, Monte Carlo, FTMO, độ nhạy, bỏ từng thành phần, 108 biến thể + kiểm định chéo, vào lệnh ngẫu nhiên, trễ/ngủ đêm/chi phí) và ghi ra `output/v1_evaluation.json`. Báo cáo viết tay ở `BAO_CAO_V1.md` (tóm tắt ở QUESTIONS.md C12). Khi dữ liệu thay đổi, chạy lại rồi cập nhật báo cáo.
+- `simulate_v(skip_vn_hours=...)` bỏ qua quyết định thoát sớm ở nến H1 đóng cửa trong giờ ngủ, dùng để mô phỏng ngủ đêm. Mặc định `None` nên không đổi kết quả cũ.
+- Kết luận (07/12/2026): lợi thế đến từ điểm vào (vào ngẫu nhiên + v1 ≈ 0.07R/lệnh). Kỳ vọng thực tế khoảng 0.45–0.55R/lệnh. Toàn bộ lãi nằm ở các lệnh chạm TP. 08/12: rút ngắn SL không được (3 lệnh thắng lớn âm tới −0.77…−0.90R; SL 90% chỉ đẹp nhờ XAUUSD 14/05 sống sót cách 0.0003R). TP > 2.5R chưa chắc hơn (kiểm định chéo +21.03R so với v1 +21.29R); theo dõi TP 3R bằng `sl_tp.tp_runup`. So với quản lý tay: tổng bằng nhau, v1 hơn nhờ TP 2.5R/hòa vốn +0.75R, anh hơn ở giai đoạn trước hòa vốn (BAO_CAO_V1.md mục 14–15).
+
 ## Câu hỏi nghiên cứu (`QUESTIONS.md`)
 
 Người dùng muốn **lưu lại mọi câu hỏi phân tích của họ** (thực thi lệnh, dời SL, cắt sớm, cỡ mẫu, tư duy) vào `QUESTIONS.md` để đối chiếu với bộ quy tắc trong `tradingrules&journal/`. Mỗi khi trả lời một câu hỏi phân tích mới, hãy thêm vào đúng phần, ghi ngày và số liệu. Nếu dữ liệu thay đổi làm câu trả lời cũ sai, hãy cập nhật lại. Câu hỏi chưa tính thì để ở mục "đang mở".
@@ -86,7 +96,7 @@ Người dùng muốn **lưu lại mọi câu hỏi phân tích của họ** (th
 ## Bộ quy tắc và journal (`tradingrules&journal/`)
 
 - `BỘ QUY TẮC GIAO DỊCH NGOẠI HỐI - CFD v1.docx` (07/12/2026) là **bản quy tắc mới nhất (v1)**: chỉ khác bản 04/11 ở Phần V (quản lý lệnh theo `V1` trong `backtest.py`) và Phần VI (bỏ hẳn mục giới hạn số lệnh trong ngày; mục 8 cũ thành mục 7). Bản cũ `BỘ QUY TẮC GIAO DỊCH NGOẠI HỐI - CFD.docx` (04/11/2026) giữ lại để đối chiếu: 3 setup, chỉ H1/H4, Phần V quản lý lệnh. `TRADING RULES AND JOURNAL.pptx` (08/09/2026): slide 2–9 là rule cũ, slide 10–70 là journal 16/02 → 08/09/2026. Đọc chữ bằng cách giải nén XML (`python -I -X utf8`), không cần thư viện.
-- Metadata của file Office có họ tên người dùng (`dc:creator`, `cp:lastModifiedBy`). Mỗi lần người dùng lưu lại file thì tên quay lại. **Trước khi commit, xóa trống 2 trường này trong `docProps/core.xml`** (repo public).
+- Metadata của file Office có họ tên người dùng (`dc:creator`, `cp:lastModifiedBy`). Mỗi lần người dùng lưu lại file thì tên quay lại. **Trước khi commit, xóa trống 2 trường này trong `docProps/core.xml`** (repo public). File `.xlsx` cũng vậy: sau khi người dùng lưu bằng Excel thì tên quay lại.
 
 ## Quyết định 05/12/2026: quản lý lệnh hoàn toàn cơ học
 
