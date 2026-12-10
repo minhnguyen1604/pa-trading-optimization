@@ -2,6 +2,8 @@
 
 Chạy lại: `python evaluate.py`. Số liệu gốc ở `output/v1_evaluation.json`. Mọi con số tính bằng R, không dùng tiền.
 
+> **Cập nhật 10/12/2026:** v1 thêm quy tắc "giá chạm +2R thì dời SL lên +0.9R" (mục 16). Trên 35 lệnh quy tắc này không làm đổi kết quả lệnh nào, nên mọi con số ở mục 1–14 vẫn đúng. Các bảng có TP xa hơn 2.5R ở mục 6 và 15 được tính trước khi có quy tắc này; mục 16 ghi lại phần thay đổi.
+
 ## 0. Vì sao chỉ có 35 lệnh
 
 | Bước | Số lệnh |
@@ -470,3 +472,43 @@ Rút SL ngắn hơn khoảng 0.77R là mất cả 3 lệnh này.
 - **Không nên rút ngắn SL.** Khoảng SL hiện tại vừa đủ để giữ được 3 lệnh lớn từng âm tới −0.77 đến −0.90R. Mọi phương án SL ngắn hơn hoặc kém rõ, hoặc chỉ tốt hơn nhờ may ở đúng 1 lệnh.
 - **Chưa nên đẩy TP xa hơn 2.5R.** TP 3R là ứng viên đáng theo dõi nhất (8/9 lệnh lên được 3R). Nhưng lợi thế chỉ +1.5R, dựa trên 1 lệnh, và kiểm định chéo không thấy cải thiện.
 - **Cách kiểm tra lại sau này:** không cần anh ghi chép thêm gì. Mỗi lần crawl lệnh mới, `python evaluate.py` sẽ tự đo xem lệnh chạm 2.5R có lên tiếp được 3R hay 3.5R không (mục `tp_runup`). Sau 30–50 lệnh mới, nếu tỷ lệ lên được 3R vẫn khoảng 8/9 thì có cơ sở để đổi TP lên 3R.
+
+## 16. Thêm quy tắc "lãi +2R thì dời SL lên +0.9R" (10/12/2026)
+
+**Quy tắc:** giá chạm +2R (chỉ cần chạm) thì dời SL lên +0.9R. Áp dụng từ nến M1 kế tiếp, giống cách dời hòa vốn. Trong code là `lock_at=2.0`, `lock_to=0.9` trong `V1`.
+
+**Vì sao thêm:** anh hỏi các lệnh thắng 2.5R có lệnh nào chạm 2R rồi quay về 1R không. Kiểm tra trên nến M1:
+- 9 lệnh chạm 2R thì cả 9 đều đi tiếp tới TP 2.5R.
+- Sau khi chạm 2R, lệnh lùi sâu nhất là USDJPY 21/10, về **+1.10R**. Các lệnh khác đều giữ trên +1.3R.
+- Không có lệnh nào chạm 2R mà không tới TP.
+
+**Kết quả trên 35 lệnh:** vẫn **+21.29R**, không lệnh nào đổi kết quả. Đã đối chiếu với bản mô phỏng độc lập (tính bằng giá) ở ngưỡng 2R, 1.2R và 1R: khớp từng lệnh.
+
+**Đổi ngưỡng thì sao:**
+
+| Ngưỡng dời | SL dời lên | Tổng R | Số lệnh bị đóng ở mức dời |
+|---|---|---|---|
+| +1.5R | +0.9R | 15.93 | 4 |
+| +1.8R | +0.9R | 21.29 | 0 |
+| **+2R (v1)** | **+0.9R** | **21.29** | 0 |
+| +2.2R | +0.9R | 21.29 | 0 |
+| +2R | +0.5R / +1.0R | 21.29 | 0 |
+| +2R | +1.5R | 16.29 | 5 |
+
+- Dời từ +1.8R trở lên, hoặc dời SL lên tối đa +1R: không đổi gì trên mẫu này.
+- Dời sớm (ở +1.5R) hoặc dời SL lên quá cao (+1.5R): mất 5–5.4R, vì các lệnh thắng thường lùi về khoảng +1.3–1.75R trước khi lên TP.
+- Mức +2R → +0.9R nằm giữa vùng an toàn, cách mức lùi sâu nhất (+1.10R) khoảng 0.2R.
+
+**Khi TP xa hơn 2.5R** (bổ sung cho mục 15.2):
+
+| TP | Không có quy tắc | Có quy tắc +2R → +0.9R |
+|---|---|---|
+| 2.5R (v1) | 21.29 | 21.29 |
+| 3.0R | 22.79 | 23.69 |
+| 3.5R | 23.45 | 24.35 |
+| 4.0R | 22.03 | 22.93 |
+| 5.0R | 24.03 | 24.93 |
+
+Với TP từ 3R trở lên, quy tắc cứu được đúng 1 lệnh: USDJPY 29/06 lên +2.63R rồi quay về entry, nay đóng ở +0.9R thay vì 0R. Quy tắc này làm việc đẩy TP lên 3R bớt rủi ro hơn, nhưng kết luận ở mục 15.4 vẫn giữ: chờ thêm 30–50 lệnh rồi mới xét.
+
+**Lưu ý:** trên mẫu này quy tắc chưa kích hoạt lần nào, nên chưa có bằng chứng nó làm tăng R. Tác dụng của nó là chặn trường hợp lệnh đã lãi 2R quay ngược về hòa vốn.
