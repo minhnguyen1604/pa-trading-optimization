@@ -654,6 +654,7 @@ Hàm `simulate_v(..., re_at=x, re_level=y, re_mode="h1"|"touch")`. Chạy trên 
 **Bản v1 hiện tại** (`V1` trong `backtest.py`):
 1. SL gốc 1R, TP 2.5R, đặt ngay khi vào lệnh.
 2. Giá chạm +0.75R → dời SL về entry. Từ lúc này không đóng tay nữa.
+   - Giá chạm +2R → dời SL lên +0.9R (thêm 10/12/2026; trên 35 lệnh chưa làm đổi kết quả lệnh nào: 9 lệnh chạm 2R đều lên TP, lùi sâu nhất về +1.10R).
 3. Trước khi về hòa vốn, có 3 trường hợp đóng sớm (xét trên nến H1):
    - **Quay về entry:** lệnh đã lãi ≥ +0.3R, sau đó có nến H1 đóng cửa ≤ entry → đóng ở giá đóng nến.
    - **Gãy cấu trúc:** cần đủ 3 điều kiện:

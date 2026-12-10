@@ -292,8 +292,11 @@ ALLOWED = ("XAUUSD", "BTCUSD", "USDJPY")   # Phan VI
 # v1 (07/12/2026): hoa von +0.75R, TP 2.5R, dong toi thu Sau; cat gay cau truc xet tu luc vao lenh toi khi ve hoa von
 # (bo dieu kien "chua tung lai +0.1R"), dinh/day = fractal 3 nen (k=1); da lai >= +0.3R ma nen H1 dong cua
 # <= entry (truoc khi ve hoa von) thi dong. Bo quy tac Phan VI "lenh thu 2 trong ngay chi khi lenh 1 da hoa von".
-V1_NAME = "v1: hòa vốn +0.75R, TP 2.5R, cắt gãy cấu trúc (fractal 3 nến), lãi ≥+0.3R rồi H1 đóng dưới entry thì đóng"
-V1 = {"be_at": 0.75, "tp": 2.5, "sb_peak": INF, "k": 1, "re_at": 0.3, "re_level": 0.0, "re_mode": "h1"}
+# 10/12/2026: lai +2R thi doi SL len +0.9R (lock_at / lock_to).
+V1_NAME = ("v1: hòa vốn +0.75R, lãi +2R dời SL lên +0.9R, TP 2.5R, cắt gãy cấu trúc (fractal 3 nến), "
+           "lãi ≥+0.3R rồi H1 đóng dưới entry thì đóng")
+V1 = {"be_at": 0.75, "tp": 2.5, "sb_peak": INF, "k": 1, "re_at": 0.3, "re_level": 0.0, "re_mode": "h1",
+      "lock_at": 2.0, "lock_to": 0.9}
 
 
 def _h1(p: Path_):
@@ -319,12 +322,14 @@ def simulate_v(p: Path_, *, tp: float = 2.0, be_at: float | None = 0.5, be_lock:
                false_break: bool = True, struct_break: bool = True, friday: bool = True, sl: float = -1.0,
                k: int = 2, fb_level: str = "fractal", engulf: str = "body", sb_peak: float = 0.1,
                re_at: float | None = None, re_level: float = 0.0, re_mode: str = "h1",
+               lock_at: float | None = None, lock_to: float = 0.0,
                skip_vn_hours: frozenset | None = None) -> dict:
     """Phan V: TP co dinh, SL goc -1R, doi SL ve be_lock khi cham be_at (hieu luc tu nen M1 ke tiep),
     2 kieu thoat som tren H1 khi SL chua doi, dong truoc 22h thu Sau gio VN.
     sb_peak: cat gay cau truc chi khi dinh tu luc vao lenh < sb_peak (Phan V: 0.1R; INF = toi khi doi SL).
     re_at: "lai roi quay ve entry thi dong" (chi khi SL chua ve hoa von): da lai >= re_at R ma gia quay ve <= re_level R.
       re_mode="h1": dong khi nen H1 DONG CUA <= re_level (dong o gia dong nen); "touch": cham la dong (= dat SL o re_level).
+    lock_at: da lai >= lock_at R thi doi SL len lock_to R (hieu luc tu nen M1 ke tiep, giong doi hoa von).
     skip_vn_hours: gio VN (0-23) cua thoi diem dong nen H1 ma nguoi giao dich dang ngu -> khong xet thoat som o nen do."""
     last, ho, hh, hl, hc = _h1(p)
     is_last = np.full(len(p.t), -1)
@@ -357,6 +362,8 @@ def simulate_v(p: Path_, *, tp: float = 2.0, be_at: float | None = 0.5, be_lock:
         peak, worst = max(peak, b), min(worst, w)
         if be_at is not None and peak >= be_at and not moved:
             s, moved = max(s, be_lock), True
+        if lock_at is not None and peak >= lock_at:
+            s, moved = max(s, lock_to), True
         if re_at is not None and re_mode == "touch" and peak >= re_at and not moved:
             s = max(s, re_level)
         j = is_last[i]
