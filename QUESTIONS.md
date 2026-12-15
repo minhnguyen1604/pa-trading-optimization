@@ -850,3 +850,78 @@ Chi tiết: [BAO_CAO_V1.md](BAO_CAO_V1.md) mục 15. Cách tính: SL mới = f �
 
 Câu hỏi đang mở (từ C14):
 - [ ] Sau 30–50 lệnh mới: lệnh chạm 2.5R có còn ~8/9 lần lên được 3R không? Nếu có thì xét đổi TP lên 3R.
+
+### C15. Hỏi đáp chi tiết các luật thoát sớm của v1, lấy ví dụ lệnh USDJPY 30/11 (15/12/2026)
+
+Đối chiếu với code `simulate_v` trong `backtest.py` (tham số V1). Giờ ghi theo giờ VN; giờ máy chủ MT5 = giờ VN − 5 tiếng (mùa đông).
+
+**1. Đỉnh/đáy fractal (dùng cho phá vỡ giả và gãy cấu trúc)**
+- Fractal 3 nến H1:
+  - Đỉnh: nến giữa có râu cao hơn nến liền trước, và nến liền sau không cao hơn (bằng vẫn tính).
+  - Đáy: làm ngược lại.
+- Chỉ được coi là đỉnh/đáy khi nến thứ 3 đã đóng cửa.
+- Luôn dùng đỉnh/đáy xác nhận gần nhất. Có đỉnh/đáy mới thì thay cái cũ, kể cả khi đỉnh mới thấp hơn (hoặc đáy mới cao hơn).
+- **Chỉ tính các nến từ lúc vào lệnh trở đi.** Nến đầu tiên là nến H1 chứa phút vào lệnh. Đỉnh/đáy sớm nhất được xác nhận khi nến H1 thứ 3 đóng cửa, nên trong 2–3 giờ đầu chưa thể có phá vỡ giả hay gãy cấu trúc.
+- File quy tắc docx: mục gãy cấu trúc ghi rõ "hình thành sau khi vào lệnh", còn mục phá vỡ giả chưa ghi. Backtest tính cả hai theo "sau khi vào lệnh".
+
+**2. Nến nhấn chìm ngược chiều**
+- Chỉ xét thân nến, râu không tính.
+- Với lệnh Mua, nến nhấn chìm ngược chiều phải là nến giảm, có giá mở ≥ đỉnh thân nến trước và giá đóng ≤ đáy thân nến trước.
+- Màu nến trước không quan trọng. Giá bằng nhau vẫn tính.
+- Với lệnh Bán thì làm ngược lại.
+
+**3. Phá vỡ giả**
+- Cần đủ các điều kiện:
+  - lãi cao nhất từ lúc vào lệnh < +0.5R;
+  - một nến H1 có râu vượt đỉnh gần nhất (râu lên ít nhất +0.1R) nhưng đóng cửa không vượt đỉnh;
+  - **ngay nến kế tiếp** là nến nhấn chìm ngược chiều.
+- Đủ điều kiện thì đóng lệnh lúc nến nhấn chìm đóng cửa.
+- Cơ hội chỉ kéo dài đúng 1 cây nến sau nến quét đỉnh.
+
+**4. Gãy cấu trúc**
+- Cần đủ 3 điều kiện:
+  1. giá **đã từng** chạm −0.5R (râu cũng tính);
+  2. **đã từng** có một nến nhấn chìm ngược chiều, vào bất kỳ lúc nào từ khi vào lệnh;
+  3. một nến H1 **đóng cửa** dưới đáy gần nhất (râu thủng đáy không tính).
+- Thứ tự không quan trọng. Chạm −0.5R xong giá hồi lên thì vẫn được nhớ là "đã chạm".
+- Mỗi lần nến H1 đóng cửa, kiểm tra xem đã đủ cả 3 chưa. Đủ thì cắt ngay ở giá đóng của nến đó.
+- Khi giá hồi lên tạo đáy mới cao hơn, mốc cắt dịch lên theo, nên có lệnh bị cắt khi chỉ lỗ nhẹ. Ví dụ: lệnh Mua entry 100, 1R = 10, chạm 95, hồi lên 102, tạo đáy 99, có nến nhấn chìm, rồi một nến đóng ở 98.5 → cắt ở −0.15R.
+- Không còn xét nữa khi:
+  - giá đã chạm +0.75R (SL về entry, tắt mọi luật thoát sớm);
+  - giá đã chạm +0.3R: khi đó luật quay về entry cắt trước, ngay khi một nến H1 đóng dưới entry.
+
+**5. Quay về entry**
+- Áp dụng khi lãi cao nhất ≥ +0.3R và SL chưa về entry.
+- Chỉ xét giá đóng nến H1: đóng ≤ entry là đóng lệnh ngay lúc nến đóng cửa, kể cả khi đóng đúng bằng entry.
+- Râu xuống dưới entry rồi đóng lại trên entry thì không cắt.
+
+**6. Lệnh USDJPY 30/11 (Mua 159.674, SL 159.174, 1R = 0.5): không vi phạm luật thoát sớm nào. V1 chạm TP 02/12.**
+- Đỉnh fractal đầu tiên: +0.18R (~159.76), nến 17:00–18:00, xác nhận lúc 19:00.
+- Nến 22:00–23:00 quét đỉnh: râu +0.23R, đóng +0.09R. Nến 23:00–00:00 là nến tăng (+0.09 → +0.14R), không nhấn chìm, nên **không có phá vỡ giả**. Muốn bị cắt, nến này phải là nến giảm mở ≥ +0.09R (159.72) và đóng ≤ −0.13R (159.61).
+- 3 nến giảm liên tiếp 00:00–03:00 ngày 01/12 (đóng 159.669 → 159.603 → 159.487) cũng không vi phạm luật nào:
+  - sâu nhất −0.44R (159.456), chưa chạm −0.5R (159.424);
+  - không nến nào là nhấn chìm. Gần nhất là nến 00:00–01:00: mở 159.742, thiếu 0.3 pip so với đỉnh thân 159.745 của nến trước;
+  - giá đóng chưa xuống dưới đáy gần nhất 159.454;
+  - lãi cao nhất mới +0.23R, chưa tới +0.3R, nên luật quay về entry chưa có hiệu lực.
+- V1 không có luật kiểu "giảm liên tiếp N nến thì cắt".
+
+**7. Thống kê lý do đóng lệnh của v1 trên 35 lệnh**
+
+TP 9, quay về entry 8, SL 6, gãy cấu trúc 6, đóng chiều thứ Sáu 5, phá vỡ giả 1 (BTCUSD 19/10, +0.01R).
+
+| Lệnh gãy cấu trúc (giờ VN) | Chiều | v1 cắt ở | Nếu tắt luật này |
+|---|---|---|---|
+| USDJPY 16/07 22:51 | Mua | −0.31R | −0.04R (thứ Sáu) |
+| USDJPY 05/10 19:53 | Mua | −0.38R | −0.22R (quay về entry) |
+| XAUUSD 07/10 21:36 | Bán | −0.56R | −1R (SL) |
+| USDJPY 09/10 01:09 | Bán | −0.47R | −1R (SL) |
+| USDJPY 09/10 01:11 | Bán | −0.39R | −1R (SL) |
+| XAUUSD 27/10 14:58 | Bán | −0.80R | −1R (SL) |
+| **Tổng** | | **−2.91R** | **−4.26R** |
+
+- Luật gãy cấu trúc cứu được 1.35R trên 6 lệnh. 4 lệnh lẽ ra mất đủ −1R.
+- 2 lệnh Mua USDJPY bị cắt lỗ hơn so với giữ.
+- Điểm yếu: phải đợi nến đóng cửa nên có lúc cắt muộn (XAUUSD 27/10 cắt ở −0.80R).
+
+Câu hỏi đang mở (từ C15):
+- [ ] Thêm cụm "hình thành sau khi vào lệnh" vào mục phá vỡ giả trong file quy tắc docx cho thống nhất với backtest.
