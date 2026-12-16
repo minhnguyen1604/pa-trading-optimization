@@ -975,3 +975,68 @@ Người dùng chốt đưa phương án này thành **v2**:
 
 Câu hỏi đang mở (từ C16):
 - [ ] Sau 30–50 lệnh mới: lệnh nhồi có còn trên 50% số lần chạy tới TP không? Dưới 50% thì bỏ nhồi, quay về v1.
+
+### C17. Có cách nào nâng hiệu quả hơn V2 không? (16/12/2026)
+
+Mọi phép thử dưới đây đều trên 35 lệnh, điểm vào và SL ban đầu là của anh, lệnh gốc quản lý theo v1. Script chạy tạm, không lưu trong repo; mô phỏng đã kiểm khớp v1 (+21.29R) và v2 (+26.99R) từng lệnh.
+
+**1. Thử 1.344 cách nhồi lệnh**
+- Các yếu tố thay đổi:
+  - điểm nhồi: +0.5 đến +2R;
+  - khối lượng: 0.25–1 lot;
+  - SL lệnh nhồi: ở entry gốc, hoặc cách giá nhồi 0.5 / 0.75 / 1R;
+  - TP lệnh nhồi: 2.5 / 3 / 3.5R (lệnh gốc chốt rồi thì lệnh nhồi dời SL lên +2R);
+  - nhồi 1 hoặc 2 lần;
+  - cách khớp: chạm giá là khớp, hoặc chờ nến H1 đóng cửa qua mức.
+- **Cao nhất 48.3R:** nhồi 2 lần × 1 lot từ +0.5R. Sụt giảm −4.16R, rủi ro lúc khớp 3–3.75%, vi phạm luật 1%.
+  - Phần R thêm tăng đúng tỉ lệ với khối lượng: 2 lot → 75R, 3 lot → 102R. Vì vậy so tổng R mà không xét rủi ro là vô nghĩa.
+- **Cùng điều kiện với v2** (rủi ro lúc khớp ≤ 1%, sụt giảm không tệ hơn v1): tốt nhất 32.7R. Đó chính là v2 nhồi 1 lot (SL lệnh nhồi ở +0.25R); phần thêm đến từ đúng 9 lệnh chạm TP.
+- **Yếu tố nào quan trọng:**
+  - khối lượng và điểm nhồi quyết định hết (nhồi càng to, càng sớm thì R càng nhiều, tức là tăng rủi ro);
+  - TP lệnh nhồi gần như không ảnh hưởng (26.8 / 26.9 / 26.8R);
+  - SL sát (cách giá nhồi 0.5R) tệ hơn SL ở entry vì bị quét;
+  - chạm là khớp tốt hơn chờ nến đóng (27.5 so với 26.1R).
+- **Kiểm định chéo** (chọn cách tốt nhất trên 4/5 lệnh, thử trên 1/5 còn lại) vẫn hơn v2. Nhưng nó không phát hiện được rủi ro chính: trong mẫu chưa lệnh nào chạm +1.25R rồi quay về entry.
+- → **Không có cách nhồi nào "khôn" hơn v2.** Muốn nhiều R hơn chỉ có cách tăng rủi ro.
+
+**2. Tám nhóm ý tưởng mới (không phải nhồi lệnh), khoảng 130 biến thể, áp lên v1**
+
+| Ý tưởng | Tốt nhất | Kiểm định chéo | Kết luận |
+|---|---|---|---|
+| Trailing stop cách đỉnh k R, bỏ TP | 27.1R | 23.4R | Không vững |
+| Trailing theo đáy fractal H1 | 23.4R | 19.1R | Kém v1 khi chọn trên dữ liệu mới |
+| Chốt một phần (25% ở +2R, còn lại TP 3.5R) | 21.8R | 20.4R | Gần như không khác |
+| Cắt lệnh ì (24h chưa lãi +0.5R thì đóng) | 21.5R | 21.3R | Gần như không khác |
+| Lệnh ì thì dời SL lên −0.5 / −0.25R | = v1 | 20.4R | Không biến thể nào hơn v1 |
+| Giữ lệnh tối đa 12–72 giờ | = v1 | 21.2R | Không biến thể nào hơn v1 |
+| Vào lệnh limit giá tốt hơn (hồi 0.1–0.5R, chờ 1–12h) | = v1 | 21.2R | Không biến thể nào hơn v1 |
+| Bỏ lệnh chồng / dừng trong ngày sau khi lỗ 0.5–1R | = v1 | 19.1R | Không biến thể nào hơn v1 |
+
+- **Trailing cách đỉnh 1.5R:**
+  - +5.8R hơn v1 đến từ 2 lệnh BTCUSD (01/06, 18/08) chạy tới +7.5R. Bỏ 2 lệnh đó thì kém v1 1.5R.
+  - Rất nhạy với thông số: cách đỉnh 1R chỉ còn 13.4R.
+  - Khớp với C14: chỉ BTCUSD hay chạy quá 4R.
+- **Khối lượng theo lệnh trước** (×1.5 sau lệnh thắng: 22.9R) là tăng rủi ro, không tính là cải tiến.
+- → **Quản lý lệnh của v1 gần như hết chỗ cải thiện.** Đòn bẩy còn lại là điểm vào: toàn bộ lãi nằm ở 9 lệnh chạm TP. Bước tiếp theo nên là phân tích `tieu_chi_vao_lenh_v1.xlsx` khi anh điền xong.
+
+**3. Vì sao v2 vẫn là phương án tốt nhất, và vì sao chưa áp dụng ngay**
+- **Vững hơn trailing:**
+  - lợi thế chia đều 9 lệnh (+0.62R/lệnh); bỏ 2 lệnh có lợi nhất vẫn hơn v1 khoảng +4.5R;
+  - nhồi ở +1 / +1.25 / +1.5R đều hơn v1;
+  - sụt giảm không đổi.
+- **Chưa chứng minh được:** tỉ lệ lệnh nhồi tới TP là 9/11 (82%), khoảng tin cậy 95% (Wilson) là 52–95%.
+  - Cách tính: tâm = (p + z²/2n) / (1 + z²/n); nửa bề rộng = z·√(p(1−p)/n + z²/4n²) / (1 + z²/n), với z = 1.96.
+  - Công thức p ± 1.96·√(p(1−p)/n) ra 59–105%, sai khi mẫu nhỏ.
+- **Mất bao lâu để biết:**
+  - khoảng 5–6 lệnh/tháng, 1/3 số lệnh chạm +1.25R, nên khoảng 1.7 lần nhồi/tháng;
+  - 30–50 lệnh mới (6–9 tháng) cho khoảng 10–16 lần nhồi;
+  - nếu tỉ lệ thật quanh 80%: khoảng 16 lần nhồi cho khoảng 57–93% (cận dưới vượt 50%), khoảng 25 lần nhồi cho cận dưới khoảng 60%.
+
+**Quyết định của anh (16/12/2026):**
+- Giao dịch theo **v1**.
+- **v2 chỉ theo dõi trên lệnh thật:** dashboard, tab Hiệu quả phương pháp → Theo V2, lọc từ 16/12/2026, bảng Lệnh nhồi (V2).
+- Khoảng mỗi 5 lần nhồi xem lại một lần.
+- Áp dụng v2 khi cận dưới khoảng tin cậy của tỉ lệ lệnh nhồi tới TP vượt 50%. Nếu tỉ lệ dưới 50% thì bỏ v2.
+
+Câu hỏi đang mở (từ C17):
+- [ ] Phân tích tiêu chí vào lệnh (`tieu_chi_vao_lenh_v1.xlsx`) để tìm tiêu chí phân biệt lệnh chạm TP với lệnh thua.
