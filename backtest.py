@@ -42,6 +42,7 @@ class Path_:
     entry: float
     risk: float
     sign: int
+    spread: float = 0.0  # spread trung vi (ASK - BID) tinh bang R, dung cho lenh nhoi
 
 
 def load_path(tr) -> Path_ | None:
@@ -59,7 +60,13 @@ def load_path(tr) -> Path_ | None:
     k = tr.sign / tr.risk_px
     o, h, l, c = (k * (a[x].to_numpy() - tr.openPrice) for x in ("open", "high", "low", "close"))
     best, worst = (h, l) if tr.sign > 0 else (l, h)
-    return Path_(a["t"].dt.tz_convert(None).to_numpy(), o, best, worst, c, tr.openPrice, tr.risk_px, tr.sign)
+    spread = 0.0
+    if d["candles"].get("ASK") and d["candles"].get("BID"):
+        ask, bid = (pd.DataFrame(d["candles"][x], columns=d["columns"]) for x in ("ASK", "BID"))
+        m = ask.merge(bid, on="timestamp", suffixes=("_a", "_b"))
+        spread = float(np.median(m["close_a"] - m["close_b"])) / tr.risk_px if len(m) else 0.0
+    return Path_(a["t"].dt.tz_convert(None).to_numpy(), o, best, worst, c, tr.openPrice, tr.risk_px, tr.sign,
+                 spread)
 
 
 def utc64(x) -> np.datetime64:
@@ -297,6 +304,10 @@ V1_NAME = ("v1: hòa vốn +0.75R, lãi +2R dời SL lên +0.9R, TP 2.5R, cắt 
            "lãi ≥+0.3R rồi H1 đóng dưới entry thì đóng")
 V1 = {"be_at": 0.75, "tp": 2.5, "sb_peak": INF, "k": 1, "re_at": 0.3, "re_level": 0.0, "re_mode": "h1",
       "lock_at": 2.0, "lock_to": 0.9}
+# v2 (16/12/2026) = v1 + nhoi 1 lenh: lenh dung cung chieu o +1.25R, khoi luong 0.5 lot goc, SL = entry goc,
+# TP = TP goc; hai lenh dong cung luc theo luat v1 (cung doi SL len +0.9R khi cham +2R). v1 giu nguyen.
+V2_NAME = "v2: v1 + nhồi 0.5 lot ở +1.25R (SL ở entry gốc, chung TP/SL với lệnh gốc)"
+V2 = {**V1, "add_at": 1.25, "add_f": 0.5}
 
 
 def _h1(p: Path_):
@@ -323,6 +334,7 @@ def simulate_v(p: Path_, *, tp: float = 2.0, be_at: float | None = 0.5, be_lock:
                k: int = 2, fb_level: str = "fractal", engulf: str = "body", sb_peak: float = 0.1,
                re_at: float | None = None, re_level: float = 0.0, re_mode: str = "h1",
                lock_at: float | None = None, lock_to: float = 0.0,
+               add_at: float | None = None, add_f: float = 0.0,
                skip_vn_hours: frozenset | None = None) -> dict:
     """Phan V: TP co dinh, SL goc -1R, doi SL ve be_lock khi cham be_at (hieu luc tu nen M1 ke tiep),
     2 kieu thoat som tren H1 khi SL chua doi, dong truoc 22h thu Sau gio VN.
@@ -330,7 +342,11 @@ def simulate_v(p: Path_, *, tp: float = 2.0, be_at: float | None = 0.5, be_lock:
     re_at: "lai roi quay ve entry thi dong" (chi khi SL chua ve hoa von): da lai >= re_at R ma gia quay ve <= re_level R.
       re_mode="h1": dong khi nen H1 DONG CUA <= re_level (dong o gia dong nen); "touch": cham la dong (= dat SL o re_level).
     lock_at: da lai >= lock_at R thi doi SL len lock_to R (hieu luc tu nen M1 ke tiep, giong doi hoa von).
-    skip_vn_hours: gio VN (0-23) cua thoi diem dong nen H1 ma nguoi giao dich dang ngu -> khong xet thoat som o nen do."""
+    skip_vn_hours: gio VN (0-23) cua thoi diem dong nen H1 ma nguoi giao dich dang ngu -> khong xet thoat som o nen do.
+    add_at: nhoi lenh dung cung chieu khi gia cham add_at R (khop o add_at, hoac o gia mo cua neu gap qua), khoi luong
+      add_f x lenh goc, tinh them spread p.spread. Lenh nhoi dong cung luc, cung gia voi lenh goc. Trong 1 nen vua cham
+      muc nhoi vua cham SL -> coi nhu da khop roi moi cham SL (than trong). Khi co add_at: "R" = tong 2 lenh,
+      "R_base" = lenh goc, "R_add" = lenh nhoi (tinh theo R cua lenh goc)."""
     last, ho, hh, hl, hc = _h1(p)
     is_last = np.full(len(p.t), -1)
     is_last[last] = np.arange(len(last))
@@ -339,6 +355,16 @@ def simulate_v(p: Path_, *, tp: float = 2.0, be_at: float | None = 0.5, be_lock:
     eng_seen, fb_pending = False, False
     sw_hi, sw_lo = None, None              # dinh / day fractal da xac nhan gan nhat (R)
     amb = False
+    add_px = None                          # gia khop lenh nhoi (R), None = chua khop
+
+    def fin(d, trig_px=None):
+        if add_at is None:
+            return d
+        px = add_px if add_px is not None else trig_px
+        d["R_base"] = d["R"]
+        d["R_add"] = add_f * (d["R"] - px - p.spread) if px is not None else 0.0
+        d["R"] = d["R_base"] + d["R_add"]
+        return d
 
     def against_engulf(j):                 # nen j nhan chim nguoc chieu nen j-1
         if j < 1 or not (hc[j] < ho[j]):
@@ -349,16 +375,19 @@ def simulate_v(p: Path_, *, tp: float = 2.0, be_at: float | None = 0.5, be_lock:
 
     for i in range(len(p.t)):
         if cutoff is not None and p.t[i] >= cutoff:
-            return {"R": p.o[i], "i": i, "why": "friday", "amb": amb}
+            return fin({"R": p.o[i], "i": i, "why": "friday", "amb": amb})
         o, b, w = p.o[i], p.best[i], p.worst[i]
+        trig = max(add_at, o) if add_at is not None and add_px is None and b >= add_at else None
         if o <= s:
-            return {"R": o, "i": i, "why": "sl", "amb": amb}
+            return fin({"R": o, "i": i, "why": "sl", "amb": amb})
         if o >= tp:
-            return {"R": o, "i": i, "why": "tp", "amb": amb}
+            return fin({"R": o, "i": i, "why": "tp", "amb": amb}, trig)
         if w <= s:
-            return {"R": s, "i": i, "why": "sl", "amb": amb or b >= tp}
+            return fin({"R": s, "i": i, "why": "sl", "amb": amb or b >= tp}, trig)
         if b >= tp:
-            return {"R": tp, "i": i, "why": "tp", "amb": amb}
+            return fin({"R": tp, "i": i, "why": "tp", "amb": amb}, trig)
+        if trig is not None:
+            add_px = trig
         peak, worst = max(peak, b), min(worst, w)
         if be_at is not None and peak >= be_at and not moved:
             s, moved = max(s, be_lock), True
@@ -389,14 +418,14 @@ def simulate_v(p: Path_, *, tp: float = 2.0, be_at: float | None = 0.5, be_lock:
             continue
         if false_break:
             if fb_pending and eng:
-                return {"R": hc[j], "i": i, "why": "false_break", "amb": amb}
+                return fin({"R": hc[j], "i": i, "why": "false_break", "amb": amb})
             level = sw_hi if fb_level == "fractal" else (hh[:j].max() if j > 0 else None)
             fb_pending = (level is not None and peak < 0.5 and hh[j] >= 0.1 and hh[j] > level and hc[j] <= level)
         if re_at is not None and re_mode == "h1" and peak >= re_at and hc[j] <= re_level:
-            return {"R": hc[j], "i": i, "why": "back_to_entry", "amb": amb}
+            return fin({"R": hc[j], "i": i, "why": "back_to_entry", "amb": amb})
         if struct_break and peak < sb_peak and worst <= -0.5 and eng_seen and sw_lo is not None and hc[j] < sw_lo:
-            return {"R": hc[j], "i": i, "why": "struct_break", "amb": amb}
-    return {"R": p.c[-1], "i": len(p.t) - 1, "why": "open_end", "amb": amb}
+            return fin({"R": hc[j], "i": i, "why": "struct_break", "amb": amb})
+    return fin({"R": p.c[-1], "i": len(p.t) - 1, "why": "open_end", "amb": amb})
 
 
 def part5_variants() -> list[tuple[str, dict]]:
@@ -417,6 +446,7 @@ def part5_variants() -> list[tuple[str, dict]]:
         ("Hòa vốn +0.75R, TP 2.5R", {"be_at": 0.75, "tp": 2.5}),
         # Ban de xuat cho v1 (nguoi dung chot 07/12/2026): bo dieu kien "chua tung lai +0.1R" cua gay cau truc
         (V1_NAME, V1),
+        (V2_NAME, V2),
     ]
 
 

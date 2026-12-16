@@ -925,3 +925,53 @@ TP 9, quay về entry 8, SL 6, gãy cấu trúc 6, đóng chiều thứ Sáu 5, 
 
 Câu hỏi đang mở (từ C15):
 - [ ] Thêm cụm "hình thành sau khi vào lệnh" vào mục phá vỡ giả trong file quy tắc docx cho thống nhất với backtest.
+
+### C16. Nhồi thêm 1 lệnh để ăn thêm xu hướng: nhồi bao nhiêu, ở đâu? → bản v2 (16/12/2026)
+
+Cách thử: khi giá chạm +X R thì khớp một lệnh dừng cùng chiều, khối lượng f × lệnh gốc. Hai lệnh đóng cùng lúc theo luật v1 (TP 2.5R, đóng chiều thứ Sáu). Có tính spread khi khớp lệnh nhồi. Khi không nhồi, mô phỏng cho đúng v1 (+21.29R, khớp 35/35 lệnh).
+
+Hai cách đặt SL:
+- **Kiểu A:** SL chung theo v1: entry gốc, chạm +2R thì dời lên +0.9R.
+- **Kiểu B:** sau khi nhồi, dời SL chung lên mức hòa vốn tổng.
+
+**SL kiểu A** (v1: +21.29R, sụt giảm tối đa −3.16R):
+
+| Nhồi ở | 0.5 lot: tổng R | Sụt giảm | 1 lot: tổng R | Sụt giảm |
+|---|---|---|---|---|
+| +0.5R | 29.10 | −3.65 | 36.91 | −4.16 |
+| +0.75R | 27.69 | −3.90 | 34.09 | −4.66 |
+| +1.0R | 27.36 | −3.65 | 33.43 | −4.15 |
+| **+1.25R** | **26.99** | **−3.16** | 32.69 | −3.16 |
+| +1.5R | 25.74 | −3.16 | 30.19 | −3.16 |
+| +2.0R | 23.51 | −3.16 | 25.74 | −3.16 |
+
+**SL kiểu B tệ hơn:**
+- Dời SL chung lên sớm làm lệnh gốc bị quét ở các nhịp hồi.
+- Kết quả lên xuống thất thường, nhiều mức thấp hơn v1.
+
+**Nhồi ở +0.5R:** lúc đó SL gốc còn ở −1R, nên nếu bị quét thì lệnh nhồi mất 1.5 lần khối lượng. Rủi ro tăng thật.
+
+**Chọn: nhồi ở +1.25R, 0.5 lot, SL kiểu A.**
+- Kết quả +26.99R, sụt giảm không tăng.
+- 11 lệnh chạm +1.25R: 9 lệnh tới TP, 2 lệnh đóng chiều thứ Sáu ở +1.25R và +1.46R, không lệnh nào quay về entry.
+- So với tăng rủi ro mỗi lệnh lên 1.25%: cách đó được khoảng 26.6R nhưng sụt giảm tăng lên −3.95R.
+
+**Rủi ro:**
+- Nhồi ở +1.25R chỉ có lãi khi trên 50% số lệnh nhồi chạy tới TP. Mẫu hiện tại 9/11, khoảng tin cậy 95% là 52–95%.
+- Khi giá quay về entry, lệnh gốc hòa vốn nhưng lệnh nhồi mất 0.625R.
+- Gap giá có thể trượt qua SL.
+
+Người dùng chốt đưa phương án này thành **v2**:
+- `V2` trong `backtest.py`.
+- File quy tắc `tradingrules&journal/BỘ QUY TẮC GIAO DỊCH NGOẠI HỐI - CFD v2.docx`: Phần V mục 2 mới, Phần VI mục 6 thêm ghi chú về lệnh nhồi.
+
+**Toàn văn mục nhồi lệnh của v2:**
+- Ngay khi vào lệnh gốc, đặt sẵn lệnh chờ cùng chiều (Buy Stop / Sell Stop) ở Entry ± 1.25R, lot = 0.5 × lot gốc, SL = Entry gốc, TP = TP gốc (+2.5R).
+- Lệnh chờ chỉ khớp khi giá đã qua +0.75R, nên lệnh gốc đã về BE. Tổng rủi ro lúc đó là 0.625R, dưới 1R.
+- Khớp rồi thì đi chung với lệnh gốc: chạm +2R thì dời SL cả hai lên +0.9R; cùng TP, cùng SL, cùng đóng trước 22h thứ Sáu.
+- Lệnh gốc đóng trước khi lệnh chờ khớp (thoát sớm, SL, tin đỏ, cuối tuần) thì xóa lệnh chờ.
+- Tin đỏ: lệnh chờ đặt sẵn không tính là mở lệnh mới; lệnh nhồi đã khớp thì giữ qua tin cùng lệnh gốc. Backtest không mô phỏng tin.
+- Kết quả lệnh nhồi theo R lệnh gốc: TP +0.625R; về entry −0.625R; chạm +2R rồi về +0.9R thì −0.175R.
+
+Câu hỏi đang mở (từ C16):
+- [ ] Sau 30–50 lệnh mới: lệnh nhồi có còn trên 50% số lần chạy tới TP không? Dưới 50% thì bỏ nhồi, quay về v1.
