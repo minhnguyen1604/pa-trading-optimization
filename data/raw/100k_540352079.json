@@ -1,0 +1,103 @@
+{
+  "account": "100k_540352079",
+  "items": [
+    {
+      "ticket": "193229256",
+      "openedAt": "2026-12-16T13:08:24",
+      "orderType": "sell",
+      "volume": 0.15,
+      "symbol": "XAUUSD",
+      "openPrice": {
+        "value": 3650.52,
+        "formattedNumber": "3,650.52"
+      },
+      "closePrice": {
+        "value": 3674.48,
+        "formattedNumber": "3,674.48"
+      },
+      "stopLoss": {
+        "value": 3716.89,
+        "formattedNumber": "3,716.89"
+      },
+      "profitTarget": {
+        "value": 0,
+        "formattedNumber": "-"
+      },
+      "closedAt": "2026-12-17T01:25:32",
+      "realizedCommission": -0.77,
+      "realizedSwap": -12.15,
+      "realizedProfit": -359.4,
+      "netProfit": -372.32,
+      "duration": 44228,
+      "pipProfit": -24,
+      "stopLossPip": -66.4,
+      "takeProfitPip": 0,
+      "hasFiles": false,
+      "notes": [],
+      "tags": [],
+      "maxAdverseExcursionDetail": {
+        "pips": -27.2,
+        "grossProfit": -407.4,
+        "price": 3677.68,
+        "at": "2026-12-17T01:24:07+02:00",
+        "reason": "Tick"
+      },
+      "maxFavorableExcursionDetail": {
+        "pips": 36.7,
+        "grossProfit": 550.8,
+        "price": 3613.8,
+        "at": "2026-12-16T18:36:13+02:00",
+        "reason": "Tick"
+      }
+    },
+    {
+      "ticket": "190975290",
+      "openedAt": "2026-12-09T04:55:34",
+      "orderType": "buy",
+      "volume": 3.2,
+      "symbol": "USDJPY",
+      "openPrice": {
+        "value": 160.853,
+        "formattedNumber": "160.853"
+      },
+      "closePrice": {
+        "value": 160.915,
+        "formattedNumber": "160.915"
+      },
+      "stopLoss": {
+        "value": 160.867,
+        "formattedNumber": "160.867"
+      },
+      "profitTarget": {
+        "value": 162.131,
+        "formattedNumber": "162.131"
+      },
+      "closedAt": "2026-12-10T03:03:37",
+      "realizedCommission": -16,
+      "realizedSwap": 17.23,
+      "realizedProfit": 122.43,
+      "netProfit": 123.66,
+      "duration": 79683,
+      "pipProfit": 6.2,
+      "stopLossPip": 1.4,
+      "takeProfitPip": 127.8,
+      "hasFiles": false,
+      "notes": [],
+      "tags": [],
+      "maxAdverseExcursionDetail": {
+        "pips": -7.7,
+        "grossProfit": -153.25,
+        "price": 160.776,
+        "at": "2026-12-09T05:06:01+02:00",
+        "reason": "Tick"
+      },
+      "maxFavorableExcursionDetail": {
+        "pips": 82.3,
+        "grossProfit": 1628.94,
+        "price": 161.676,
+        "at": "2026-12-09T21:15:17+02:00",
+        "reason": "Tick"
+      }
+    }
+  ]
+}

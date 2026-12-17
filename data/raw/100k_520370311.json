@@ -1,0 +1,54 @@
+{
+  "account": "100k_520370311",
+  "items": [
+    {
+      "ticket": "116149261",
+      "openedAt": "2026-12-16T13:08:04",
+      "orderType": "sell",
+      "volume": 0.15,
+      "symbol": "XAUUSD",
+      "openPrice": {
+        "value": 3650.13,
+        "formattedNumber": "3,650.13"
+      },
+      "closePrice": {
+        "value": 3673.6,
+        "formattedNumber": "3,673.60"
+      },
+      "stopLoss": {
+        "value": 3715.72,
+        "formattedNumber": "3,715.72"
+      },
+      "profitTarget": {
+        "value": 0,
+        "formattedNumber": "-"
+      },
+      "closedAt": "2026-12-17T01:25:39",
+      "realizedCommission": -0.77,
+      "realizedSwap": -12.15,
+      "realizedProfit": -352.05,
+      "netProfit": -364.97,
+      "duration": 44255,
+      "pipProfit": -23.5,
+      "stopLossPip": -65.6,
+      "takeProfitPip": 0,
+      "hasFiles": false,
+      "notes": [],
+      "tags": [],
+      "maxAdverseExcursionDetail": {
+        "pips": -27.6,
+        "grossProfit": -413.25,
+        "price": 3677.68,
+        "at": "2026-12-17T01:24:07+02:00",
+        "reason": "Tick"
+      },
+      "maxFavorableExcursionDetail": {
+        "pips": 36.3,
+        "grossProfit": 544.95,
+        "price": 3613.8,
+        "at": "2026-12-16T18:36:13+02:00",
+        "reason": "Tick"
+      }
+    }
+  ]
+}

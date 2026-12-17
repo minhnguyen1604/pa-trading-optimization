@@ -16,5 +16,23 @@
     "login": 521120983,
     "server": "mt5_live2",
     "enabled": true
+  },
+  {
+    "name": "100k_520370311",
+    "login": 520370311,
+    "server": "mt5_live2",
+    "enabled": true
+  },
+  {
+    "name": "100k_531535352",
+    "login": 531535352,
+    "server": "mt5_live3",
+    "enabled": true
+  },
+  {
+    "name": "100k_540352079",
+    "login": 540352079,
+    "server": "mt5_live4",
+    "enabled": true
   }
 ]
