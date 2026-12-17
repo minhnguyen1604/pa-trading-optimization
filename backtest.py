@@ -308,6 +308,10 @@ V1 = {"be_at": 0.75, "tp": 2.5, "sb_peak": INF, "k": 1, "re_at": 0.3, "re_level"
 # TP = TP goc; hai lenh dong cung luc theo luat v1 (cung doi SL len +0.9R khi cham +2R). v1 giu nguyen.
 V2_NAME = "v2: v1 + nhồi 0.5 lot ở +1.25R (SL ở entry gốc, chung TP/SL với lệnh gốc)"
 V2 = {**V1, "add_at": 1.25, "add_f": 0.5}
+# v3 (17/12/2026) = v2 nhung lenh nhoi bang dung khoi luong lenh goc (1.0 lot goc). Rui ro lenh nhoi 1.25R:
+# cham +1.25R roi quay ve entry thi ca vi the -1.25R (te hon cham SL goc).
+V3_NAME = "v3: v1 + nhồi 1.0 lot ở +1.25R (SL ở entry gốc, chung TP/SL với lệnh gốc)"
+V3 = {**V1, "add_at": 1.25, "add_f": 1.0}
 
 
 def _h1(p: Path_):
