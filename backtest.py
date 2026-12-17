@@ -335,7 +335,7 @@ def simulate_v(p: Path_, *, tp: float = 2.0, be_at: float | None = 0.5, be_lock:
                re_at: float | None = None, re_level: float = 0.0, re_mode: str = "h1",
                lock_at: float | None = None, lock_to: float = 0.0,
                add_at: float | None = None, add_f: float = 0.0,
-               skip_vn_hours: frozenset | None = None) -> dict:
+               skip_vn_hours: frozenset | None = None, trace: list | None = None) -> dict:
     """Phan V: TP co dinh, SL goc -1R, doi SL ve be_lock khi cham be_at (hieu luc tu nen M1 ke tiep),
     2 kieu thoat som tren H1 khi SL chua doi, dong truoc 22h thu Sau gio VN.
     sb_peak: cat gay cau truc chi khi dinh tu luc vao lenh < sb_peak (Phan V: 0.1R; INF = toi khi doi SL).
@@ -346,7 +346,10 @@ def simulate_v(p: Path_, *, tp: float = 2.0, be_at: float | None = 0.5, be_lock:
     add_at: nhoi lenh dung cung chieu khi gia cham add_at R (khop o add_at, hoac o gia mo cua neu gap qua), khoi luong
       add_f x lenh goc, tinh them spread p.spread. Lenh nhoi dong cung luc, cung gia voi lenh goc. Trong 1 nen vua cham
       muc nhoi vua cham SL -> coi nhu da khop roi moi cham SL (than trong). Khi co add_at: "R" = tong 2 lenh,
-      "R_base" = lenh goc, "R_add" = lenh nhoi (tinh theo R cua lenh goc)."""
+      "R_base" = lenh goc, "R_add" = lenh nhoi (tinh theo R cua lenh goc).
+    trace: truyen 1 list vao thi ghi lai su kien de phat lai (dashboard): moi nen H1 dong cua 1 dong "h1"
+      (dinh/day, nhan chim, trang thai cac luat), cac moc cham R ("touch"), doi SL ("sl"), khop lenh nhoi ("add"),
+      dong lenh ("exit"). Chi ghi, khong doi ket qua."""
     last, ho, hh, hl, hc = _h1(p)
     is_last = np.full(len(p.t), -1)
     is_last[last] = np.arange(len(last))
@@ -358,13 +361,21 @@ def simulate_v(p: Path_, *, tp: float = 2.0, be_at: float | None = 0.5, be_lock:
     add_px = None                          # gia khop lenh nhoi (R), None = chua khop
 
     def fin(d, trig_px=None):
-        if add_at is None:
-            return d
-        px = add_px if add_px is not None else trig_px
-        d["R_base"] = d["R"]
-        d["R_add"] = add_f * (d["R"] - px - p.spread) if px is not None else 0.0
-        d["R"] = d["R_base"] + d["R_add"]
+        if add_at is not None:
+            px = add_px if add_px is not None else trig_px
+            d["R_base"] = d["R"]
+            d["R_add"] = add_f * (d["R"] - px - p.spread) if px is not None else 0.0
+            d["R"] = d["R_base"] + d["R_add"]
+            if trace is not None and px is not None and add_px is None:
+                trace.append({"ev": "add", "i": d["i"], "px": float(px)})
+        if trace is not None:
+            trace.append({"ev": "exit", "i": d["i"], "why": d["why"], "R": float(d["R"]), "sl": float(s),
+                          "R_base": float(d.get("R_base", d["R"])), "R_add": float(d.get("R_add", 0.0))})
         return d
+
+    levels = [x for x in (0.1, 0.3, 0.5, be_at, add_at, lock_at) if x is not None]
+    hit = set()
+    sw_hi_j = sw_lo_j = None
 
     def against_engulf(j):                 # nen j nhan chim nguoc chieu nen j-1
         if j < 1 or not (hc[j] < ho[j]):
@@ -388,13 +399,26 @@ def simulate_v(p: Path_, *, tp: float = 2.0, be_at: float | None = 0.5, be_lock:
             return fin({"R": tp, "i": i, "why": "tp", "amb": amb}, trig)
         if trig is not None:
             add_px = trig
+            if trace is not None:
+                trace.append({"ev": "add", "i": i, "px": float(trig)})
         peak, worst = max(peak, b), min(worst, w)
+        s_old = s
         if be_at is not None and peak >= be_at and not moved:
             s, moved = max(s, be_lock), True
         if lock_at is not None and peak >= lock_at:
             s, moved = max(s, lock_to), True
         if re_at is not None and re_mode == "touch" and peak >= re_at and not moved:
             s = max(s, re_level)
+        if trace is not None:
+            for lv in levels:
+                if lv not in hit and peak >= lv:
+                    hit.add(lv)
+                    trace.append({"ev": "touch", "i": i, "lv": float(lv)})
+            if "-0.5" not in hit and worst <= -0.5:
+                hit.add("-0.5")
+                trace.append({"ev": "touch", "i": i, "lv": -0.5})
+            if s != s_old:
+                trace.append({"ev": "sl", "i": i, "sl": float(s)})
         j = is_last[i]
         if j < 0:
             continue
@@ -405,11 +429,24 @@ def simulate_v(p: Path_, *, tp: float = 2.0, be_at: float | None = 0.5, be_lock:
             left_h, right_h = hh[max(0, m - k):m], hh[m + 1:j + 1]
             left_l, right_l = hl[max(0, m - k):m], hl[m + 1:j + 1]
             if m >= k and (left_h < hh[m]).all() and (right_h <= hh[m]).all():
-                sw_hi = hh[m]
+                sw_hi, sw_hi_j = hh[m], m
             if m >= k and (left_l > hl[m]).all() and (right_l >= hl[m]).all():
-                sw_lo = hl[m]
+                sw_lo, sw_lo_j = hl[m], m
         eng = against_engulf(j)
         eng_seen = eng_seen or eng
+        snap = None
+        if trace is not None:
+            short = None
+            if j >= 1 and hc[j] < ho[j]:
+                short = float(max(0.0, max(ho[j - 1], hc[j - 1]) - ho[j]) + max(0.0, hc[j] - min(ho[j - 1], hc[j - 1])))
+            snap = {"ev": "h1", "i": i, "j": int(j), "o": float(ho[j]), "h": float(hh[j]), "l": float(hl[j]),
+                    "c": float(hc[j]), "peak": float(peak), "worst": float(worst), "sl": float(s), "moved": moved,
+                    "sw_hi": None if sw_hi is None else float(sw_hi), "sw_hi_j": sw_hi_j,
+                    "sw_lo": None if sw_lo is None else float(sw_lo), "sw_lo_j": sw_lo_j,
+                    "eng": bool(eng), "eng_short": short, "eng_seen": bool(eng_seen),
+                    "fb_prev": bool(fb_pending), "fb_new": False, "fb_level": None,
+                    "add_px": None if add_px is None else float(add_px)}
+            trace.append(snap)
         if moved:
             fb_pending = False
             continue
@@ -421,6 +458,8 @@ def simulate_v(p: Path_, *, tp: float = 2.0, be_at: float | None = 0.5, be_lock:
                 return fin({"R": hc[j], "i": i, "why": "false_break", "amb": amb})
             level = sw_hi if fb_level == "fractal" else (hh[:j].max() if j > 0 else None)
             fb_pending = (level is not None and peak < 0.5 and hh[j] >= 0.1 and hh[j] > level and hc[j] <= level)
+            if snap is not None:
+                snap["fb_new"], snap["fb_level"] = bool(fb_pending), None if level is None else float(level)
         if re_at is not None and re_mode == "h1" and peak >= re_at and hc[j] <= re_level:
             return fin({"R": hc[j], "i": i, "why": "back_to_entry", "amb": amb})
         if struct_break and peak < sb_peak and worst <= -0.5 and eng_seen and sw_lo is not None and hc[j] < sw_lo:
