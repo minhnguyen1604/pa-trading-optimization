@@ -385,8 +385,11 @@ def cmd_candles(args) -> None:
     for _, t in u.iterrows():
         out = CANDLES_DIR / t["source_account"] / f"{t['source_ticket']}_htf.json"
         frames = json.loads(out.read_text(encoding="utf-8"))["frames"] if out.exists() else {}
+        want = {tf: t["o"].floor("D") - pd.Timedelta(days=lookback[tf]) for tf in lookback}
         todo = [tf for tf in lookback
-                if not frames.get(tf, {}).get("complete") and buckets.get(tf, "?") is not None]
+                if (not frames.get(tf, {}).get("complete")                       # chua du
+                    or pd.Timestamp(frames[tf]["from"]) > want[tf])               # can lui xa hon
+                and buckets.get(tf, "?") is not None]
         if not todo:
             skipped += 1
             continue
@@ -401,7 +404,7 @@ def cmd_candles(args) -> None:
                 print(f"    [*] {tf}: bucketSize={b}" if b else f"    [!] {tf}: FTMO khong nhan khung nay, bo qua")
             if not buckets[tf]:
                 continue
-            start = t["o"].floor("D") - pd.Timedelta(days=lookback[tf])
+            start = want[tf]
             rows = fetch_candles(session, t["symbol"], source, "BID", start, min(end, now),
                                  args.candle_limit, delay, buckets[tf], TF_MINUTES[tf])
             frames[tf] = {"bucket": buckets[tf], "from": _iso(start), "to": _iso(min(end, now)),
